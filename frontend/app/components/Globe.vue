@@ -8,6 +8,7 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { buildCountryColors, UNKNOWN_COUNTRY_COLOR } from '~/utils/globeColors'
 
 const { api } = useApi()
 
@@ -178,9 +179,6 @@ onMounted(async () => {
 
   const { countries, tinyCountries, genreCounts } = data
 
-  const countryColors = new Map()
-  const baseHue = 135
-  const range = 55
   const polygonAltitude = 0.006
   const hoverPolygonAltitude = 0.016
 
@@ -198,18 +196,13 @@ onMounted(async () => {
     return iso && iso !== 'ATA' && iso !== 'ATF' && iso !== '-99'
   })
 
-  features.forEach((feat) => {
-    const iso = getCountryIso(feat)
-    const hue = baseHue + Math.random() * range
-
-    countryColors.set(
-      iso,
-      {
-        base: `hsla(${hue}, 72%, 49%, 0.58)`,
-        hover: `hsla(${hue}, 92%, 64%, 0.84)`
-      }
-    )
-  })
+  // Colour every country by how much music we have mapped there: hue is a
+  // stable per-country identity, saturation/lightness/opacity scale with the
+  // genre count. See app/utils/globeColors.ts.
+  const countryColors = buildCountryColors(
+    countryGenreCount,
+    features.map(getCountryIso)
+  )
 
   // Where the globe should end up, and where it should arrive from. Without an
   // introEase these are the same, so the globe simply starts settled.
@@ -231,9 +224,9 @@ onMounted(async () => {
     .polygonsData(features)
     .polygonAltitude(polygonAltitude)
     .polygonCapCurvatureResolution(4)
-    .polygonCapColor(feat => countryColors.get(getCountryIso(feat))?.base ?? 'rgba(34, 197, 94, 0.58)')
-    .polygonSideColor(() => 'rgba(11, 95, 54, 0.08)')
-    .polygonStrokeColor(() => 'rgba(216, 255, 234, 0.55)')
+    .polygonCapColor(feat => countryColors.get(getCountryIso(feat))?.base ?? UNKNOWN_COUNTRY_COLOR.base)
+    .polygonSideColor(() => 'rgba(210, 224, 255, 0.06)')
+    .polygonStrokeColor(() => 'rgba(226, 240, 255, 0.45)')
     .polygonLabel(feature => `
       <b>${getCountryName(feature)} (${getCountryIso(feature)}):</b><br/>
           Genres: <i>${getCountryGenreCount(feature)}</i>
@@ -251,8 +244,8 @@ onMounted(async () => {
         .polygonAltitude(d => (d === hoverD ? hoverPolygonAltitude : polygonAltitude))
         .polygonCapColor(d =>
           d === hoverD
-            ? countryColors.get(getCountryIso(d))?.hover ?? 'rgba(255, 229, 120, 0.84)'
-            : countryColors.get(getCountryIso(d))?.base ?? 'rgba(34, 197, 94, 0.58)'
+            ? countryColors.get(getCountryIso(d))?.hover ?? UNKNOWN_COUNTRY_COLOR.hover
+            : countryColors.get(getCountryIso(d))?.base ?? UNKNOWN_COUNTRY_COLOR.base
         )
     })
     .onPolygonClick((feature) => {
