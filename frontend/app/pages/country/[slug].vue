@@ -69,7 +69,7 @@ const breadcrumbItems = computed(() =>
   [
     { label: 'Explore', to: '/' },
     country.value?.region
-      ? { label: country.value.region, to: '/' }
+      ? { label: country.value.region, to: `/browse/${encodeURIComponent(country.value.region)}` }
       : null,
     country.value?.name
       ? { label: country.value.name, to: countryPath(country.value), active: true }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { genrePath } from '~/utils/genreSlug'
+import { countryPath, genrePath } from '~/utils/genreSlug'
 import { computed, onMounted } from 'vue'
 import { useRoute, useAsyncData, useApi } from '#imports'
 import { useContentPageSeo } from '~/composables/useContentPageSeo'
@@ -16,6 +16,31 @@ const { data: genres, pending, error, refresh } = await useAsyncData<Genre[]>(
   () => api<Genre[]>(`/genres/browse/${encodeURIComponent(grouping.value)}`),
   { default: () => [] }
 )
+
+/**
+ * Countries in this continent or region that have documented genres, each
+ * linking to its country page. Only the fields needed here are kept, so the
+ * prerendered payload stays small.
+ */
+const { data: allCountries } = await useAsyncData<Array<{ id: string, name: string, region?: string, continent?: string }>>(
+  'browse-country-list',
+  async () => {
+    const list = await api<Array<{ id: string, name: string, region?: string, continent?: string }>>('/countries/all')
+    return list.map(({ id, name, region, continent }) => ({ id, name, region, continent }))
+  },
+  { default: () => [] }
+)
+
+const countries = computed(() => {
+  const counts = new Map<string, number>()
+  for (const g of genres.value) {
+    for (const c of g.countries ?? []) counts.set(c.id, (counts.get(c.id) ?? 0) + 1)
+  }
+  return allCountries.value
+    .filter(c => (c.continent === grouping.value || c.region === grouping.value) && counts.has(c.id))
+    .map(c => ({ ...c, genreCount: counts.get(c.id)! }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+})
 
 // A failed fetch during prerender bakes an error into the static page. Retry on
 // the client so visitors still get the list, and keep the broken copy out of
@@ -62,6 +87,33 @@ useContentPageSeo(() => ({
 
     <!-- CONTINENT / REGION NAVIGATION -->
     <GroupingNav :grouping="grouping" />
+
+    <!-- COUNTRIES -->
+    <nav
+      v-if="countries.length"
+      class="border-b border-border bg-surface"
+      :aria-label="`Countries in ${grouping}`"
+    >
+      <div class="mx-auto flex max-w-[1200px] flex-col gap-2 px-6 py-4 sm:px-10">
+        <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-meta">
+          Countries in {{ grouping }}
+        </p>
+        <ul class="flex flex-wrap gap-2">
+          <li
+            v-for="country in countries"
+            :key="country.id"
+          >
+            <NuxtLink
+              :to="countryPath(country)"
+              class="group inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-2 px-3 py-1.5 text-xs text-label transition-colors hover:border-aurora hover:text-aurora"
+            >
+              {{ country.name }}
+              <span class="font-mono text-meta group-hover:text-aurora">{{ country.genreCount }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+    </nav>
 
     <!-- GENRE GRID -->
     <section class="mx-auto max-w-[1200px] px-6 py-8 sm:px-10 lg:py-10">
