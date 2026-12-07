@@ -1,3 +1,5 @@
+import { buildGenreSlugIndex } from './app/utils/genreSlug'
+
 const productionBackendBaseUrl = 'https://api-audioatlas.azurewebsites.net'
 const localBackendBaseUrl = 'http://localhost:5000'
 const defaultBackendBaseUrl = process.env.NODE_ENV === 'production'
@@ -8,6 +10,38 @@ const apiBase = (process.env.NUXT_PUBLIC_API_BASE || (process.env.NODE_ENV === '
   ? `${backendBaseUrl}/api`
   : '/api')).replace(/\/+$/, '')
 const apiProxyTarget = (process.env.NUXT_API_PROXY_TARGET || defaultBackendBaseUrl).replace(/\/+$/, '')
+
+/**
+ * Every genre gets a prerendered page at /genre/<slug>. The list comes from
+ * the live API when the site is built, so a genre added later gets its static
+ * page (and its sitemap entry) at the next frontend deploy; until then its
+ * page is still served, rendered in the browser.
+ *
+ * If the list cannot be fetched the build fails rather than shipping a sitemap
+ * with every genre missing from it.
+ */
+async function genrePageRoutes(): Promise<string[]> {
+  const url = `${backendBaseUrl}/api/genres`
+  let lastError: unknown
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(url)
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const genres = await res.json() as Array<{ id: string, name: string }>
+      if (!Array.isArray(genres) || genres.length === 0) throw new Error('the API returned no genres')
+      const { entries, collisions } = buildGenreSlugIndex(genres)
+      for (const c of collisions) {
+        console.warn(`[genre-pages] DataQuality: genres ${c.names.map(n => `"${n}"`).join(', ')} share the slug "${c.slug}"; only the first gets /genre/${c.slug}`)
+      }
+      console.info(`[genre-pages] prerendering ${entries.length} genre pages from ${url}`)
+      return entries.map(e => `/genre/${e.slug}`)
+    } catch (err) {
+      lastError = err
+      await new Promise(r => setTimeout(r, attempt * 2000))
+    }
+  }
+  throw new Error(`[genre-pages] could not load the genre list from ${url}: ${lastError instanceof Error ? lastError.message : String(lastError)}`)
+}
 
 export default defineNuxtConfig({
   modules: [
@@ -76,13 +110,24 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2025-01-15',
 
+  hooks: {
+    async 'prerender:routes'({ routes }) {
+      routes.add('/genre-slugs.json')
+      for (const route of await genrePageRoutes()) routes.add(route)
+    }
+  },
+
   // Deployed as a pure static site (Azure Static Web Apps receives only .output/public,
   // no Node runtime). The default node-server preset only prerenders routes listed in
   // routeRules above and never emits sitemap.xml/robots.txt as files, which is why
   // Google Search Console could never fetch them. The static preset crawls the whole
   // app and writes every discoverable route (incl. sitemap.xml/robots.txt) to disk.
   nitro: {
-    preset: 'static'
+    preset: 'static',
+    prerender: {
+      // ~750 genre pages, each one API request. One at a time took minutes.
+      concurrency: 6
+    }
   },
 
   vite: {
@@ -117,21 +162,22 @@ export default defineNuxtConfig({
     enabled: false
   },
 
-  // Genre and country pages only get their data in the browser (they are
-  // query-string URLs on one prerendered shell), so their JSON-LD must update
-  // on the client. In production the module freezes JSON-LD at render time
-  // unless `reactive` is on, which left every genre page with the shell's
-  // generic WebPage node and no DefinedTerm or breadcrumb.
+  // Country pages (and the old /genres?genreId= address) only get their data
+  // in the browser: they are query-string URLs on one prerendered shell, so
+  // their JSON-LD must update on the client. In production the module freezes
+  // JSON-LD at render time unless `reactive` is on, which left every such page
+  // with the shell's generic WebPage node.
   schemaOrg: {
     reactive: true
   },
 
-  // Canonical URLs. Genre and country pages are addressed by query string
-  // (/genres?genreId=…, /CountryPage?countryId=…), so those ids must survive
-  // into the canonical; by default the module strips them, which made every
-  // genre page declare itself a duplicate of the bare /genres shell. Paths are
-  // also kept in their real case: /CountryPage and /browse/Africa are the URLs
-  // the site links to, and a lowercased canonical pointed at different URLs.
+  // Canonical URLs. Country pages are addressed by query string
+  // (/CountryPage?countryId=…), so that id must survive into the canonical; by
+  // default the module strips it, which made every country page declare itself
+  // a duplicate of the bare shell. genreId is kept for the old genre address,
+  // which now forwards to /genre/<slug>. Paths are also kept in their real
+  // case: /CountryPage and /browse/Africa are the URLs the site links to, and a
+  // lowercased canonical pointed at different URLs.
   seo: {
     canonicalQueryWhitelist: ['genreId', 'countryId'],
     canonicalLowercase: false
@@ -151,14 +197,16 @@ export default defineNuxtConfig({
     skipInspections: ['no-uppercase-chars']
   },
 
-  // The sitemap lists the prerendered pages: the static pages plus every
-  // /browse/<continent|region> page, which the prerender crawler reaches from
-  // the continent links on the home page.
+  // The sitemap lists the prerendered pages: the static pages, every
+  // /browse/<continent|region> page, and every /genre/<slug> page (see
+  // genrePageRoutes above). A genre page whose description is under
+  // MIN_INDEXABLE_DESCRIPTION_LENGTH is prerendered with `noindex`, and the
+  // sitemap module leaves any prerendered page marked noindex out, so thin
+  // genres stay out of the sitemap until they are enriched and the site is
+  // rebuilt.
   //
-  // Genre and country pages are not listed. They live at query-string URLs on
-  // a single prerendered shell, so their content only exists after JavaScript
-  // runs. Listing them is part of the planned move to path-based pages
-  // (/genre/<slug>, /country/<slug>), gated on curation coverage.
+  // Country pages are not listed yet. They still live at query-string URLs on
+  // a single prerendered shell (/CountryPage?countryId=…).
   sitemap: {
     strictNuxtContentPaths: false,
     exclude: [

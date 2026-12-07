@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { genrePath } from '~/utils/genreSlug'
 import type { Genre } from '~/types/genre'
 
 defineProps<{
@@ -27,7 +28,7 @@ defineProps<{
         <NuxtLink
           v-for="genre in genres"
           :key="genre.id"
-          :to="`/genres?genreId=${genre.id}`"
+          :to="genrePath(genre)"
           class="block px-4 py-2.5 text-sm text-space-50 transition-colors hover:bg-[#111420] hover:text-aurora"
         >
           {{ genre.name }}

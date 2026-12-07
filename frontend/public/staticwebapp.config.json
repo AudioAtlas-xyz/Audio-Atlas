@@ -12,7 +12,7 @@
     }
   ],
   "navigationFallback": {
-    "rewrite": "/index.html",
+    "rewrite": "/200.html",
     "exclude": [
       "/api/*",
       "/_nuxt/*",

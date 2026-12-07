@@ -100,6 +100,13 @@ If something *couldn't* run, say so distinctly from "ran and found nothing".
 and **any dead internal link fails the build**. A link to a route that doesn't exist (`/contributors/:id`
 was one) breaks CI for everyone. Before adding a dynamic `:to`, confirm the route exists.
 
+**The frontend build reads the live genre list.** Every genre is prerendered at `/genre/<slug>` (slug from
+`app/utils/genreSlug.ts`), so `npm run build` fetches `/api/genres` and one `/api/genres/{id}` per genre. If the
+list can't be fetched, or a genre page fails after retries, the build fails on purpose rather than ship a sitemap
+with the genres missing. Genres with a description under `MIN_INDEXABLE_DESCRIPTION_LENGTH` are prerendered with
+`noindex`, which also keeps them out of `sitemap.xml`. New genres and enriched descriptions reach the sitemap at the
+next frontend deploy. Old `/genres?genreId=` links forward to the new pages in the browser.
+
 **CI is path-filtered.** `Backend CICD.yml` runs on `Backend/**`, `Frontend CICD.yml` on `frontend/**`.
 A backend-only run of PRs can leave a frontend break undetected for weeks.
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { genrePath } from '~/utils/genreSlug'
 import { ref, computed, watch } from 'vue'
 import { useRoute, useAsyncData, useHead, useApi } from '#imports'
 import type { Genre } from '~/types/genre'
@@ -138,9 +139,10 @@ async function submit() {
   }
 }
 
-const genreHref = computed(() =>
-  genreId.value ? `/genres?genreId=${genreId.value}` : '/'
-)
+const genreHref = computed(() => {
+  if (genre.value) return genrePath(genre.value)
+  return genreId.value ? `/genres?genreId=${genreId.value}` : '/'
+})
 
 const canSuggest = computed(() =>
   !!user.value && !user.value.roles?.includes('Banned')

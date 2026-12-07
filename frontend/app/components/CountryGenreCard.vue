@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { genrePath } from '~/utils/genreSlug'
 import { computed } from 'vue'
 import type { NestedGenre } from '~/types/nestedgenre'
 
@@ -81,7 +82,7 @@ const statusTone = computed(() => {
     </p>
 
     <div class="flex items-center justify-between border-t border-border pt-4 text-[11px] text-meta">
-    <UButton :to="`/genres?genreId=${props.genre.id}`" variant="link" class="text-aurora">
+    <UButton :to="genrePath(props.genre)" variant="link" class="text-aurora">
       See Genre Detail →
     </UButton>
     </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { genrePath } from '~/utils/genreSlug'
 import { computed, ref, watch } from 'vue'
 import type { Country } from '~/types/country'
 import { useApi } from '@/composables/useApi'
@@ -144,7 +145,7 @@ const errorMessage = computed(() => {
                 <NuxtLink
                   v-for="genre in data.genres"
                   :key="genre.id"
-                  :to="`/genres?genreId=${genre.id}`"
+                  :to="genrePath(genre)"
                   class="block transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8ddbe6] hover:shadow-[0_0_15px_rgba(141,219,230,0.15)]"
                 >
                 <!--class="border border-border bg-surface shadow-none"-->
