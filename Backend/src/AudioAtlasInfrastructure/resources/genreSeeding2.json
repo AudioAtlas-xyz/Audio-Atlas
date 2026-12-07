@@ -15949,5 +15949,38 @@
       "currentDescription": "Andean music tied to the Bolivian tinku ritual, marked by heavy percussion and communal chant.",
       "description": "Tinku is a Bolivian Quechua tradition from Norte Potosí; in Quechua the word means \"meeting\" or \"encounter\". It began as a form of ritual combat, in which people from different communities meet and open the festivities with dancing and chanting. Large tinkus are held in Potosí in the first weeks of May, pututu horn trumpets were used to call people to them, and the dance is known for colourful costumes."
     }
+  ],
+  "genreRenames": [
+    {
+      "id": "256dd9a9-e2ae-470f-8abf-af8baf88d568",
+      "currentName": "Tanghetto",
+      "name": "Electrotango",
+      "reason": "Tanghetto is a band; the style it plays is electrotango (the genre already listed Electrotango as an alias and sources the Electrotango article)."
+    }
+  ],
+  "genreMerges": [
+    {
+      "fromId": "a9bdbcbe-6395-4f3e-bbbe-389cfb4b9aec",
+      "fromName": "Cumbia Chicha",
+      "intoId": "08aa5c91-5bb9-499a-8b67-7ac2dc6683af",
+      "intoName": "Chicha (Andean Cumbia)",
+      "moveSources": true,
+      "reason": "Same style as Chicha (Andean Cumbia); Cumbia Chicha was listed as its subgenre and as similar to it."
+    },
+    {
+      "fromId": "10fced36-0b27-41ec-928c-b8ebea325c07",
+      "fromName": "Nueva Trova",
+      "intoId": "0ca70e9b-d845-4e89-ab69-7e45f011ff01",
+      "intoName": "Nueva Trova",
+      "moveSources": false,
+      "reason": "Duplicate name. The Cuban entry survives; the duplicate's nueva canción source and Chile/Argentina links are not moved, as they describe nueva canción rather than nueva trova."
+    }
+  ],
+  "genreArchives": [
+    {
+      "id": "82c1543f-1def-4e9d-ba57-608aaa1c0acd",
+      "name": "West African Popular Music",
+      "reason": "A broad umbrella term rather than a genre. Its subgenres keep their own countries and stay on the globe; an admin can restore it."
+    }
   ]
 }

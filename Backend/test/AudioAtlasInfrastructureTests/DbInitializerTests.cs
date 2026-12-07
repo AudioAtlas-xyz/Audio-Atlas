@@ -359,6 +359,154 @@ public class DbInitializerTests
         Assert.Contains(logger.Entries, e => e.Message.Contains("unknown genre 'Forró'"));
     }
 
+    private static async Task<Guid> AddUserAsync(DbInitializerTestHarness harness)
+    {
+        var user = new ApplicationUser { UserName = "System", Email = "system@example.test" };
+        harness.Context.Users.Add(user);
+        await harness.Context.SaveChangesAsync();
+        return user.Id;
+    }
+
+    private static JsonElement Json(object payload) =>
+        JsonDocument.Parse(JsonSerializer.Serialize(payload)).RootElement.Clone();
+
+    [Fact]
+    public async Task ApplyCatalogueFixes_renames_a_genre_and_drops_the_now_redundant_alias()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        var genre = new AudioAtlasDomain.Genres.Genre { Name = "Tanghetto" };
+        genre.Aliases.Add(new AudioAtlasDomain.Genres.GenreAlias { Genre = genre, Alias = "Electrotango" });
+        harness.Context.Genres.Add(genre);
+        await harness.Context.SaveChangesAsync();
+        JsonElement fixes = Json(new { genreRenames = new[] { new { id = genre.Id, currentName = "Tanghetto", name = "Electrotango" } } });
+
+        await DbInitializer.ApplyCatalogueFixesAsync(harness.Context, fixes, Guid.NewGuid(), logger);
+        await DbInitializer.ApplyCatalogueFixesAsync(harness.Context, fixes, Guid.NewGuid(), logger);
+
+        var renamed = await harness.Context.Genres.Include(g => g.Aliases).SingleAsync(g => g.Id == genre.Id);
+        Assert.Equal("Electrotango", renamed.Name);
+        Assert.Empty(renamed.Aliases);
+        Assert.DoesNotContain(logger.Entries, e => e.Level == LogLevel.Warning);
+        Assert.Contains(logger.Entries, e => e.Message.Contains("0 applied, 1 already applied, 0 skipped"));
+    }
+
+    [Fact]
+    public async Task ApplyCatalogueFixes_keeps_a_name_a_curator_changed_since()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        var genre = new AudioAtlasDomain.Genres.Genre { Name = "Curated Name" };
+        harness.Context.Genres.Add(genre);
+        await harness.Context.SaveChangesAsync();
+
+        await DbInitializer.ApplyCatalogueFixesAsync(harness.Context,
+            Json(new { genreRenames = new[] { new { id = genre.Id, currentName = "Tanghetto", name = "Electrotango" } } }),
+            Guid.NewGuid(), logger);
+
+        Assert.Equal("Curated Name", (await harness.Context.Genres.SingleAsync(g => g.Id == genre.Id)).Name);
+        Assert.Contains(logger.Entries, e => e.Level == LogLevel.Warning && e.Message.Contains("DataQuality"));
+    }
+
+    [Fact]
+    public async Task ApplyCatalogueFixes_merges_a_duplicate_into_its_survivor_and_archives_it()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        var user = new ApplicationUser { UserName = "fan", Email = "fan@example.test" };
+        harness.Context.Users.Add(user);
+        var into = new AudioAtlasDomain.Genres.Genre { Name = "Chicha (Andean Cumbia)" };
+        var from = new AudioAtlasDomain.Genres.Genre { Name = "Cumbia Chicha" };
+        from.Aliases.Add(new AudioAtlasDomain.Genres.GenreAlias { Genre = from, Alias = "Cumbia Amazónica" });
+        from.Sources.Add(new AudioAtlasDomain.Genres.GenreSource { Genre = from, SourceLink = "https://example.test/chicha" });
+        from.Favoritees.Add(user);
+        harness.Context.Genres.AddRange(into, from);
+        await harness.Context.SaveChangesAsync();
+        Guid systemUserId = user.Id;
+        JsonElement fixes = Json(new
+        {
+            genreMerges = new[] { new { fromId = from.Id, fromName = "Cumbia Chicha", intoId = into.Id, intoName = "Chicha (Andean Cumbia)", moveSources = true } }
+        });
+
+        await DbInitializer.ApplyCatalogueFixesAsync(harness.Context, fixes, systemUserId, logger);
+        await DbInitializer.ApplyCatalogueFixesAsync(harness.Context, fixes, systemUserId, logger);
+
+        var survivor = await harness.Context.Genres
+            .Include(g => g.Aliases).Include(g => g.Sources).Include(g => g.Favoritees)
+            .SingleAsync(g => g.Id == into.Id);
+        Assert.Equal(["Cumbia Amazónica", "Cumbia Chicha"], survivor.Aliases.Select(a => a.Alias).Order().ToArray());
+        Assert.Single(survivor.Sources);
+        Assert.Single(survivor.Favoritees);
+        Assert.False(await harness.Context.Genres.AnyAsync(g => g.Id == from.Id));
+        var archived = await harness.Context.Genres.IgnoreQueryFilters().SingleAsync(g => g.Id == from.Id);
+        Assert.True(archived.IsArchived);
+        Assert.Equal(systemUserId, archived.ArchivedById);
+        Assert.DoesNotContain(logger.Entries, e => e.Level == LogLevel.Warning);
+    }
+
+    [Fact]
+    public async Task ApplyCatalogueFixes_merges_same_named_duplicates_so_a_description_update_can_apply()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        Guid systemUserId = await AddUserAsync(harness);
+        var keep = new AudioAtlasDomain.Genres.Genre { Name = "Nueva Trova", Description = "Copy one." };
+        var dupe = new AudioAtlasDomain.Genres.Genre { Name = "Nueva Trova", Description = "Copy one." };
+        dupe.Sources.Add(new AudioAtlasDomain.Genres.GenreSource { Genre = dupe, SourceLink = "https://example.test/other" });
+        harness.Context.Genres.AddRange(keep, dupe);
+        await harness.Context.SaveChangesAsync();
+
+        await DbInitializer.ApplyCatalogueFixesAsync(harness.Context,
+            Json(new { genreMerges = new[] { new { fromId = dupe.Id, fromName = "Nueva Trova", intoId = keep.Id, intoName = "Nueva Trova", moveSources = false } } }),
+            systemUserId, logger);
+        await DbInitializer.ApplyDescriptionUpdatesAsync(harness.Context,
+            DescriptionUpdates(("Nueva Trova", "Copy one.", "New.")), logger);
+
+        var survivor = await harness.Context.Genres.Include(g => g.Aliases).Include(g => g.Sources).SingleAsync(g => g.Name == "Nueva Trova");
+        Assert.Equal(keep.Id, survivor.Id);
+        Assert.Equal("New.", survivor.Description);
+        Assert.Empty(survivor.Aliases);
+        Assert.Empty(survivor.Sources);
+    }
+
+    [Fact]
+    public async Task ApplyCatalogueFixes_archives_a_genre_once()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        Guid systemUserId = await AddUserAsync(harness);
+        var genre = new AudioAtlasDomain.Genres.Genre { Name = "West African Popular Music" };
+        harness.Context.Genres.Add(genre);
+        await harness.Context.SaveChangesAsync();
+        JsonElement fixes = Json(new { genreArchives = new[] { new { id = genre.Id, name = "West African Popular Music", reason = "Umbrella term" } } });
+
+        await DbInitializer.ApplyCatalogueFixesAsync(harness.Context, fixes, systemUserId, logger);
+        await DbInitializer.ApplyCatalogueFixesAsync(harness.Context, fixes, systemUserId, logger);
+
+        Assert.False(await harness.Context.Genres.AnyAsync(g => g.Id == genre.Id));
+        Assert.Contains(logger.Entries, e => e.Message.Contains("0 applied, 1 already applied, 0 skipped"));
+    }
+
+    [Fact]
+    public void Every_seeded_catalogue_fix_names_its_genres_by_id_and_name()
+    {
+        using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(SeedFilePath()));
+        foreach ((string section, string[] idKeys, string[] nameKeys) in new[]
+        {
+            ("genreRenames", new[] { "id" }, new[] { "currentName", "name" }),
+            ("genreMerges", new[] { "fromId", "intoId" }, new[] { "fromName", "intoName" }),
+            ("genreArchives", new[] { "id" }, new[] { "name" }),
+        })
+        {
+            if (!doc.RootElement.TryGetProperty(section, out JsonElement entries)) continue;
+            foreach (JsonElement entry in entries.EnumerateArray())
+            {
+                foreach (string key in idKeys) Assert.True(Guid.TryParse(entry.GetProperty(key).GetString(), out _), $"{section}: {key} is not a GUID");
+                foreach (string key in nameKeys) Assert.False(string.IsNullOrWhiteSpace(entry.GetProperty(key).GetString()), $"{section}: {key} is empty");
+            }
+        }
+    }
+
     [Fact]
     public void Every_seeded_description_update_names_its_genre_and_new_text()
     {

@@ -179,6 +179,7 @@ public class DbInitializer
         logger.LogInformation("Supplemental genres: {Count} mapped", genreMapping.Count);
 
         await BackfillExampleSongsAsync(dbContext, root, logger);
+        await ApplyCatalogueFixesAsync(dbContext, root, systemUser.Id, logger);
         await ApplyDescriptionUpdatesAsync(dbContext, root, logger);
 
 
@@ -537,6 +538,167 @@ public class DbInitializer
 
         logger.LogInformation(
             "Supplemental description updates: {Applied} applied, {AlreadyApplied} already applied, {Skipped} skipped",
+            applied, alreadyApplied, skipped);
+    }
+
+    /// <summary>
+    /// Applies the reviewed catalogue fixes in the "genreRenames", "genreMerges"
+    /// and "genreArchives" sections.
+    /// </summary>
+    /// <remarks>
+    /// Each entry names its genre by database id and by its expected current
+    /// name, and applies only while both still match, so a curator's later edit
+    /// is never overridden and a stale entry can never hit the wrong row.
+    /// Like the description updates this runs on every startup: an entry that
+    /// has already landed is skipped quietly, and anything that cannot apply
+    /// logs a DataQuality warning.
+    ///
+    /// Nothing is hard-deleted. A merge moves the duplicate's aliases (and,
+    /// when <c>moveSources</c> is set, its sources) and its favourites onto the
+    /// surviving genre, keeps the duplicate's name as an alias where it differs,
+    /// then archives the duplicate. An archive is the same soft delete curators
+    /// use, so an admin can restore any of these rows.
+    /// </remarks>
+    internal static async Task ApplyCatalogueFixesAsync(AppDbContext dbContext, JsonElement root, Guid systemUserId, ILogger<DbInitializer> logger)
+    {
+        int applied = 0;
+        int alreadyApplied = 0;
+        int skipped = 0;
+
+        async Task<Genre?> FindAsync(string? id, string? name, string section)
+        {
+            if (!Guid.TryParse(id, out Guid guid) || string.IsNullOrWhiteSpace(name))
+            {
+                logger.LogWarning("DataQuality: {Section} entry is missing a valid id or name; skipping.", section);
+                return null;
+            }
+
+            Genre? genre = await dbContext.Genres.IgnoreQueryFilters()
+                .Include(g => g.Aliases)
+                .Include(g => g.Sources)
+                .Include(g => g.Favoritees)
+                .FirstOrDefaultAsync(g => g.Id == guid);
+            if (genre == null)
+            {
+                logger.LogWarning("DataQuality: {Section} entry references unknown genre id {Id} ('{Genre}'); skipping.", section, guid, name);
+            }
+            return genre;
+        }
+
+        void Archive(Genre genre)
+        {
+            genre.IsArchived = true;
+            genre.ArchivedAt = DateTime.UtcNow;
+            genre.ArchivedById = systemUserId;
+        }
+
+        if (root.TryGetProperty("genreRenames", out JsonElement renames) && renames.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement entry in renames.EnumerateArray())
+            {
+                string? currentName = TryGetStringProperty(entry, "currentName");
+                string? newName = TryGetStringProperty(entry, "name");
+                Genre? genre = await FindAsync(TryGetStringProperty(entry, "id"), currentName, "genreRenames");
+                if (genre == null || string.IsNullOrWhiteSpace(newName)) { skipped++; continue; }
+
+                if (genre.Name == newName) { alreadyApplied++; continue; }
+                if (genre.Name != currentName || genre.IsArchived)
+                {
+                    logger.LogWarning("DataQuality: genre '{Genre}' changed since the rename to '{NewName}' was written; skipping.", currentName, newName);
+                    skipped++;
+                    continue;
+                }
+                if (await dbContext.Genres.AnyAsync(g => g.Name == newName))
+                {
+                    logger.LogWarning("DataQuality: cannot rename '{Genre}' to '{NewName}': a genre with that name already exists; merge them instead.", currentName, newName);
+                    skipped++;
+                    continue;
+                }
+
+                genre.Aliases.Where(a => string.Equals(a.Alias, newName, StringComparison.OrdinalIgnoreCase))
+                    .ToList().ForEach(a => dbContext.Remove(a));
+                genre.Name = newName;
+                applied++;
+            }
+        }
+
+        if (root.TryGetProperty("genreMerges", out JsonElement merges) && merges.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement entry in merges.EnumerateArray())
+            {
+                string? fromName = TryGetStringProperty(entry, "fromName");
+                string? intoName = TryGetStringProperty(entry, "intoName");
+                Genre? from = await FindAsync(TryGetStringProperty(entry, "fromId"), fromName, "genreMerges");
+                Genre? into = await FindAsync(TryGetStringProperty(entry, "intoId"), intoName, "genreMerges");
+                if (from == null || into == null || from.Id == into.Id) { skipped++; continue; }
+
+                if (from.IsArchived) { alreadyApplied++; continue; }
+                if (from.Name != fromName || into.Name != intoName || into.IsArchived)
+                {
+                    logger.LogWarning("DataQuality: genres changed since the merge of '{From}' into '{Into}' was written; skipping.", fromName, intoName);
+                    skipped++;
+                    continue;
+                }
+
+                bool HasAlias(string alias) =>
+                    string.Equals(into.Name, alias, StringComparison.OrdinalIgnoreCase)
+                    || into.Aliases.Any(a => string.Equals(a.Alias, alias, StringComparison.OrdinalIgnoreCase));
+
+                foreach (string alias in from.Aliases.Select(a => a.Alias).Append(from.Name).ToList())
+                {
+                    if (!HasAlias(alias)) into.Aliases.Add(new GenreAlias { Genre = into, GenreId = into.Id, Alias = alias });
+                }
+
+                if (TryGetBoolProperty(entry, "moveSources"))
+                {
+                    foreach (GenreSource source in from.Sources)
+                    {
+                        if (!into.Sources.Any(s => string.Equals(s.SourceLink, source.SourceLink, StringComparison.OrdinalIgnoreCase)))
+                        {
+                            into.Sources.Add(new GenreSource { Genre = into, GenreId = into.Id, SourceLink = source.SourceLink });
+                        }
+                    }
+                }
+
+                foreach (ApplicationUser user in from.Favoritees.ToList())
+                {
+                    if (!into.Favoritees.Any(u => u.Id == user.Id)) into.Favoritees.Add(user);
+                    from.Favoritees.Remove(user);
+                }
+
+                Archive(from);
+                applied++;
+            }
+        }
+
+        if (root.TryGetProperty("genreArchives", out JsonElement archives) && archives.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement entry in archives.EnumerateArray())
+            {
+                string? name = TryGetStringProperty(entry, "name");
+                Genre? genre = await FindAsync(TryGetStringProperty(entry, "id"), name, "genreArchives");
+                if (genre == null) { skipped++; continue; }
+
+                if (genre.IsArchived) { alreadyApplied++; continue; }
+                if (genre.Name != name)
+                {
+                    logger.LogWarning("DataQuality: genre '{Genre}' changed since its archive entry was written; skipping.", name);
+                    skipped++;
+                    continue;
+                }
+
+                Archive(genre);
+                applied++;
+            }
+        }
+
+        if (applied > 0)
+        {
+            await dbContext.SaveChangesAsync();
+        }
+
+        logger.LogInformation(
+            "Supplemental catalogue fixes: {Applied} applied, {AlreadyApplied} already applied, {Skipped} skipped",
             applied, alreadyApplied, skipped);
     }
 
