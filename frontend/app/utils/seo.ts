@@ -43,12 +43,20 @@ export function hasIndexableDescription(text: string | null | undefined): boolea
 export function listNames(names: string[], max = 3): string {
   const unique = [...new Set(names.filter(Boolean))]
   if (unique.length === 0) return ''
-  if (unique.length === 1) return unique[0]!
-  if (unique.length <= max) return `${unique.slice(0, -1).join(', ')} and ${unique.at(-1)}`
+  if (unique.length === 1) return unique.join('')
+  if (unique.length <= max) return `${unique.slice(0, -1).join(', ')} and ${unique.slice(-1).join('')}`
   return `${unique.slice(0, max).join(', ')} and ${unique.length - max} more`
 }
 
 /** Source links that identify the same entity elsewhere, for schema.org `sameAs`. */
 export function sameAsLinks(links: string[]): string[] {
-  return links.filter(l => /^https:\/\/([a-z]+\.)?(wikipedia\.org|wikidata\.org)\//i.test(l))
+  return links.filter((link) => {
+    try {
+      const { protocol, hostname } = new URL(link)
+      const host = hostname.toLowerCase()
+      return protocol === 'https:' && ['wikipedia.org', 'wikidata.org'].some(d => host === d || host.endsWith(`.${d}`))
+    } catch {
+      return false
+    }
+  })
 }
