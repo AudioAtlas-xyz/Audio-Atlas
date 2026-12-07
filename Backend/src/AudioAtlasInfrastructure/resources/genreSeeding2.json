@@ -298,7 +298,8 @@
     "pop-sunda": "Pop Sunda",
     "tassou": "Tassou",
     "tcha-tcho": "Tcha Tcho",
-    "yemeni-homayni": "Yemeni Homayni"
+    "yemeni-homayni": "Yemeni Homayni",
+    "electrotango": "Electrotango"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -11442,6 +11443,10 @@
     {
       "genreId": "yemeni-homayni",
       "sourceLink": "https://ar.wikipedia.org/wiki/%D8%B4%D8%B9%D8%B1_%D8%AD%D9%85%D9%8A%D9%86%D9%8A"
+    },
+    {
+      "genreId": "electrotango",
+      "sourceLink": "https://en.wikipedia.org/wiki/Nuevo_tango#Music"
     }
   ],
   "genreAliases": [
@@ -16008,6 +16013,11 @@
       "genre": "Yemeni Homayni",
       "currentDescription": "A sung poetic tradition from Yemen using colloquial Arabic verse accompanied by the qanbus lute. It has shaped both Sanaani art song and broader Gulf music traditions.",
       "description": "Humayni poetry is the sung vernacular poetry of Yemen and the south of the Arabian Peninsula, the counterpart of Nabati poetry elsewhere in the peninsula and of zajal in other Arab countries. It takes many forms, including mubayyat and muwashshah verse, and a melody enriches it, though it is not required. Mohammed Hamoud Al-Harithi is regarded as the most famous singer of Sanaani humayni. The name may come from al-Humayniya, a village near Hays in Hodeidah."
+    },
+    {
+      "genre": "Electrotango",
+      "currentDescription": "Tango-electronic fusion pairing tango motifs with programmed beats, synths, and modern texture.",
+      "description": "Electrotango belongs to neotango, tango composed or orchestrated in the 21st century, which often fuses electronic and acoustic sounds. It grows out of nuevo tango, opened up by Astor Piazzolla from the 1950s when he brought the saxophone, electric guitar and new harmonic and melodic structures into tango. Artists in the style include Gotan Project, Bajofondo, Tanghetto, Electrocutango, Federico Aubele and Otros Aires."
     }
   ],
   "genreRenames": [
