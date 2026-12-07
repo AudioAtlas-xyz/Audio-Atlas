@@ -64,12 +64,11 @@ const nowPlaying = computed(() =>
 )
 
 const shuffle = (ids: string[]) => {
-  const a = [...ids]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j]!, a[i]!]
-  }
-  return a
+  // Sort by a random key: no index arithmetic, and plenty for a handful of genres.
+  return ids
+    .map(id => ({ id, key: Math.random() }))
+    .sort((x, y) => x.key - y.key)
+    .map(x => x.id)
 }
 
 const play = (genreId?: string) => {
@@ -79,7 +78,7 @@ const play = (genreId?: string) => {
   nowPlayingId.value = genreId ?? playOrder.value[0] ?? null
   // Play buttons further down the list would otherwise start a player the
   // visitor cannot see.
-  nextTick(() => playerSlot.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
+  void nextTick(() => playerSlot.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
 }
 
 const playNext = () => {
