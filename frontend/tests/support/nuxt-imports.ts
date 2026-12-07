@@ -8,8 +8,11 @@ type AsyncDataResult<T> = {
 
 let routeState = {
   query: {} as Record<string, unknown>,
+  params: {} as Record<string, unknown>,
+  path: '/CountryPage',
   fullPath: '/CountryPage'
 }
+let navigations: string[] = []
 
 let asyncDataOverride: AsyncDataResult<unknown> | null = null
 let fetchCalls: string[] = []
@@ -27,8 +30,11 @@ let mockApiFunction = async <T>(_url: string): Promise<T> => null as T
 export function __resetNuxtMocks() {
   routeState = {
     query: {},
+    params: {},
+    path: '/CountryPage',
     fullPath: '/CountryPage'
   }
+  navigations = []
   asyncDataOverride = null
   fetchCalls = []
   headEntries = []
@@ -41,8 +47,20 @@ export function __resetNuxtMocks() {
   mockApiFunction = async <T>(_url: string): Promise<T> => null as T
 }
 
-export function __setRoute(query: Record<string, unknown>, fullPath = '/CountryPage') {
-  routeState = { query, fullPath }
+export function __setRoute(query: Record<string, unknown>, fullPath = '/CountryPage', params: Record<string, unknown> = {}) {
+  routeState = { query, params, path: fullPath.split('?')[0]!, fullPath }
+}
+
+export function __getNavigations() {
+  return [...navigations]
+}
+
+export async function navigateTo(to: string) {
+  navigations.push(to)
+}
+
+export function createError(input: { statusMessage?: string }) {
+  return new Error(input.statusMessage)
 }
 
 export function __setAsyncDataResult(result: AsyncDataResult<unknown> | null) {
@@ -92,25 +110,26 @@ export async function useAsyncData<T>(
     return {
       data: ref(asyncDataOverride.data as T),
       pending: ref(asyncDataOverride.pending),
-      error: ref(asyncDataOverride.error)
+      error: ref(asyncDataOverride.error),
+      refresh: async () => {}
     }
   }
 
-  try {
-    const resolved = await handler()
-
-    return {
-      data: ref((resolved ?? options?.default?.()) as T),
-      pending: ref(false),
-      error: ref<Error | null>(null)
-    }
-  } catch (error) {
-    return {
-      data: ref(options?.default?.() as T),
-      pending: ref(false),
-      error: ref(error as Error)
+  const data = ref(options?.default?.() as T)
+  const pending = ref(false)
+  const error = ref<Error | null>(null)
+  const refresh = async () => {
+    try {
+      const resolved = await handler()
+      data.value = (resolved ?? options?.default?.()) as T
+      error.value = null
+    } catch (caught) {
+      data.value = options?.default?.() as T
+      error.value = caught as Error
     }
   }
+  await refresh()
+  return { data, pending, error, refresh }
 }
 
 export function useHead(input: Record<string, unknown> | (() => Record<string, unknown>)) {

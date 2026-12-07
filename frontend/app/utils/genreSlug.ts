@@ -1,5 +1,5 @@
 /**
- * URL slugs for genre pages (/genre/<slug>).
+ * URL slugs for genre pages (/genre/<slug>) and country pages (/country/<slug>).
  *
  * The slug is derived from the genre's name alone, so any component that has
  * a genre's name can link to its page without another request. Genre names
@@ -34,13 +34,19 @@ export function genrePath(genre: { name: string }): string {
   return `/genre/${genreSlug(genre.name)}`
 }
 
+/** Site-relative path of a country's page. Same slug rules as genres. */
+export function countryPath(country: { name: string }): string {
+  return `/country/${genreSlug(country.name)}`
+}
+
 export interface GenreSlugEntry {
   id: string
   slug: string
 }
 
 /**
- * Slug-to-id index for the genre catalogue. When two names reduce to the same
+ * Slug-to-id index for the genre catalogue (and, with the same rules, the
+ * country list). When two names reduce to the same
  * slug, the genre listed first keeps it and the collision is reported so the
  * build log shows it; the other genre is still reachable by its old
  * `/genres?genreId=` URL.

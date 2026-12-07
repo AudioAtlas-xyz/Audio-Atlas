@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { genrePath } from '~/utils/genreSlug'
+import { countryPath, genrePath } from '~/utils/genreSlug'
 import { ref, watch, onMounted, onUnmounted, computed } from 'vue'
 import type { Genre } from '~/types/genre'
 import type { Country } from '~/types/country'
@@ -162,7 +162,7 @@ watch(searchTerm, (value) => {
         <NuxtLink
           v-for="country in countryMatches"
           :key="`country-${country.id}`"
-          :to="`/CountryPage?countryId=${country.id}`"
+          :to="countryPath(country)"
           class="search-result"
           @click="closeDropdown"
         >

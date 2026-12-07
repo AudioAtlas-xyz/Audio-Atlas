@@ -100,8 +100,11 @@ If something *couldn't* run, say so distinctly from "ran and found nothing".
 and **any dead internal link fails the build**. A link to a route that doesn't exist (`/contributors/:id`
 was one) breaks CI for everyone. Before adding a dynamic `:to`, confirm the route exists.
 
-**The frontend build reads the live genre list.** Every genre is prerendered at `/genre/<slug>` (slug from
-`app/utils/genreSlug.ts`), so `npm run build` fetches `/api/genres` and one `/api/genres/{id}` per genre. If the
+**The frontend build reads the live genre and country lists.** Every genre is prerendered at `/genre/<slug>`
+and every country at `/country/<slug>` (slugs from `app/utils/genreSlug.ts`), so `npm run build` fetches
+`/api/genres`, `/api/countries/all` and one detail request per genre and country. Countries with no genres are
+prerendered with `noindex` and left out of the sitemap, like thin genres. Old `/CountryPage?countryId=` links
+forward to the new pages. The site rebuilds nightly (see `Frontend CICD.yml`). If the
 list can't be fetched, or a genre page fails after retries, the build fails on purpose rather than ship a sitemap
 with the genres missing. Genres with a description under `MIN_INDEXABLE_DESCRIPTION_LENGTH` are prerendered with
 `noindex`, which also keeps them out of `sitemap.xml`. New genres and enriched descriptions reach the sitemap at the
