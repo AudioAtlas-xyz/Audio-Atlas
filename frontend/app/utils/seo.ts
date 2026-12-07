@@ -13,7 +13,7 @@ export const SITE_URL = 'https://audioatlas.xyz'
  * but kept out of search results until a contributor enriches it. Thin pages
  * in bulk can drag down how search engines rate the whole domain.
  */
-export const MIN_INDEXABLE_DESCRIPTION_LENGTH = 80
+export const MIN_INDEXABLE_DESCRIPTION_LENGTH = 200
 
 /** Meta descriptions are cut at roughly this length in search results. */
 const META_DESCRIPTION_MAX = 160
