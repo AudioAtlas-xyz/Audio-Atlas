@@ -217,7 +217,23 @@
     "nha-nhac": "Nha Nhac",
     "phleng-phuea-chiwit": "Phleng Phuea Chiwit",
     "pinoy-rock": "Pinoy Rock",
-    "quan-ho": "Quan Ho"
+    "quan-ho": "Quan Ho",
+    "bihu-geet": "Bihu Geet",
+    "carnatic-classical": "Carnatic Classical",
+    "indian-film-music": "Indian Film Music",
+    "khyal": "Khyal",
+    "lavani": "Lavani",
+    "rabindra-sangeet": "Rabindra Sangeet",
+    "sopana-sangeetham": "Sopana Sangeetham",
+    "amanes": "Amanes",
+    "anadolu-rock": "Anadolu Rock",
+    "ardah": "Ardah",
+    "ashik": "Ashik",
+    "chalghi-baghdad": "Chalghi Baghdad",
+    "fijiri": "Fijiri",
+    "kurdish-folk-music": "Kurdish Folk Music",
+    "sawt": "Sawt",
+    "turku": "Turku"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -10997,6 +11013,70 @@
     {
       "genreId": "quan-ho",
       "sourceLink": "https://en.wikipedia.org/wiki/Quan_h%E1%BB%8D"
+    },
+    {
+      "genreId": "bihu-geet",
+      "sourceLink": "https://en.wikipedia.org/wiki/Bihu_dance"
+    },
+    {
+      "genreId": "carnatic-classical",
+      "sourceLink": "https://en.wikipedia.org/wiki/Carnatic_music"
+    },
+    {
+      "genreId": "indian-film-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Hindi_film_music"
+    },
+    {
+      "genreId": "khyal",
+      "sourceLink": "https://en.wikipedia.org/wiki/Khyal"
+    },
+    {
+      "genreId": "lavani",
+      "sourceLink": "https://en.wikipedia.org/wiki/Lavani"
+    },
+    {
+      "genreId": "rabindra-sangeet",
+      "sourceLink": "https://en.wikipedia.org/wiki/Rabindra_Sangeet"
+    },
+    {
+      "genreId": "sopana-sangeetham",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sopana_Sangeetham"
+    },
+    {
+      "genreId": "amanes",
+      "sourceLink": "https://en.wikipedia.org/wiki/Amanes"
+    },
+    {
+      "genreId": "anadolu-rock",
+      "sourceLink": "https://en.wikipedia.org/wiki/Anatolian_rock"
+    },
+    {
+      "genreId": "ardah",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ardah"
+    },
+    {
+      "genreId": "ashik",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ashik"
+    },
+    {
+      "genreId": "chalghi-baghdad",
+      "sourceLink": "https://en.wikipedia.org/wiki/Iraqi_maqam"
+    },
+    {
+      "genreId": "fijiri",
+      "sourceLink": "https://en.wikipedia.org/wiki/Fijiri"
+    },
+    {
+      "genreId": "kurdish-folk-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kurdish_music"
+    },
+    {
+      "genreId": "sawt",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sawt_(music)"
+    },
+    {
+      "genreId": "turku",
+      "sourceLink": "https://en.wikipedia.org/wiki/Turkish_folk_music"
     }
   ],
   "genreAliases": [
@@ -15108,6 +15188,86 @@
       "genre": "Quan Ho",
       "currentDescription": "Northern Vietnamese antiphonal love-song tradition sung by alternating male and female groups.",
       "description": "Quan họ is an antiphonal folk singing of Bắc Ninh province in northern Vietnam, first recorded in the 13th century. Pairs of women and men exchange musical challenges and responses, the answering pair having to match the melody of the challenge with new words. Its songs are mostly about love and longing among young people, sung at rituals and the spring festivals after Tết. UNESCO listed it as intangible heritage in 2009."
+    },
+    {
+      "genre": "Bihu Geet",
+      "currentDescription": "The seasonal folk songs of the Assamese Bihu festival, sung with dhol, pepa buffalo-horn pipe, and taal cymbals. Their lyrics celebrate spring, agricultural cycles, and youthful love.",
+      "description": "Bihu songs and dance belong to Bohag Bihu (also called Rangali Bihu), the festival that marks the Assamese New Year in mid-April. Young men and women perform in groups with brisk steps and rapid hand movements, while the men play the double-headed dhol, horn-pipes and flutes. The music and dance celebrate the spirit of the season, fertility and passion, and are a central part of Assamese culture."
+    },
+    {
+      "genre": "Carnatic Classical",
+      "currentDescription": "South Indian classical music based on raga, tala, improvisation, and virtuosic vocal and instrumental forms.",
+      "description": "Carnatic music is the classical music of South India, one of the two main branches of Indian classical music alongside Hindustani music. It rests on sruti (pitch), svara (note), raga (melodic mode) and tala (rhythmic cycle), and its emphasis is on the voice: even instrumental playing follows a singing style. Much of the repertoire consists of kritis, most in Telugu and Sanskrit, by composers such as Purandara Dasa and the Trinity of Carnatic music."
+    },
+    {
+      "genre": "Indian Film Music",
+      "currentDescription": "Indian cinema music blending classical, folk, and global pop styles for narrative song sequences.",
+      "description": "Film songs, known as filmi songs and, for Hindi cinema, as Bollywood music, are composed for the song-and-dance sequences that are a defining feature of Indian films. They draw on both classical and modern sources and form the largest part of Indian popular music. Hindi film songs are usually in vernacular Hindustani, with a strong influence from Urdu poetry and, more recently, Hinglish. Alam Ara (1931) is regarded as the first Bollywood film."
+    },
+    {
+      "genre": "Khyal",
+      "currentDescription": "The dominant form of Hindustani classical vocal music, featuring improvisation within a raga framework and greater melodic flexibility than dhrupad. Accompanied by tabla and harmonium or sarangi.",
+      "description": "Khyal is a major form of Hindustani classical vocal music; its name comes from a Persian and Arabic word meaning \"imagination\". Associated with romantic poetry, it gives the singer more freedom of expression than the older dhrupad style and is accompanied by the tabla rather than the pakhavaj. Ragas are heavily ornamented, and the style calls for considerable technical virtuosity."
+    },
+    {
+      "genre": "Lavani",
+      "currentDescription": "A vibrant Marathi folk genre combining traditional song and dance, noted for its powerful rhythm, often performed to the beat of the dholki. Lavani addresses themes of love, society, and politics.",
+      "description": "Lavani is a song-and-dance genre from Maharashtra, India, performed to the beat of the dholki drum and known for its powerful rhythm and quick tempo. In Maharashtra and southern Madhya Pradesh it is performed by women wearing nine-yard saris. Lavani has contributed substantially to the development of Marathi folk theatre."
+    },
+    {
+      "genre": "Rabindra Sangeet",
+      "currentDescription": "Songs composed by Rabindranath Tagore, fusing Hindustani classical, Bengali folk, and Western melodic ideas. A cornerstone of Bengali cultural identity, performed as solo art songs.",
+      "description": "Rabindra Sangeet, or Tagore Songs, are the roughly 2,232 songs written and composed by Rabindranath Tagore, the 1913 Nobel laureate in Literature. Lyrics and melody carry almost equal weight, and the music combines Hindustani and Carnatic classical music, Western tunes and Bengali folk traditions, sung with ornaments such as meend and murki. Tagore devised about six new talas, and his song \"Bharoto Bhagyo Bidhata\" became India's national anthem."
+    },
+    {
+      "genre": "Sopana Sangeetham",
+      "currentDescription": "A devotional temple music tradition of Kerala performed on the steps (sopanam) of sanctuaries, accompanied by the edakka hourglass drum. Its melodic style is distinct from mainstream Carnatic music.",
+      "description": "Sopana Sangeetham is a classical vocal style that developed in the temples of Kerala around the singing of Jayadeva's Gita Govinda, the Ashtapadis. The singer usually accompanies himself on the edakka, a small hourglass drum, with the chengila, a hand-held metal gong, marking the beats. Because the singer drums while singing, the temple practice is also called Kottipadi Seva, from kotti (to beat), padi (to sing) and seva (offering)."
+    },
+    {
+      "genre": "Amanes",
+      "currentDescription": "Greek and Ottoman lament singing in free rhythm, shaped by makam modes, melisma, and expressive improvisation.",
+      "description": "Amanes is a vocal lament of the Eastern Mediterranean, associated with Greek music and the Ottoman legacy, named for the cry aman (\"mercy\" or \"alas\"). It is slow, heavily melismatic and improvised, based on makam modes and usually in free rhythm, with themes of pain, exile, love and nostalgia. It flourished in Ottoman cities such as Smyrna, Istanbul and Thessaloniki and became a fundamental element of early rebetiko."
+    },
+    {
+      "genre": "Anadolu Rock",
+      "currentDescription": "Turkish rock that fuses Anatolian folk melodies and saz textures with psychedelic and hard rock sounds.",
+      "description": "Anadolu rock, or Turkish psychedelic rock, fuses Turkish folk music with rock. It emerged in the mid-1960s, soon after rock groups became popular in Turkey. Its best-known figures include Barış Manço, Cem Karaca, Erkin Koray, Selda Bağcan and Fikret Kızılok, and bands such as Moğollar."
+    },
+    {
+      "genre": "Ardah",
+      "currentDescription": "Traditional Saudi and Gulf sword dance with poetry and drumming, historically performed before battle and now at national celebrations. Male performers carry swords and chant in call-and-response.",
+      "description": "Ardah is a folk group dance of the Arabian Peninsula, found in most Gulf states. Two rows of men face each other, some carrying swords or canes, accompanied by drums and recited poetry. It was once performed by tribesmen before going to war and is now part of celebrations, weddings and national events. The Najdi form was inscribed on UNESCO's Intangible Cultural Heritage list in 2015 as Alardah Alnajdiyah."
+    },
+    {
+      "genre": "Ashik",
+      "currentDescription": "Turkish tradition of wandering poet-minstrels who accompany themselves on saz, singing improvised verses on love, mysticism, and social themes. Related to the broader Caucasus ashiq tradition.",
+      "description": "An ashik (Turkish aşık, Azerbaijani aşıq) is a singer-poet and bard who accompanies himself on a long-necked lute, usually the bağlama or saz. The repertoire ranges from dastans, long traditional epic stories, to shorter original compositions. The tradition is shared by Turkish and Azerbaijani culture and by the Armenian and Georgian ashughs of the South Caucasus; in Azerbaijan, ashiks serve an apprenticeship to master their instrument."
+    },
+    {
+      "genre": "Chalghi Baghdad",
+      "currentDescription": "Iraqi urban ensemble tradition supporting maqam singing with santur, joza, and hand percussion.",
+      "description": "Al Chalghi al Baghdadi is the ensemble that accompanies Iraqi maqam, the classical maqam singing tradition of Iraq. It is led by the qari', the singer, together with santur or qanun, the daf frame drum and the joza spike fiddle, sometimes joined by oud and naqqarat kettledrums."
+    },
+    {
+      "genre": "Fijiri",
+      "currentDescription": "Gulf pearl-diving music featuring lead and chorus vocals, percussion, and communal seafaring memory.",
+      "description": "Fijiri is the vocal repertoire of the pearl divers of the Gulf coast, especially Bahrain and Kuwait. A lead singer, the nahham, is answered by a chorus with handclaps, accompanied by the mirwas double-sided hand drum and the jahlah clay pot. There are eight forms, of which bahri and adsani are the main ones. Salem Allan and Ahmad Butabbaniya are among its best-known Bahraini singers."
+    },
+    {
+      "genre": "Kurdish Folk Music",
+      "currentDescription": "Kurdish traditional music featuring narrative singing, tembur or saz, and dance-based rhythms.",
+      "description": "Kurdish music is music performed in the Kurdish and Zaza-Gorani languages. In traditional music the voice comes first, with instruments such as the tembûr, saz, daf, duduk, kaval, şimşal flute, kemenche, zirne and dahol drum. The Armenian priest and composer Komitas made the first study of it in 1903, and Kurdish songs were first recorded on phonograph in Baghdad in the late 1920s."
+    },
+    {
+      "genre": "Sawt",
+      "currentDescription": "Urban art music of the Arabian Gulf, blending Arabic, African, and Indian influences. Sung with oud and mirwas drums, sawt features intricate vocal ornamentation and complex rhythmic cycles.",
+      "description": "Sawt (\"voice\") is an urban music of Kuwait and Bahrain, originally performed on the oud and the mirwas drum, with the violin added later. It is said to have been established in Kuwait by the poet, composer, singer and oud player Abdallah al-Faraj (1836 to about 1901), and Saleh and Daoud Al-Kuwaity were among its early pioneers."
+    },
+    {
+      "genre": "Turku",
+      "currentDescription": "Turkish folk music built around baglama, regional dance rhythms, and narrative song traditions.",
+      "description": "Turkish folk music (Türk Halk Müziği), whose songs are called türkü, is the traditional music of Turkey shaped by Anatolia and former Ottoman territories, with strong regional differences. After 1923 the Republic ran a wide-scale programme to collect and archive folk music, gathering more than 10,000 songs between 1924 and 1953. Folk music was later combined with Western harmony and notation to create more modern popular styles."
     }
   ]
 }
