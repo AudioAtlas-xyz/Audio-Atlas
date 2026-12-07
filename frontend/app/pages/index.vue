@@ -60,6 +60,9 @@ const handleCountryClick = (country: { isoA3: string } | string) => {
   const iso = typeof country === 'string' ? country : country?.isoA3
   if (!iso) return
 
+  // Clicking a country is the thing the hints teach, so it also dismisses them.
+  if (showOnboarding.value) startExploring()
+
   router.push({ query: { ...route.query, country: iso } })
 }
 
@@ -71,9 +74,9 @@ const closeCountryPanel = () => {
 }
 
 /**
- * Onboarding — shown once per browser, and re-openable from the globe chrome.
- * With the hero gone this modal is the only place the site explains itself, so
- * it needs a way back in.
+ * Onboarding — a hint card beside the globe, shown once per browser and
+ * re-openable from "How it works". It never covers the globe, so first-time
+ * visitors can click a country straight away.
  */
 const showOnboarding = ref(false)
 
@@ -134,8 +137,9 @@ function startExploring() {
       </ClientOnly>
     </div>
 
-    <!-- Re-open the explainer; the modal is otherwise first-visit only. -->
+    <!-- Re-open the explainer; the card is otherwise first-visit only. -->
     <button
+      v-if="!showOnboarding"
       type="button"
       class="how-it-works"
       @click="showOnboarding = true"
@@ -155,11 +159,11 @@ function startExploring() {
       @close="closeCountryPanel"
     />
 
-    <!-- Onboarding modal — client-side only, shown once per browser -->
+    <!-- Onboarding hints — client-side only, shown once per browser -->
     <ClientOnly>
-      <OnboardingModal
+      <OnboardingCard
         v-if="showOnboarding"
-        @start="startExploring"
+        @dismiss="startExploring"
       />
     </ClientOnly>
   </div>
