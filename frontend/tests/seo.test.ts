@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hasIndexableDescription, listNames, sameAsLinks, toMetaDescription } from '~/utils/seo'
+import { MIN_INDEXABLE_DESCRIPTION_LENGTH, hasIndexableDescription, listNames, sameAsLinks, toMetaDescription } from '~/utils/seo'
 
 describe('toMetaDescription', () => {
   it('leaves short text alone apart from whitespace', () => {
@@ -21,10 +21,11 @@ describe('hasIndexableDescription', () => {
   it('rejects empty and short descriptions', () => {
     expect(hasIndexableDescription(undefined)).toBe(false)
     expect(hasIndexableDescription('A genre.')).toBe(false)
+    expect(hasIndexableDescription('x'.repeat(MIN_INDEXABLE_DESCRIPTION_LENGTH - 1))).toBe(false)
   })
 
   it('accepts a substantial description', () => {
-    expect(hasIndexableDescription('x'.repeat(80))).toBe(true)
+    expect(hasIndexableDescription('x'.repeat(MIN_INDEXABLE_DESCRIPTION_LENGTH))).toBe(true)
   })
 })
 
