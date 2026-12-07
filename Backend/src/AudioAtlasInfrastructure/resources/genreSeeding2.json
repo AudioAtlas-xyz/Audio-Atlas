@@ -175,7 +175,19 @@
     "waka-music": "Waka Music",
     "were-music": "Were Music",
     "ziglibithy": "Ziglibithy",
-    "zouglou": "Zouglou"
+    "zouglou": "Zouglou",
+    "axe-music": "Axe Music",
+    "bambuco": "Bambuco",
+    "brega": "Brega",
+    "canto-a-lo-poeta": "Canto a lo Poeta",
+    "champeta": "Champeta",
+    "changa-tuki": "Changa Tuki",
+    "chicha--andean-cumbia": "Chicha (Andean Cumbia)",
+    "cuarteto": "Cuarteto",
+    "cumbia-colombiana": "Cumbia Colombiana",
+    "frevo": "Frevo",
+    "mapale": "Mapale",
+    "maracatu": "Maracatu"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -10747,6 +10759,74 @@
     {
       "genreId": "zouglou",
       "sourceLink": "https://en.wikipedia.org/wiki/Zouglou"
+    },
+    {
+      "genreId": "axe-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ax%C3%A9"
+    },
+    {
+      "genreId": "bambuco",
+      "sourceLink": "https://en.wikipedia.org/wiki/Bambuco"
+    },
+    {
+      "genreId": "brega",
+      "sourceLink": "https://en.wikipedia.org/wiki/Brega_(music)"
+    },
+    {
+      "genreId": "canto-a-lo-poeta",
+      "sourceLink": "https://es.wikipedia.org/wiki/Canto_a_lo_poeta"
+    },
+    {
+      "genreId": "chacarera",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chacarera"
+    },
+    {
+      "genreId": "chamame",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chamam%C3%A9"
+    },
+    {
+      "genreId": "champeta",
+      "sourceLink": "https://en.wikipedia.org/wiki/Champeta"
+    },
+    {
+      "genreId": "changa-tuki",
+      "sourceLink": "https://en.wikipedia.org/wiki/Raptor_house"
+    },
+    {
+      "genreId": "chicha--andean-cumbia",
+      "sourceLink": "https://en.wikipedia.org/wiki/Peruvian_cumbia"
+    },
+    {
+      "genreId": "cuarteto",
+      "sourceLink": "https://en.wikipedia.org/wiki/Cuarteto"
+    },
+    {
+      "genreId": "cumbia-colombiana",
+      "sourceLink": "https://en.wikipedia.org/wiki/Cumbia_(Colombia)"
+    },
+    {
+      "genreId": "festejo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Festejo"
+    },
+    {
+      "genreId": "frevo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Frevo"
+    },
+    {
+      "genreId": "kaseko",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kaseko"
+    },
+    {
+      "genreId": "mapale",
+      "sourceLink": "https://en.wikipedia.org/wiki/Mapal%C3%A9"
+    },
+    {
+      "genreId": "maracatu",
+      "sourceLink": "https://en.wikipedia.org/wiki/Maracatu"
+    },
+    {
+      "genreId": "marinera",
+      "sourceLink": "https://en.wikipedia.org/wiki/Marinera"
     }
   ],
   "genreAliases": [
@@ -14598,6 +14678,91 @@
       "genre": "Zouglou",
       "currentDescription": "Ivorian social commentary music with group vocals, campus origins, and grooving danceable rhythm.",
       "description": "Zouglou is a dance-oriented music from Côte d'Ivoire that began among Ivorian students around 1990, drawing on other popular styles; as a dance it was spreading through Abidjan by 1989. Its songs recount the social realities of Ivorian youth, sometimes with humour, sometimes with political messages, and often with advice about life. Magic System brought it international fame in 1999, and it has spread to Burkina Faso, Cameroon and Gabon. It later fed into coupé-décalé."
+    },
+    {
+      "genre": "Axe Music",
+      "currentDescription": "Bahian carnival pop mixing Afro-Brazilian percussion, reggae, samba, and festive singalong hooks.",
+      "description": "Axé is a popular music that emerged in Salvador, Bahia, in the 1980s and became the sound of Bahian Carnival. It fuses Afro-Caribbean styles such as marcha, reggae and calypso with Brazilian frevo and forró over Afro-Brazilian percussion. Its name comes from the Yoruba àṣẹ, a Candomblé term for spiritual energy, and the genre draws on that religion's imagery. Daniela Mercury and Carlinhos Brown are among its best-known artists."
+    },
+    {
+      "genre": "Bambuco",
+      "currentDescription": "A foundational Colombian Andean genre in 6/8 meter, performed by string trios with tiple, guitar, and bandola. Its gentle, lyrical melodies reflect mestizo highland identity.",
+      "description": "Bambuco is a traditional music and dance of Colombia, rooted in the country's Andean region and now known across Latin America. Its metre resembles the waltz, and pieces are danced as a stylised group dance in 6/8 or 3/4, usually played by string ensembles such as the tiple, guitar and bandola trio. The national bambuco festival is held each year in Neiva, and \"Cuatro Preguntas\" is among the best-known Colombian songs."
+    },
+    {
+      "genre": "Brega",
+      "currentDescription": "Romantic Brazilian popular music marked by dramatic vocals, sentimental lyrics, and accessible melodies.",
+      "description": "Brega is a Brazilian popular music that covers many rhythms. The word, Portuguese slang for tacky, was first used as a put-down for the romantic, dramatic songs of the 1940s and 1950s, which grew from samba-canção, bolero and Jovem Guarda. From the 1980s the label was reclaimed, above all in Brazil's North and Northeast, where brega became a strong regional scene and branched into brega pop, tecnobrega and brega funk."
+    },
+    {
+      "genre": "Canto a lo Poeta",
+      "currentDescription": "Chilean sung poetry tradition using guitar, payador verse, and religious or improvised poetic texts.",
+      "description": "Canto a lo poeta is an old musical and literary tradition of Chile's Central Valley. Male cantores compose and sing long works in décimas, ten-line stanzas that arrived in colonial times, accompanied by the many-stringed guitarrón chileno or the rabel. It has two branches: canto a lo divino, on religious themes, and canto a lo humano, on epic, lyrical and improvised secular subjects. For centuries it carried humour, love and political critique."
+    },
+    {
+      "genre": "Chacarera",
+      "currentDescription": "Argentine folk dance music in 6/8 and 3/4, led by guitar, violin, and bombo leguero.",
+      "description": "Chacarera is a folk dance and music from Santiago del Estero, Argentina, which many Argentines see as the rural counterpart to tango. It is played by soloists or small groups of voice, guitar, violin and bombo drum, usually with descending minor-key melodies over a rhythm that moves between 6/8 and 3/4. Its repertoire goes back to Andrés Chazarreta's 1920s publications, and the modern style was set by Los Hermanos Ábalos in the 1950s."
+    },
+    {
+      "genre": "Chamame",
+      "currentDescription": "Northeastern Argentine dance music blending accordion, guitar, and Guarani-influenced melodic phrasing.",
+      "description": "Chamamé is a folk music of northeastern Argentina and the Mesopotamia region, also loved across the borders in Paraguay and Uruguay. Its name is Guaraní for party. It grew from Guaraní musical culture fostered in the Jesuit missions, around Yapeyú in Corrientes, mixed with the Spanish guitar, violin and the accordion brought by immigrants in the early 20th century. UNESCO inscribed it as intangible cultural heritage in 2020."
+    },
+    {
+      "genre": "Champeta",
+      "currentDescription": "Afro-Colombian dance music from Cartagena shaped by African guitar styles, heavy bass, and sound-system culture.",
+      "description": "Champeta, also called terapia, is a music and dance from Colombia's Caribbean coast that took shape in the early 1980s. It grew from chalusonga, a mix of chalupa and Afro-Cuban percussion from Palenque de San Basilio, and in Cartagena became an Afro-Colombian identity strongly influenced by Congolese and other African music. Rhythm leads over melody, with voice, electric guitar, bass, congas and synthesiser, and songs build to a driving final section called el espeluque."
+    },
+    {
+      "genre": "Changa Tuki",
+      "currentDescription": "A Venezuelan hyperfast electronic dance genre born in the Caracas barrios, fusing tribal house rhythms with raca-raca synth stabs and reggaeton swagger. DJ Baba and DJ Yirvin are among its pioneers.",
+      "description": "Changa tuki, also known as raptor house, is an electronic dance music, dance and youth culture that began in the barrios of Caracas, Venezuela, in the early 1990s and stayed popular until the late 2000s. Its followers, called tukis, had a distinctive ghetto dance and style of dress. DJ Baba and DJ Yirvin (also spelled Irvin) are credited as its creators. Portuguese group Buraka Som Sistema later championed and remixed its tracks."
+    },
+    {
+      "genre": "Chicha (Andean Cumbia)",
+      "currentDescription": "Peruvian cumbia variant mixing Andean melodies, electric guitar riffs, and tropical dance rhythms.",
+      "description": "Chicha is a Peruvian style of cumbia that began in the 1960s in the oil-boom towns of the Peruvian Amazon and soon spread to Lima, where it became the music of Andean migrants. It sets Colombian cumbia rhythms under the pentatonic melodies of highland huayno, played on up to three electric guitars, organs or synthesisers, with surf and psychedelic rock touches. Amazonian bands such as Juaneco y Su Combo helped shape it."
+    },
+    {
+      "genre": "Cuarteto",
+      "currentDescription": "Cordoba dance music driven by piano or accordion, steady pulse, and big party choruses.",
+      "description": "Cuarteto is an upbeat dance music from Córdoba, Argentina, named after the four-piece bands of violin, piano, accordion and bass that played early dance halls. Its roots lie in Italian and Spanish dance ensembles, and its rhythm is close to modern merengue. From the 1970s it became a pillar of Córdoba's identity, led by Cuarteto Leo and later Carlos \"La Mona\" Jiménez, and it helped give rise to the Buenos Aires tropical scene."
+    },
+    {
+      "genre": "Cumbia Colombiana",
+      "currentDescription": "Colombian cumbia rooted in gaita flutes, drums, and coast-born circular dance rhythms.",
+      "description": "Cumbia is a folk music and dance from Colombia and the most representative dance of its Caribbean coast. Couples dance in a circle around the musicians without touching: the woman holds lit candles and pushes the man away while he tries to place a sombrero vueltiao on her head, acting out a courtship. Rooted in the coast's African and Indigenous heritage, it is also an umbrella term for many related rhythms and styles."
+    },
+    {
+      "genre": "Festejo",
+      "currentDescription": "Afro-Peruvian dance music powered by cajon, response singing, and celebratory rhythmic drive.",
+      "description": "Festejo is an Afro-Peruvian music and dance whose name comes from fiesta. A staple of Black communities on Peru's coast, it celebrates the emancipation of enslaved people and is seen as a key expression of Afro-Peruvian identity. It is high-energy, with improvising dancers, and its roots are often traced to competitive dance circles with cajón players. Its modern form was shaped by 20th-century revival, and it is kept in Cañete and El Carmen, Chincha."
+    },
+    {
+      "genre": "Frevo",
+      "currentDescription": "A fast, brass-driven Carnival music and dance from Recife, Pernambuco, combining military march, maxixe and capoeira. Dancers brandish small umbrellas while performing its acrobatic steps.",
+      "description": "Frevo is a music and dance from Recife, Pernambuco, at the heart of the city's Carnival. Its name is said to come from ferver, to boil. The music came first, from rival army bands that paraded at Carnival in the late 19th century playing marches. Their fast, brass-driven sound gave rise to an acrobatic dance with small umbrellas. UNESCO listed frevo, performing arts of the Carnival of Recife, as intangible heritage in 2012."
+    },
+    {
+      "genre": "Kaseko",
+      "currentDescription": "A Surinamese popular dance music blending jazz, calypso and African drumming with creole lyrics. It is typically led by horns and skratji bass drum, and is central to Afro-Surinamese celebrations.",
+      "description": "Kaseko is a popular music from Suriname that fuses African, European and American styles. It grew from kawina, the Afro-Surinamese street music of Paramaribo, and in the 1930s became the brass-band bigi poku (big drum music), later absorbing jazz, calypso and electric instruments. It is rhythmically complex, built on the large skratji bass drum, snares, saxophone and trumpet with call-and-response singing, and spread to the Netherlands in the 1970s."
+    },
+    {
+      "genre": "Mapale",
+      "currentDescription": "Afro-Colombian coastal dance music with fast drumming, shouted vocals, and athletic movement.",
+      "description": "Mapalé is an Afro-Colombian music and dance from the Caribbean coast, brought by Africans enslaved there, mainly from Angola. It began as a work song and dance of fishermen and is named after the mapalé fish, whose leaps out of water the men's movements imitate while the women represent the sea. First danced at night to yamaró and quitambre drums, clapping and song, it grew faster and more frenetic and is danced from Colombia to Peru."
+    },
+    {
+      "genre": "Maracatu",
+      "currentDescription": "Afro-Brazilian procession music from Pernambuco with alfaia drums, response singing, and royal pageantry.",
+      "description": "Maracatu names several Afro-Brazilian performance genres of Pernambuco. The best known, maracatu nação or baque virado, is practised in Recife and Olinda by groups called nações, with heavy drumming. It descends from the coronation ceremonies of the Kings of Congo, leaders chosen within the enslaved community, and its parades still crown symbolic kings and queens. Many nações are grounded in Candomblé or Jurema. Maracatu rural is the other main type."
+    },
+    {
+      "genre": "Marinera",
+      "currentDescription": "Peruvian couple dance music with elegant phrasing, guitar or band backing, and flirtatious choreography.",
+      "description": "Marinera is a partner dance and music from coastal Peru, often called the country's most prominent traditional dance. A stylised courtship performed with handkerchiefs, it blends Spanish contradanza, Andean zamacueca and older local influences. It was named in 1879 in honour of the Peruvian Navy. It is accompanied by cajón, guitars, clarinets, drums and bugles, and Trujillo, its recognised birthplace, hosts the annual Marinera Festival."
     }
   ]
 }
