@@ -143,7 +143,27 @@
     "enka": "Enka",
     "gqom": "Gqom",
     "ranchera": "Ranchera",
-    "sertanejo": "Sertanejo"
+    "sertanejo": "Sertanejo",
+    "bongo-flava": "Bongo Flava",
+    "bongo-movement": "Bongo Movement",
+    "bongo-ngoma": "Bongo Ngoma",
+    "genge": "Genge",
+    "gengetone": "Gengetone",
+    "kilumi": "Kilumi",
+    "mugithi": "Mugithi",
+    "pandza": "Pandza",
+    "singeli": "Singeli",
+    "ambasse-bey": "Ambasse Bey",
+    "assiko": "Assiko",
+    "bikutsi": "Bikutsi",
+    "mutuashi": "Mutuashi",
+    "ndombolo": "Ndombolo",
+    "rumba-congolaise": "Rumba Congolaise",
+    "al-ala": "Al-Ala",
+    "arab-art-music": "Arab Art Music",
+    "chaabi-algerien": "Chaabi Algerien",
+    "chaabi-marocain": "Chaabi Marocain",
+    "saidi-music": "Saidi Music"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -10571,6 +10591,94 @@
     {
       "genreId": "sertanejo",
       "sourceLink": "https://en.wikipedia.org/wiki/Sertanejo_music"
+    },
+    {
+      "genreId": "bongo-flava",
+      "sourceLink": "https://en.wikipedia.org/wiki/Bongo_Flava"
+    },
+    {
+      "genreId": "bongo-movement",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tanzanian_hip-hop"
+    },
+    {
+      "genreId": "bongo-ngoma",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ngoma_music"
+    },
+    {
+      "genreId": "chimurenga",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chimurenga_music"
+    },
+    {
+      "genreId": "genge",
+      "sourceLink": "https://en.wikipedia.org/wiki/Genge"
+    },
+    {
+      "genreId": "gengetone",
+      "sourceLink": "https://en.wikipedia.org/wiki/Genge"
+    },
+    {
+      "genreId": "kilumi",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kamba_people"
+    },
+    {
+      "genreId": "mugithi",
+      "sourceLink": "https://en.wikipedia.org/wiki/Mugithi"
+    },
+    {
+      "genreId": "pandza",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Mozambique"
+    },
+    {
+      "genreId": "salegy",
+      "sourceLink": "https://en.wikipedia.org/wiki/Salegy"
+    },
+    {
+      "genreId": "singeli",
+      "sourceLink": "https://en.wikipedia.org/wiki/Singeli"
+    },
+    {
+      "genreId": "ambasse-bey",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ambasse_bey"
+    },
+    {
+      "genreId": "assiko",
+      "sourceLink": "https://en.wikipedia.org/wiki/Assiko"
+    },
+    {
+      "genreId": "bikutsi",
+      "sourceLink": "https://en.wikipedia.org/wiki/Bikutsi"
+    },
+    {
+      "genreId": "mutuashi",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tshala_Muana"
+    },
+    {
+      "genreId": "ndombolo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ndombolo"
+    },
+    {
+      "genreId": "rumba-congolaise",
+      "sourceLink": "https://en.wikipedia.org/wiki/Congolese_rumba"
+    },
+    {
+      "genreId": "al-ala",
+      "sourceLink": "https://en.wikipedia.org/wiki/Andalusi_classical_music"
+    },
+    {
+      "genreId": "arab-art-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Arabic_maqam"
+    },
+    {
+      "genreId": "chaabi-algerien",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chaabi_(Algeria)"
+    },
+    {
+      "genreId": "chaabi-marocain",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chaabi_(Morocco)"
+    },
+    {
+      "genreId": "saidi-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tahtib"
     }
   ],
   "genreAliases": [
@@ -14237,6 +14345,121 @@
       "genre": "Sertanejo",
       "currentDescription": "Brazilian country-pop tradition evolving from rural roots into modern duets and arena ballads.",
       "description": "Sertanejo is a Brazilian popular music with roots in the rural caipira music of São Paulo and the Brazilian interior, popularised from the 1920s. Many of its artists are duos, often siblings, singing close harmonies with frequent vibrato. It has been the most played genre on Brazilian radio since the 1990s, and the guitar-led sertanejo universitário, popular with young listeners since the mid-2000s, now leads the scene."
+    },
+    {
+      "genre": "Bongo Flava",
+      "currentDescription": "Tanzania's homegrown hip hop and R&B hybrid, sung primarily in Swahili over beats that blend US rap production with taarab, dancehall, and bongo. It dominates East African charts and radio.",
+      "description": "Bongo Flava is Tanzanian popular music that grew in the 1990s out of American hip hop and local styles such as taarab and dansi, sung mostly in Swahili or English. Its name joins bongo, from the Swahili ubongo (brain), a nickname for Dar es Salaam, with flava (flavour). It developed from muziki wa kizazi kipya, the new-generation music of Dar es Salaam's youth, spread across Tanzania and the Great Lakes once private radio opened in 1993, and now draws on Afropop and singeli."
+    },
+    {
+      "genre": "Bongo Movement",
+      "currentDescription": "The early Tanzanian urban youth scene that fused American hip hop and R&B with Swahili lyrics, ultimately giving rise to Bongo Flava. It was centered around Dar es Salaam radio and mix-tape culture.",
+      "description": "Bongo Movement names the early Tanzanian hip hop scene of the 1980s and 1990s, when teenagers in Dar es Salaam first rapped over American beats and then moved from English to Swahili lyrics in the style known as muziki wa kizazi kipya, music of the new generation. Private radio, allowed from 1993, carried the scene across the country, and it gave rise to Bongo Flava, which mixes hip hop with taarab, dansi, filmi and dancehall."
+    },
+    {
+      "genre": "Bongo Ngoma",
+      "currentDescription": "A Tanzanian coastal drumming tradition performed at weddings and community celebrations, particularly around Dar es Salaam. Layered hand-drum patterns accompany call-and-response vocals and dance.",
+      "description": "Bongo Ngoma is the ngoma tradition as practised around Dar es Salaam. Ngoma, a Swahili word for drum, dance and event, is the most widespread music in Tanzania and one of its officially recognised genres. Drum-led music, song and hip-centred dance mark celebrations, rituals and life events such as births and weddings. Under colonial rule ngoma was suppressed, and after independence the state promoted it, teaching it in schools and at the Bagamoyo arts institute."
+    },
+    {
+      "genre": "Chimurenga Music",
+      "currentDescription": "A Zimbabwean protest and popular music pioneered by Thomas Mapfumo, adapting Shona mbira melodies to electric guitar bands. Its lyrics fueled the liberation struggle against Rhodesian rule.",
+      "description": "Chimurenga music is a Zimbabwean popular genre created by Thomas Mapfumo, named after the Shona word for liberation that came into wide use during the Rhodesian Bush War (1964 to 1979). It sets traditional Shona mbira melodies on electric guitars and bass, with hosho shakers and drums, over fast, danceable rhythms. Its emotional, often call-and-response vocals carry social and political commentary, which made it a voice of the liberation struggle."
+    },
+    {
+      "genre": "Dhaanto",
+      "currentDescription": "An ancient nomadic camel-herding dance and song style. It relies heavily on heavy, driving rhythmic foot-stamping and handclapping and shares strong rhythmic similarities with reggae and dub",
+      "description": "Dhaanto is a traditional Somali music and folk dance from the Horn of Africa, whose name roughly means \"the best of dances\". It grew from chants most common in the Ogaden region and was revived in the late 19th century by the Dervish movement, which sang it, often on horseback, to raise soldiers' spirits. It spread from the Somalis of Ethiopia to other Somali territories, is performed each year in Jigjiga, and is also used for Islamic poetry."
+    },
+    {
+      "genre": "Genge",
+      "currentDescription": "An early Kenyan hip hop subgenre coined by Jua Cali and producer Clemo, rapping in Sheng over beats blending hip hop with local rhythms. It paved the way for a Kenyan urban music identity.",
+      "description": "Genge is a dancehall-influenced hip hop genre from Nairobi, Kenya, that emerged in the late 1990s and early 2000s. Producer Clemo coined the name, Sheng slang for a crowd or mass of people, and rappers Jua Cali and Nonini popularised it at Calif Records. It is performed mostly in Sheng, a mix of Swahili, English and local languages, and its storytelling songs deal with life in the ghetto. It later gave rise to subgenres such as gengetone."
+    },
+    {
+      "genre": "Gengetone",
+      "currentDescription": "A Kenyan urban music style that revived Sheng-language rap over dancehall and trap-influenced beats, raw in production and often explicit in content. It reshaped Nairobi's club and YouTube scenes.",
+      "description": "Gengetone is a Kenyan urban genre that emerged in Nairobi around 2018 and 2019 as an offshoot of genge, dancehall-driven rap in Sheng. It was led by youth groups such as Ethic Entertainment, whose debut \"Lamba Lolo\" passed four million YouTube views, along with Boondocks Gang, Sailors Gang, Ochungulo Family and Wakadinali. Its often explicit songs about street life made it hugely popular with Kenyan youth until the 2020 COVID-19 restrictions halted its live scene."
+    },
+    {
+      "genre": "Kilumi",
+      "currentDescription": "A Kamba drumming and dance tradition from eastern Kenya performed primarily by women during rain-invocation and healing ceremonies. Large drums accompany ululations and trance-inducing movements.",
+      "description": "Kilumi is a ritual dance of the Akamba (Kamba) people of Kenya, performed when rain fails and in healing ceremonies. Through drumming, song, symbolic movement, offerings and prayer it seeks to restore balance with the spiritual world, and the Akamba hold that it has existed since the beginning of Kamba life. Kilumi groups were known by the matching colours and patterns of their beadwork, and the dance sits alongside ngoma among Kamba religious dances."
+    },
+    {
+      "genre": "Mugithi",
+      "currentDescription": "A Kenyan Kikuyu guitar-driven popular style in which a single performer leads audiences through long chains of songs with sing-along choruses. It dominates Nairobi's Kikuyu bar-and-lounge circuit.",
+      "description": "Mugithi is a Kenyan popular music of the Kikuyu people, sung in Gikuyu by a single singer with acoustic or high-pitched electric guitar, a style shaped partly by country music. Its name means \"train\": audiences hold one another's hips and dance in a line around the venue. Songs mix social commentary with occasional politics and remakes of older Kikuyu benga. It is a fixture of weddings, dowry events and bars, and of the Kenyan diaspora."
+    },
+    {
+      "genre": "Pandza",
+      "currentDescription": "A Mozambican popular dance music that modernized marrabenta with faster tempos, electronic production, and influences from kwaito and South African house. It is widely heard in Maputo nightlife.",
+      "description": "Pandza is a Mozambican popular music that grew out of marrabenta in Maputo, credited to N'Star, Ziqo and DJ Ardiles. It keeps marrabenta's roots but plays faster, with strong influences from ragga and reggae and some hip hop. Most songs are in Portuguese and Shangana, and their lyrics describe the daily lives of young Mozambicans. It is among the country's most popular styles with youth, with singers such as Lizha James and Mr. Kuka."
+    },
+    {
+      "genre": "Salegy",
+      "currentDescription": "An up-tempo 6/8 Malagasy popular music from the north, descending from antsa vocal tradition and popularized by Jaojoby. It features tight guitar riffs, accordion or keyboard, and driving percussion.",
+      "description": "Salegy is a popular music from northwestern Madagascar and the island's best-known style abroad. It is an electrified form of antsa, a vocal music of Betsimisaraka and Tsimihety rituals, and took its modern shape around Mahajanga and Antsiranana from the 1950s. Eusèbe Jaojoby is known as its king. Ringing electric guitars, accordion or synthesiser, call-and-response vocals and a rapid 6/8 or 12/4 drum pattern drive it."
+    },
+    {
+      "genre": "Singeli",
+      "currentDescription": "Ultra-fast Tanzanian electronic style with rapid vocals, clipped loops, and relentless momentum.",
+      "description": "Singeli is a Tanzanian music and dance that began around the mid-2000s among the Zaramo in Tandale, Dar es Salaam. At all-night vigodoro parties held by Zaramo women, MCs began performing over cassettes of taarab, and the form grew into MCs rapping or singing over taarab-based music at 200 to 300 beats per minute while women dance. Msaga Sumu was one of its founders. It spread across Tanzania in the late 2010s and to the Great Lakes after 2020."
+    },
+    {
+      "genre": "Ambasse Bey",
+      "currentDescription": "A Cameroonian coastal folk-guitar music developed by Sawa sailors, blending palm-wine guitar styles with local rhythms. It influenced later makossa bands.",
+      "description": "Ambasse bey (ambas-i-bay) is a folk music and dance from Cameroon, played on guitar with percussion from sticks and bottles, and faster than assiko. It began among the Yabassi people and grew popular in Douala after the Second World War, evolving across the Littoral through the 1950s and 1960s. In the mid-1960s Eboa Lotin's harmonica-and-guitar ambasse bey became the earliest form of makossa, and singer Sallé John later revived it."
+    },
+    {
+      "genre": "Assiko",
+      "currentDescription": "A Cameroonian Bassa guitar-based dance music played on acoustic guitar and bottle percussion. It is performed at rural festivities and has been modernized by artists like Jean Bikoko.",
+      "description": "Assiko is a dance and music from southern Cameroon, rooted in the Bassa country. Its name joins words for ground and foot. A local variant of palm-wine music, it is usually played by a singer with acoustic guitar and a percussionist striking an empty bottle with knives and forks, sometimes with bass, drums and brass. Dancers perform floating, lop-sided walks and feats of balance. Jean Bikoko \"Aladin\" is its best-known artist."
+    },
+    {
+      "genre": "Bikutsi",
+      "currentDescription": "Cameroonian dance music known for rapid 6/8 pulse, driving guitars, and powerful call-and-response vocals.",
+      "description": "Bikutsi is a dance music from Cameroon that developed from the traditional styles of the Beti (Ewondo) people around Yaoundé. Its name means \"beat the earth\", after the foot-stamping dance. It is built on an intense 6/8 rhythm and was traditionally played on the balafon at Beti gatherings, where women's choruses sang about relationships, sexuality and daily life. It is heard at parties, funerals and weddings."
+    },
+    {
+      "genre": "Mutuashi",
+      "currentDescription": "A traditional Luba dance rhythm from the Kasai region of the DR Congo, later electrified and incorporated into Congolese popular music. It features hip-driven grooves and call-and-response vocals.",
+      "description": "Mutuashi is a dance music from the Kasai region of the Democratic Republic of the Congo, rooted in Luba tradition. In the 1980s singer and dancer Tshala Muana, known as the Queen of Mutuashi, brought it into Congolese popular music, adapting its hip-driven dance rhythm for modern bands, and it became one of the styles that broadened Congolese music beyond rumba. Her 1996 album Mutuashi is named after it."
+    },
+    {
+      "genre": "Ndombolo",
+      "currentDescription": "Congolese dance music with fast sebene guitar passages, animated vocals, and high-energy movement.",
+      "description": "Ndombolo is a Congolese dance and music that emerged in Kinshasa in the mid-1990s, first as a dance sequence and shout performed during the fast sections of Congolese rumba songs. By the late 1990s Wenge Musica, Koffi Olomidé, Général Defao, Extra Musica and others had turned soukous into this frenetic, hip-swinging dance music, which spread across Africa and its diaspora in Europe and North America. Its origins and creators are debated."
+    },
+    {
+      "genre": "Rumba Congolaise",
+      "currentDescription": "Congolese urban guitar music derived from Afro-Cuban models and expanded into lyrical dance bands.",
+      "description": "Congolese rumba, also called African rumba or rumba lingala, is a dance music from Kinshasa and Brazzaville in the two Congos, which grew from Afro-Cuban influences. It is known for cyclical, multilayered guitar riffs, a rhythm section of electric bass and percussion, emotive vocals mostly in Lingala, and the sebene, an energetic instrumental dance section. UNESCO added it to its intangible cultural heritage list in December 2021."
+    },
+    {
+      "genre": "Al-Ala",
+      "currentDescription": "Moroccan Andalusian classical music organized into nuba suites, with modal development, oud, violin, and percussion.",
+      "description": "Al-Ala (tarab al-ala, \"instrumental music\") is Morocco's tradition of Andalusi classical music, which took shape in al-Andalus between the 9th and 15th centuries and settled in North African cities after the Reconquista. It is organised into nuba suites, each led by one musical mode; eleven survive in Morocco, each in five movements called mizan. It is kept in Fes, Meknes, Tetouan, Rabat and other cities, with lyrics from Andalusi poets."
+    },
+    {
+      "genre": "Arab Art Music",
+      "currentDescription": "Classical Arab art music built on maqam, improvisation, and long-form vocal and instrumental performance.",
+      "description": "Arab art music is the classical music of the Arab world, built on the maqam system of melodic modes. Each maqam sets a scale with its own habitual phrases, important notes, development and modulations, and both composition and improvisation follow it. The maqam governs pitch but not rhythm, so performers shape the flow of time themselves. Singers and instrumentalists work in long forms that give room to improvisation and modulation between modes."
+    },
+    {
+      "genre": "Chaabi Algerien",
+      "currentDescription": "Algerian urban popular music with Andalusi roots, poetic lyrics, and mandole-led ensemble playing.",
+      "description": "Algerian chaabi is a traditional urban music of the Casbah of Algiers, formalised by El Hadj M'Hamed El Anka in the 1930s from the modes and rhythms of Andalusi music. A typical song sets mournful Arabic or Berber vocals against an orchestra of violins, mandolins, piano and percussion, with lyrics that often carry a moral message. Once confined to cafés, it was played at weddings and festivals by the late 1950s. Dahmane El Harrachi wrote \"Ya Rayah\"."
+    },
+    {
+      "genre": "Chaabi Marocain",
+      "currentDescription": "Moroccan popular dance music mixing festive rhythms, colloquial lyrics, and crowd-facing performance.",
+      "description": "Moroccan chaabi (\"popular\") covers several popular musics of Morocco that combine rural and urban folk traditions, sung in Moroccan Arabic. It began as street music in squares and souks and is now heard in cafés, restaurants and at weddings. Its rural varieties include jerra and aïta. Well-known performers include Hajib, Abdelaziz Stati, Najat Aatabou, Saïd Senhaji and Khalid Bennani."
+    },
+    {
+      "genre": "Saidi Music",
+      "currentDescription": "A folk-popular music from Upper Egypt characterized by the mizmar double-reed, tabla baladi, and tahtib stick-dance rhythms. The Musicians of the Nile brought Saidi to global world-music audiences.",
+      "description": "Saidi music is the folk music of Upper Egypt (the Sa'id). Its typical ensemble pairs the mizmar, a loud conical double-reed shawm, with the tabl baladi, a double-headed bass drum, and it is played at weddings and festivals. It accompanies tahtib, an ancient stick-fighting art of Upper Egypt that became a folk dance, performed today in Luxor and Aswan. At Egyptian weddings a mizmar group greets the bride and groom."
     }
   ]
 }
