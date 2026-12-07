@@ -2,6 +2,7 @@ using AudioAtlasDomain.Geography;
 using AudioAtlasInfrastructure.Database;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 using AudioAtlasInfrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using AudioAtlasApplication.Repositories;
@@ -29,6 +30,7 @@ namespace AudioAtlasView.Controllers
         }
         
         // GET: api/countries 
+        [OutputCache(PolicyName = OutputCachePolicies.PublicCatalogue)]
         [HttpGet]
         public Dictionary<string,int> Get()
         {
@@ -36,6 +38,7 @@ namespace AudioAtlasView.Controllers
         }
         
         // GET: api/countries/all
+        [OutputCache(PolicyName = OutputCachePolicies.PublicCatalogue)]
         [HttpGet("all")]
         public ICollection<Country> GetCountries()
         {
@@ -46,6 +49,7 @@ namespace AudioAtlasView.Controllers
         // Continent/region taxonomy with genre counts, used by the browse pages
         // to offer navigation between sibling regions and up to the continent.
         // Declared before {key} so "groupings" is not captured as a country key.
+        [OutputCache(PolicyName = OutputCachePolicies.PublicCatalogue)]
         [HttpGet("groupings")]
         public ICollection<GroupingDTO> GetGroupings()
         {
@@ -60,6 +64,7 @@ namespace AudioAtlasView.Controllers
         }
         
         // GET: api/countries/{key}
+        [OutputCache(PolicyName = OutputCachePolicies.PublicCatalogue)]
         [HttpGet("{key}")]
         public CountryDTO Getter(string key)
         {
