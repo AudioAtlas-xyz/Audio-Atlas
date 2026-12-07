@@ -3,6 +3,13 @@ name: Frontend CI/CD
 on:
   workflow_dispatch:
 
+  # Nightly rebuild and deploy. Every genre page and the sitemap are generated
+  # from the live API at build time, so this is what brings new genres and
+  # newly expanded descriptions into sitemap.xml without a code change.
+  # If the API is down the build fails and the live site is left as it was.
+  schedule:
+    - cron: "17 3 * * *"   # 03:17 UTC daily
+
   pull_request:
     branches:
       - main
