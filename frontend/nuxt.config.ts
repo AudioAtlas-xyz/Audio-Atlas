@@ -159,6 +159,15 @@ export default defineNuxtConfig({
     }
   },
 
+  // @nuxt/fonts (pulled in by Nuxt UI) preloaded only the Vietnamese subset of
+  // Space Grotesk 400, a file almost no page uses, ahead of everything else on
+  // the critical path. The faces load on demand through unicode-range instead.
+  fonts: {
+    defaults: {
+      preload: false
+    }
+  },
+
   googleFonts: {
     families: {
       'Space Grotesk': [300, 400, 500, 600],
