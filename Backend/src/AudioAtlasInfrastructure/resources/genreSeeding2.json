@@ -198,7 +198,26 @@
     "tecnobrega": "Tecnobrega",
     "tondero": "Tondero",
     "vallenato": "Vallenato",
-    "xote": "Xote"
+    "xote": "Xote",
+    "dombra-kuy": "Dombra Kuy",
+    "maqom--central-asia": "Maqom (Central Asia)",
+    "gagaku": "Gagaku",
+    "kayokyoku": "Kayokyoku",
+    "khoomei-ensemble-music": "Khoomei Ensemble Music",
+    "min-yo": "Min'yo",
+    "nagauta": "Nagauta",
+    "nanguan": "Nanguan",
+    "ryukoka": "Ryukoka",
+    "shomyo": "Shomyo",
+    "ca-tru": "Ca Tru",
+    "campursari": "Campursari",
+    "don-ca-tai-tu": "Don Ca Tai Tu",
+    "likay": "Likay",
+    "manila-sound": "Manila Sound",
+    "nha-nhac": "Nha Nhac",
+    "phleng-phuea-chiwit": "Phleng Phuea Chiwit",
+    "pinoy-rock": "Pinoy Rock",
+    "quan-ho": "Quan Ho"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -10902,6 +10921,82 @@
     {
       "genreId": "zamba",
       "sourceLink": "https://en.wikipedia.org/wiki/Zamba_(artform)"
+    },
+    {
+      "genreId": "dombra-kuy",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kui_(music)"
+    },
+    {
+      "genreId": "maqom--central-asia",
+      "sourceLink": "https://en.wikipedia.org/wiki/Shashmaqam"
+    },
+    {
+      "genreId": "gagaku",
+      "sourceLink": "https://en.wikipedia.org/wiki/Gagaku"
+    },
+    {
+      "genreId": "kayokyoku",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kay%C5%8Dkyoku"
+    },
+    {
+      "genreId": "khoomei-ensemble-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tuvan_throat_singing"
+    },
+    {
+      "genreId": "min-yo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Min%27y%C5%8D"
+    },
+    {
+      "genreId": "nagauta",
+      "sourceLink": "https://en.wikipedia.org/wiki/Nagauta"
+    },
+    {
+      "genreId": "nanguan",
+      "sourceLink": "https://en.wikipedia.org/wiki/Nanguan_music"
+    },
+    {
+      "genreId": "ryukoka",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ry%C5%ABk%C5%8Dka"
+    },
+    {
+      "genreId": "shomyo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sh%C5%8Dmy%C5%8D"
+    },
+    {
+      "genreId": "ca-tru",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ca_tr%C3%B9"
+    },
+    {
+      "genreId": "campursari",
+      "sourceLink": "https://en.wikipedia.org/wiki/Campursari"
+    },
+    {
+      "genreId": "don-ca-tai-tu",
+      "sourceLink": "https://en.wikipedia.org/wiki/%C4%90%E1%BB%9Dn_ca_t%C3%A0i_t%E1%BB%AD"
+    },
+    {
+      "genreId": "likay",
+      "sourceLink": "https://en.wikipedia.org/wiki/Likay"
+    },
+    {
+      "genreId": "manila-sound",
+      "sourceLink": "https://en.wikipedia.org/wiki/Manila_sound"
+    },
+    {
+      "genreId": "nha-nhac",
+      "sourceLink": "https://en.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c"
+    },
+    {
+      "genreId": "phleng-phuea-chiwit",
+      "sourceLink": "https://en.wikipedia.org/wiki/Phleng_phuea_chiwit"
+    },
+    {
+      "genreId": "pinoy-rock",
+      "sourceLink": "https://en.wikipedia.org/wiki/Pinoy_rock"
+    },
+    {
+      "genreId": "quan-ho",
+      "sourceLink": "https://en.wikipedia.org/wiki/Quan_h%E1%BB%8D"
     }
   ],
   "genreAliases": [
@@ -14918,6 +15013,101 @@
       "genre": "Zamba",
       "currentDescription": "An Argentine folk song-and-dance form in 6/8 meter, slower and more lyrical than chacarera, involving a couple circling with handkerchiefs. Its repertoire is central to Argentine folklore poetry.",
       "description": "Zamba is an Argentine folk music and dance, distinct from Brazilian samba. In six beats to the bar, it is a stately couple dance in which partners circle each other waving white handkerchiefs, with the bombo legüero prominent. It descends from the Peruvian zamacueca, which reached Salta through Upper Peru around 1824. Zambas celebrate historical figures and events, landscapes and love, and some are songs of political protest."
+    },
+    {
+      "genre": "Dombra Kuy",
+      "currentDescription": "Kazakh dombra kuy tradition of instrumental pieces that narrate stories, landscapes, and emotion.",
+      "description": "A kui (küy) is a Kazakh instrumental composition, most often played on the dombyra, the two-stringed long-necked lute, and also on the qobyz and other instruments. Kuis were learned by heart and passed down without notation; \"Aqsaq Qulan\" (The Lame Onager) is dated to the 13th century. Traditionally the performer first told the story, legend or personality behind the piece, so listeners would feel what the music describes."
+    },
+    {
+      "genre": "Maqom (Central Asia)",
+      "currentDescription": "Central Asian classical tradition using modal suites, poetic texts, and courtly ensemble performance.",
+      "description": "Shashmaqom (\"six maqoms\") is the classical music of Uzbekistan and Tajikistan, which may have developed in Bukhara. It is organised into six modal suites, and its refined songs set Sufi poems about divine love. Voices are accompanied austerely by long-necked lutes such as the tanbur, dutar or rawap, the bowed sato and the jingling dayra frame drum. Once the music of the court, it was championed in the 1920s as Uzbek classical music."
+    },
+    {
+      "genre": "Gagaku",
+      "currentDescription": "Japanese imperial court music featuring slow ceremonial textures, winds, strings, and percussion.",
+      "description": "Gagaku (\"elegant music\") is Japan's classical imperial court music and dance, developed at the Kyoto palace and established in near-current form in the Heian period around the 10th century. It is still performed by the Board of Ceremonies of the Imperial Palace in Tokyo. Winds, strings and percussion embellish a single main melody. Its repertoires include native Shinto songs and dances and forms adopted from Tang China and Korea."
+    },
+    {
+      "genre": "Kayokyoku",
+      "currentDescription": "Japanese popular song tradition before J-pop, shaped by enka, jazz, and Western-style orchestration.",
+      "description": "Kayōkyoku (\"pop tune\") is the standard Japanese popular music of the Shōwa era and the base of modern J-pop. It blends Western and Japanese scales, so it is very varied, but has simple, easy melodies and lyrics. Unlike later J-pop singers it keeps traditional Japanese pronunciation, and unlike enka it avoids displays of vocal strain. Kyu Sakamoto, the Peanuts, Candies, Pink Lady and Seiko Matsuda are among its best-known artists."
+    },
+    {
+      "genre": "Khoomei Ensemble Music",
+      "currentDescription": "Mongolian and Buryat throat-singing group music combining khoomei overtone technique with igil fiddle, morin khuur, and doshpuluur lute. Ensembles like Huun-Huur-Tu brought it to global audiences.",
+      "description": "Khoomei is the throat singing of Tuva, Mongolia, Inner Mongolia and Altai, in which a singer holds a fundamental pitch while shaping its overtones into a melody, so one voice sounds like two notes at once. Long practised by herders in open landscape where sound carries far, it is now also performed by ensembles such as the all-female Tyva Kyzy. UNESCO listed Tuvan throat singing as heritage in 2009."
+    },
+    {
+      "genre": "Min'yo",
+      "currentDescription": "The broad tradition of Japanese folk song, regionally varied and often sung to shamisen, shakuhachi and taiko accompaniment. Work songs, festival songs and lullabies form its core repertoire.",
+      "description": "Min'yō is the traditional folk song of Japan. Many songs belong to particular kinds of work or trades and were sung on the job; others are for entertainment, dance or religious ritual. Each region has its own favourite songs and styles, and Okinawa has distinct forms of its own. Work songs were first sung unaccompanied, solo or in groups; from the Edo period shamisen, shakuhachi or shinobue, and later percussion, were added."
+    },
+    {
+      "genre": "Nagauta",
+      "currentDescription": "Long narrative song genre of Japanese kabuki theater, featuring shamisen ensembles with flutes and drums. Developed in the Edo period as accompaniment to dance and dramatic scenes.",
+      "description": "Nagauta (\"long song\") is a traditional Japanese music played on the shamisen and used in kabuki theatre, mainly to accompany dance and provide reflective interludes. The shamisen entered kabuki in the 17th century, and nagauta is first named as shamisen music in 1703. Its forms settled in the 18th century from popular Edo styles, and much of the classic repertoire, often based on Noh plays, was composed in the 19th century."
+    },
+    {
+      "genre": "Nanguan",
+      "currentDescription": "An ancient chamber music tradition of southern Fujian and Taiwan, featuring pipa, dongxiao flute and erxian fiddle in delicate suites. It is recognized by UNESCO as intangible cultural heritage.",
+      "description": "Nanguan (\"southern pipes\"), also called nanyin, is a Chinese chamber music from Fujian province. Han immigrants brought it to Taiwan in the Ming dynasty, where it was kept by amateur music societies and evolved separately from the mainland tradition, flourishing especially in Lukang. Historically played for the elite, including the Kangxi Emperor, it gained high status, and membership of its societies was once strictly regulated."
+    },
+    {
+      "genre": "Ryukoka",
+      "currentDescription": "Early Japanese popular song bridging traditional vocal inflection and modern mass-media ballad style.",
+      "description": "Ryūkōka (\"popular song\") refers to Japanese popular music from the late 1920s to the early 1960s, the first era of recorded mass-market pop. Some of its roots lay in Western classical music, and its singers used legato rather than the ornamented kobushi style. It later split into two genres, enka and poppusu. Composers Masao Koga and Ryoichi Hattori and singer Ichiro Fujiyama later received the People's Honour Award."
+    },
+    {
+      "genre": "Shomyo",
+      "currentDescription": "Japanese Buddhist liturgical chant tradition brought from China with Tendai and Shingon schools. Monophonic and melismatic, sung in Sanskrit, Chinese, or Japanese as part of temple rituals.",
+      "description": "Shōmyō is a style of Japanese Buddhist chant used mainly in the Tendai and Shingon traditions. Buddhist chanting was practised in the Nara period, as at the 752 consecration of the Great Buddha of Tōdai-ji, and in the early Heian period Kūkai and Saichō brought chanting styles from China that became the basis of Shingon and Tendai shōmyō. Like gagaku, it uses the pentatonic yo scale, in two styles called ryokyoku and rikkyoku."
+    },
+    {
+      "genre": "Ca Tru",
+      "currentDescription": "Vietnamese chamber vocal tradition featuring female voice, phach clappers, and dan day lute.",
+      "description": "Ca trù (\"tally card songs\"), also called hát ả đào, is a sung poetry of northern Vietnam performed by a female singer keeping time on the phách clappers, accompanied by the đàn đáy lute. For much of its history it entertained the wealthy and the royal court and was also used in religious ceremonies. UNESCO inscribed it in 2009 as intangible heritage in need of urgent safeguarding."
+    },
+    {
+      "genre": "Campursari",
+      "currentDescription": "A Javanese fusion genre that blends traditional gamelan instruments with Western keyboards, guitars, and dangdut rhythms. Pioneered by Manthous, it became hugely popular in Central and East Java.",
+      "description": "Campursari (Javanese for \"mixture of essences\") is a crossover of Indonesian genres, chiefly Javanese langgam jawa and dangdut. It combines gamelan instruments with Western guitar and keyboard, with the traditional instruments leading to suit local taste. It is popular across Central Java, Yogyakarta and East Java and among Javanese communities elsewhere, including Greater Jakarta, Lampung and Suriname. Didi Kempot is among its best-known artists."
+    },
+    {
+      "genre": "Don Ca Tai Tu",
+      "currentDescription": "Southern Vietnamese chamber music balancing refined improvisation, ornamented melody, and plucked strings.",
+      "description": "Đờn ca tài tử is the chamber music of southern Vietnam, its name meaning music of the virtuosos or amateurs. Musicians, often friends and neighbours, play the \"five treasures\" of the đàn tranh zither, tỳ bà lute, kìm moon lute, cò fiddle and tam lute, often with bamboo flute and adapted guitar, violin or steel guitar. \"Vọng cổ\" (Longing for the Past), composed in 1919 by Sáu Lầu of Bạc Liêu, is its best-known melody."
+    },
+    {
+      "genre": "Likay",
+      "currentDescription": "A popular Thai folk theatre music featuring improvised sung dialogue backed by piphat percussion. Performances blend melodrama, comedy, and topical commentary at temple fairs.",
+      "description": "Likay is a folk opera popular in Thailand, Cambodia and Malaysia that emerged in the late 19th century, probably in the Malay regions of southern Thailand. It most likely grew from jikey, a Malay Islamic chant, though some see Indian roots in its dance gestures. Extravagant costumes, sparse stages and loose plots mean performances rely on the actors' improvisation, sung dialogue and comedy, and on the audience's imagination."
+    },
+    {
+      "genre": "Manila Sound",
+      "currentDescription": "A Filipino pop style of the mid-1970s that blended soft rock, funk, and disco with Tagalog lyrics, paving the way for OPM. Hotdog, VST & Company, and the Apo Hiking Society were its defining acts.",
+      "description": "Manila sound is a Filipino pop music that began in Metro Manila in the mid-1970s and peaked during the martial law era. Catchy and melodic, it is smooth, lightly orchestrated folk and soft rock, sometimes mixed with funk, country, light jazz and disco, and is best seen as a period of Philippine pop. Most songs were in Tagalog or Taglish. It was the forerunner of OPM, Original Pilipino Music, and influenced most later Filipino genres."
+    },
+    {
+      "genre": "Nha Nhac",
+      "currentDescription": "Vietnamese imperial court music using ceremonial ensembles, formal repertory, and ritual prestige.",
+      "description": "Nhã nhạc (\"elegant music\") is Vietnamese court music, performed from the Trần dynasty in the 13th century to the end of the Nguyễn dynasty. Highly trained court musicians and dancers in elaborate costume performed it at annual ceremonies, religious holidays, coronations, funerals and receptions. Its largest foreign influence was Ming Chinese court music, with some elements from Champa, played on instruments such as the kèn bầu oboe and tỳ bà lute."
+    },
+    {
+      "genre": "Phleng Phuea Chiwit",
+      "currentDescription": "A Thai 'songs for life' genre of socially engaged folk-rock that emerged during the 1970s student movements. Led by Caravan and Carabao, it mixes Western folk-rock with Thai melodic sensibilities.",
+      "description": "Phleng phuea chiwit (\"songs for life\") is Thai folk rock shaped by Western folk and rock, which flourished in the 1970s with protest songs about the hardships of working people and in support of democracy. Its name echoes the \"art for life\" literary movement. From the 1980s its lyrics turned from politics to social issues, poverty and rural life, in a more commercial style exemplified by Carabao, Hammer and Pongsit Kamphee."
+    },
+    {
+      "genre": "Pinoy Rock",
+      "currentDescription": "A Filipino rock tradition sung primarily in Tagalog that emerged from the Manila scene around 1970. Juan de la Cruz Band, Eraserheads, and Rivermaya shaped successive generations of the genre.",
+      "description": "Pinoy rock is rock music made in the Philippines or by Filipinos, best defined as rock with Filipino cultural sensibilities. It grew from the 1960s \"combos\" that copied American and British instrumental bands, and from the Beatles-inspired groups after 1966, whose members later formed bands such as the Juan de la Cruz Band. It has since spread across alternative, punk, new wave, ethnic, reggae, metal and indie styles."
+    },
+    {
+      "genre": "Quan Ho",
+      "currentDescription": "Northern Vietnamese antiphonal love-song tradition sung by alternating male and female groups.",
+      "description": "Quan họ is an antiphonal folk singing of Bắc Ninh province in northern Vietnam, first recorded in the 13th century. Pairs of women and men exchange musical challenges and responses, the answering pair having to match the melody of the challenge with new words. Its songs are mostly about love and longing among young people, sung at rituals and the spring festivals after Tết. UNESCO listed it as intangible heritage in 2009."
     }
   ]
 }
