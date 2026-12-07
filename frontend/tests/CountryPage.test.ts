@@ -3,8 +3,9 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Country } from '~/types/country'
 
+import type { ContentPageSeo } from '~/composables/useContentPageSeo'
+
 import {
-  __getHeadEntries,
   __resetNuxtMocks,
   __setAsyncDataResult,
   __setRoute,
@@ -12,6 +13,12 @@ import {
 } from './support/nuxt-imports'
 
 import CountryPage from '~/pages/CountryPage.vue'
+
+const seoInputs = vi.hoisted(() => [] as Array<() => ContentPageSeo>)
+vi.mock('~/composables/useContentPageSeo', () => ({
+  useContentPageSeo: (input: () => ContentPageSeo) => { seoInputs.push(input) }
+}))
+const lastSeo = () => seoInputs.at(-1)!()
 
 const HeroStub = defineComponent({
   name: 'CountryHeroSection',
@@ -115,6 +122,7 @@ let mockApi: any
 
 beforeEach(() => {
   __resetNuxtMocks()
+  seoInputs.length = 0
   // Create a fresh mock for each test
   mockApi = vi.fn()
   __setMockApiFunction(mockApi)
@@ -135,7 +143,24 @@ describe('CountryPage', () => {
     const heroProps = JSON.parse(wrapper.get('[data-test="hero-props"]').text())
     expect(heroProps.countryName).toBe('Brazil')
     expect(wrapper.findAll('[data-test="genre-card"]').length).toBe(1)
-    expect(__getHeadEntries()).toEqual([{ title: 'Brazil | Audio Atlas' }])
+    expect(lastSeo()).toMatchObject({
+      title: 'Music of Brazil: genres and traditions',
+      description: 'Deep rhythmic traditions across multiple regions.',
+      indexable: true,
+      entityLoaded: true,
+      about: { '@type': 'Country', 'name': 'Brazil' }
+    })
+  })
+
+  it('keeps a country with no documented genres out of search results', async () => {
+    const country = createCountry({ genres: [] })
+    mockApi.mockResolvedValue(country)
+    __setRoute({ countryId: country.id }, `/CountryPage?countryId=${country.id}`)
+
+    await renderPage()
+    await flushPromises()
+
+    expect(lastSeo()).toMatchObject({ indexable: false, entityLoaded: true })
   })
 
   it('handles missing countryId', async () => {
@@ -147,6 +172,8 @@ describe('CountryPage', () => {
     const alerts = wrapper.findAll('[data-test="alert"]').map(n => n.text())
     expect(mockApi).not.toHaveBeenCalled()
     expect(alerts.some(a => a.includes('Missing countryId'))).toBe(true)
+    // The prerendered shell: no entity, so no canonical and no server-side noindex.
+    expect(lastSeo()).toMatchObject({ entityLoaded: false, title: 'Country' })
   })
 
   it('handles API error', async () => {

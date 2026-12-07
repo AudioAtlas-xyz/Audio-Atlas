@@ -11,7 +11,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Admin | Audio Atlas'
+  title: 'Admin'
 })
 
 const { user } = useAuth()

@@ -8,7 +8,7 @@ import type { Genre } from '~/types/genre'
 import type { Instrument } from '~/types/instrument'
 
 definePageMeta({ middleware: 'admin' })
-useHead({ title: 'Submission Queue | Audio Atlas Admin' })
+useHead({ title: 'Submission Queue · Admin' })
 
 const { api } = useApi()
 

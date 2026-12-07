@@ -67,7 +67,11 @@ export default defineNuxtConfig({
     // would only emit a stub page for a route that should never render.
     '/explore': { redirect: '/' },
     '/genres': { ssr: true },
-    '/auth/callback': { ssr: false }
+    '/auth/callback': { ssr: false },
+    // Sign-in-gated forms: nothing for a search result to show.
+    '/submission-form': { robots: false },
+    '/submission-form3': { robots: false },
+    '/submission-suggest': { robots: false }
   },
 
   compatibilityDate: '2025-01-15',
@@ -113,6 +117,17 @@ export default defineNuxtConfig({
     enabled: false
   },
 
+  // Canonical URLs. Genre and country pages are addressed by query string
+  // (/genres?genreId=…, /CountryPage?countryId=…), so those ids must survive
+  // into the canonical; by default the module strips them, which made every
+  // genre page declare itself a duplicate of the bare /genres shell. Paths are
+  // also kept in their real case: /CountryPage and /browse/Africa are the URLs
+  // the site links to, and a lowercased canonical pointed at different URLs.
+  seo: {
+    canonicalQueryWhitelist: ['genreId', 'countryId'],
+    canonicalLowercase: false
+  },
+
   // No static robots.txt exists. The robots module generates one and adds a Sitemap directive.
   // If AI content-signal directives are needed in future, configure them here via the `robots` key
   // rather than a static file so the Sitemap line is never lost.
@@ -121,11 +136,31 @@ export default defineNuxtConfig({
     sitemap: 'https://audioatlas.xyz/sitemap.xml'
   },
 
-  // Genre pages use /genres?genreId=... (query-string, not path segments) and are SSR not prerendered.
-  // They cannot be auto-discovered by the sitemap crawler. They will be added in a future phase
-  // once a /genres listing endpoint exists to enumerate them programmatically.
+  // Real URLs here are mixed case (/CountryPage, /browse/North%20America) and
+  // the canonical tags keep that case, so the lowercase-links advice does not apply.
+  linkChecker: {
+    skipInspections: ['no-uppercase-chars']
+  },
+
+  // The sitemap lists the prerendered pages: the static pages plus every
+  // /browse/<continent|region> page, which the prerender crawler reaches from
+  // the continent links on the home page.
+  //
+  // Genre and country pages are not listed. They live at query-string URLs on
+  // a single prerendered shell, so their content only exists after JavaScript
+  // runs. Listing them is part of the planned move to path-based pages
+  // (/genre/<slug>, /country/<slug>), gated on curation coverage.
   sitemap: {
     strictNuxtContentPaths: false,
-    exclude: ['/admin/**', '/auth/callback', '/CountryPage', '/submission-form3']
+    exclude: [
+      '/admin/**',
+      '/auth/callback',
+      '/CountryPage',
+      '/genres',
+      '/explore',
+      '/submission-form',
+      '/submission-form3',
+      '/submission-suggest'
+    ]
   }
 })

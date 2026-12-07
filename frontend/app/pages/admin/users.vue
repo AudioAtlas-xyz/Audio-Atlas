@@ -8,7 +8,7 @@ import type { AdminUserRow, AdminUserRole } from '~/types/admin'
 // Page is gated by middleware/admin.ts; backend re-checks the role.
 definePageMeta({ middleware: 'admin' })
 
-useHead({ title: 'Users | Audio Atlas Admin' })
+useHead({ title: 'Users · Admin' })
 
 // data fetch
 const { api } = useApi()

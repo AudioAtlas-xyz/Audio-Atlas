@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Contribution Guidelines | Audio Atlas',
+  title: 'Contribution Guidelines',
   description: 'Learn how to submit and edit music genres on Audio Atlas — our standards for descriptions, sources, cultural sensitivity and curator review.',
   ogTitle: 'Contribution Guidelines | Audio Atlas',
   ogDescription: 'Learn how to submit and edit music genres on Audio Atlas — our standards for descriptions, sources, cultural sensitivity and curator review.',
