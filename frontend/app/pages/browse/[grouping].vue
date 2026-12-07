@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { genrePath } from '~/utils/genreSlug'
 import { computed, onMounted } from 'vue'
 import { useRoute, useAsyncData, useApi } from '#imports'
 import { useContentPageSeo } from '~/composables/useContentPageSeo'
@@ -93,7 +94,7 @@ useContentPageSeo(() => ({
         <NuxtLink
           v-for="genre in genres"
           :key="genre.id"
-          :to="`/genres?genreId=${genre.id}`"
+          :to="genrePath(genre)"
           class="group block rounded-md border border-border bg-surface px-4 py-3 transition-colors hover:border-aurora hover:bg-surface-2"
         >
           <p class="font-display text-base text-space-50 transition-colors group-hover:text-aurora">
