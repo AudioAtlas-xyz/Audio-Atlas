@@ -233,7 +233,25 @@
     "fijiri": "Fijiri",
     "kurdish-folk-music": "Kurdish Folk Music",
     "sawt": "Sawt",
-    "turku": "Turku"
+    "turku": "Turku",
+    "cadence-lypso": "Cadence-lypso",
+    "cajun-music": "Cajun Music",
+    "changui": "Changui",
+    "chouval-bwa": "Chouval Bwa",
+    "chowtal": "Chowtal",
+    "danzon": "Danzon",
+    "guaguanco": "Guaguanco",
+    "marimba-chapina": "Marimba Chapina",
+    "mento": "Mento",
+    "norteno": "Norteno",
+    "plena": "Plena",
+    "punto-guajiro": "Punto Guajiro",
+    "rake-and-scrape": "Rake-and-Scrape",
+    "regional-mexicano": "Regional Mexicano",
+    "salsa-romantica": "Salsa Romantica",
+    "sierreno": "Sierreno",
+    "spouge": "Spouge",
+    "tambora-dominicana": "Tambora Dominicana"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -11077,6 +11095,94 @@
     {
       "genreId": "turku",
       "sourceLink": "https://en.wikipedia.org/wiki/Turkish_folk_music"
+    },
+    {
+      "genreId": "boom-bap",
+      "sourceLink": "https://en.wikipedia.org/wiki/Boom_bap"
+    },
+    {
+      "genreId": "bouyon",
+      "sourceLink": "https://en.wikipedia.org/wiki/Bouyon_music"
+    },
+    {
+      "genreId": "cadence-lypso",
+      "sourceLink": "https://en.wikipedia.org/wiki/Cadence-lypso"
+    },
+    {
+      "genreId": "cajun-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Cajun_music"
+    },
+    {
+      "genreId": "changui",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chang%C3%BC%C3%AD"
+    },
+    {
+      "genreId": "chouval-bwa",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chouval_bwa"
+    },
+    {
+      "genreId": "chowtal",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chowtal"
+    },
+    {
+      "genreId": "danzon",
+      "sourceLink": "https://en.wikipedia.org/wiki/Danz%C3%B3n"
+    },
+    {
+      "genreId": "guaguanco",
+      "sourceLink": "https://en.wikipedia.org/wiki/Guaguanc%C3%B3"
+    },
+    {
+      "genreId": "lovers-rock",
+      "sourceLink": "https://en.wikipedia.org/wiki/Lovers_rock"
+    },
+    {
+      "genreId": "marimba-chapina",
+      "sourceLink": "https://es.wikipedia.org/wiki/M%C3%BAsica_de_Guatemala"
+    },
+    {
+      "genreId": "mento",
+      "sourceLink": "https://en.wikipedia.org/wiki/Mento"
+    },
+    {
+      "genreId": "norteno",
+      "sourceLink": "https://en.wikipedia.org/wiki/Norte%C3%B1o_(music)"
+    },
+    {
+      "genreId": "nueva-trova",
+      "sourceLink": "https://en.wikipedia.org/wiki/Nueva_trova"
+    },
+    {
+      "genreId": "plena",
+      "sourceLink": "https://en.wikipedia.org/wiki/Plena"
+    },
+    {
+      "genreId": "punto-guajiro",
+      "sourceLink": "https://en.wikipedia.org/wiki/Punto_guajiro"
+    },
+    {
+      "genreId": "rake-and-scrape",
+      "sourceLink": "https://en.wikipedia.org/wiki/Rake-and-scrape"
+    },
+    {
+      "genreId": "regional-mexicano",
+      "sourceLink": "https://en.wikipedia.org/wiki/Regional_Mexican_music"
+    },
+    {
+      "genreId": "salsa-romantica",
+      "sourceLink": "https://en.wikipedia.org/wiki/Salsa_rom%C3%A1ntica"
+    },
+    {
+      "genreId": "sierreno",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sierre%C3%B1o"
+    },
+    {
+      "genreId": "spouge",
+      "sourceLink": "https://en.wikipedia.org/wiki/Spouge"
+    },
+    {
+      "genreId": "tambora-dominicana",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tambora_(Dominican_drum)"
     }
   ],
   "genreAliases": [
@@ -15268,6 +15374,116 @@
       "genre": "Turku",
       "currentDescription": "Turkish folk music built around baglama, regional dance rhythms, and narrative song traditions.",
       "description": "Turkish folk music (Türk Halk Müziği), whose songs are called türkü, is the traditional music of Turkey shaped by Anatolia and former Ottoman territories, with strong regional differences. After 1923 the Republic ran a wide-scale programme to collect and archive folk music, gathering more than 10,000 songs between 1924 and 1953. Folk music was later combined with Western harmony and notation to create more modern popular styles."
+    },
+    {
+      "genre": "Boom Bap",
+      "currentDescription": "Hip-hop style centered on hard kick-snare patterns, chopped samples, and direct lyrical delivery.",
+      "description": "Boom bap is a hip-hop production style that was prominent in East Coast hip-hop during the golden age of the late 1980s and early 1990s. The name imitates its kick and snare: a hard-hitting acoustic bass drum on the downbeats and a snappy snare on the upbeats, pushed to the front of the mix. Key producers include DJ Premier and Pete Rock, and artists such as Gang Starr, KRS-One, A Tribe Called Quest, Wu-Tang Clan and Nas."
+    },
+    {
+      "genre": "Bouyon",
+      "currentDescription": "A Dominican genre developed by the group WCK that fuses cadence-lypso, jing ping, zouk and dancehall into an up-tempo electronic dance sound. It has spread widely across the Eastern Caribbean.",
+      "description": "Bouyon is a genre of music from Dominica that originated in the late 1980s. It blends jing ping and cadence-lypso with traditional dances such as bèlè, quadrille, chanté mas and lapo kabwit, along with mazurka, zouk and other Caribbean styles. Prominent groups include Windward Caribbean Kulture (WCK), Roots, Stems and Branches, and First Serenade, and it has offshoots such as bouyon soca and Guadeloupe's hardcore \"Gwada-Bouyon\"."
+    },
+    {
+      "genre": "Cadence-lypso",
+      "currentDescription": "A Dominican fusion created by the band Exile One combining Haitian cadence rampa with calypso. It became a major Francophone Caribbean popular style in the 1970s and influenced zouk.",
+      "description": "Cadence-lypso is a fusion of Haitian cadence rampa and Trinidadian calypso, with jazz and blues, created in the 1970s by the Dominican band Exile One. Its leader and founder Gordon Henderson coined the name. The style spread to the dance clubs of the Creole-speaking world, Africa and the French Antilles, and to English-speaking countries of the Caribbean."
+    },
+    {
+      "genre": "Cajun Music",
+      "currentDescription": "The folk music of the Acadian-descended Cajun people of Louisiana, sung in Cajun French and built around fiddle and diatonic accordion. It is closely tied to two-step and waltz dancing traditions.",
+      "description": "Cajun music (musique cadienne) is the traditional music of the Cajuns of Louisiana, rooted in the ballads of the French-speaking Acadians of Canada. It is often mentioned alongside zydeco, the Creole-based music of the same southwest Louisiana region, and both share French and African origins. These French Louisiana sounds have influenced American popular music for decades, especially country music."
+    },
+    {
+      "genre": "Changui",
+      "currentDescription": "Cuban changui built around tres, marimbula, bongos, and a syncopated rural groove.",
+      "description": "Changüí is a style of Cuban music that originated in the early 19th century in Guantánamo Province, in the sugar cane mills and rural communities populated by slaves. It combines the Spanish canción and guitar with African rhythms and percussion, played by marímbula, bongos, tres, güiro or guayo and singers. Descended from nengón, it does not use clave, and it is considered a predecessor of son montuno, the ancestor of salsa."
+    },
+    {
+      "genre": "Chouval Bwa",
+      "currentDescription": "Martinican carnival-rooted music using bamboo percussion, drums, chants, and circular dance motion.",
+      "description": "Chouval bwa is a folk music of Martinique that originated on the slave plantations, and was played by an orchestra to entertain children riding a wooden carousel. Its rhythm comes from the ti bwa, sticks beaten on a length of bamboo, with the tanbour drum; traditional ensembles add accordion, chacha rattle, bamboo flute and a comb-and-paper kazoo. It has traditional and modern forms, popularised by artists such as Claude Germany and Dede Saint-Prix."
+    },
+    {
+      "genre": "Chowtal",
+      "currentDescription": "Indo-Caribbean devotional singing for Holi, performed by choruses with dholak, tassa, and hand percussion.",
+      "description": "Chowtal is a folksong form of North India's Bhojpuri region, sung during the Phagwa or Holi festival. Two rows of singers face each other and sing Hindi text antiphonally with a dholak drummer, moving between subdued passages and exciting climaxes. Indentured workers carried it to the Caribbean between 1838 and 1917, and it has flourished in Trinidad and Tobago, Guyana and Suriname and in their diasporas."
+    },
+    {
+      "genre": "Danzon",
+      "currentDescription": "The official dance of Cuba, developed in Matanzas from the European contradanza and suffused with African rhythm. It became immensely popular in early 20th-century Mexico, especially in Veracruz.",
+      "description": "Danzón is the official genre and dance of Cuba, and also an active form in the United States and Puerto Rico. It evolved from the Cuban contradanza, or habanera, whose European country-dance roots took on African rhythm and Haitian Creole syncopation in Cuba. Danzón is a slow, formal partner dance in 2/4 time, with elegant pauses while couples listen to virtuoso instrumental passages from a charanga or típica ensemble."
+    },
+    {
+      "genre": "Guaguanco",
+      "currentDescription": "A subgenre of Cuban rumba combining percussion, vocals and a flirtatious couple dance. It uses three conga drums, claves, and a call-and-response singing style rooted in Afro-Cuban traditions.",
+      "description": "Guaguancó is a subgenre of Cuban rumba combining percussion, voices and an Afro-Cuban couple dance, with two main styles: Havana and Matanzas. Three conga drums play: the low salidor, the middle tres dos, and the quinto, the lead drum, which answers the singer and then the dancers. The term first referred to a narrative song style that grew out of the coros de clave of the late 19th and early 20th centuries."
+    },
+    {
+      "genre": "Lovers Rock",
+      "currentDescription": "Romantic British reggae emphasizing soft grooves, harmony vocals, and intimate lyrical themes.",
+      "description": "Lovers rock is a style of reggae known for its romantic sound and content, given its focus and name in London in the mid-1970s. It combined Chicago and Philadelphia soul with rocksteady and reggae basslines, an apolitical counterpoint to the Rastafarian sound then dominant in Jamaica. Rooted in South London's sound systems, it produced many female stars such as Carroll Thompson, and took its name from Dennis Harris's Lover's Rock label."
+    },
+    {
+      "genre": "Marimba Chapina",
+      "currentDescription": "A Guatemalan marimba-ensemble music declared the national instrument of Guatemala, performed in duet or trio formations. Repertoire ranges from waltzes and sones to modern popular arrangements.",
+      "description": "The marimba is considered Guatemala's national instrument, and its earliest documented use in the Americas dates from 1680 in Santiago de los Caballeros, today Antigua Guatemala. In 1894 Sebastián Hurtado built the double-keyboard chromatic marimba in Quetzaltenango, letting ensembles play the salon music of the time: waltzes, mazurkas, polkas and pasodobles. This made the marimba immensely popular in 20th-century Guatemala."
+    },
+    {
+      "genre": "Mento",
+      "currentDescription": "Jamaican acoustic dance music featuring banjo, guitar, rumba box, and sly social commentary.",
+      "description": "Mento is a Jamaican folk music that predates and greatly influenced ska and reggae, and was Jamaica's first commercially recorded music. It fuses African rhythmic elements with European elements, played on acoustic guitar, banjo, hand drums and the rhumba box, a large box-shaped mbira that carries the bass. Mento is often confused with Trinidadian calypso, but the two are separate musical forms."
+    },
+    {
+      "genre": "Norteno",
+      "currentDescription": "Northern Mexican style built on accordion, bajo sexto, polka pulse, and corrido or ranchera songs.",
+      "description": "Norteño (\"northern\") is a subgenre of regional Mexican music, popular in Mexico and the United States and as far away as Chile. Its most characteristic instruments are the accordion and the bajo sexto, and a conjunto norteño adds electric or double bass, drums and, in some regions, alto saxophone. The music is mostly in duple or triple metre, with lyrics that often deal with social topics, alongside many love songs."
+    },
+    {
+      "genre": "Nueva Trova",
+      "currentDescription": "Cuban songwriter tradition blending trova, poetry, and reflective guitar-led arrangements.",
+      "description": "Nueva trova (\"new trova\") is a movement in Cuban music that emerged around 1967 to 1968, after the Cuban Revolution of 1959. Rooted in traditional trova, it combines folk idioms with progressive, often political lyrics on socialism, injustice, sexism, colonialism and racism. It is related to nueva canción in Chile and Argentina, some of its musicians drew on the rock and pop of the time, and Haydée Santamaría was its creator and sponsor."
+    },
+    {
+      "genre": "Plena",
+      "currentDescription": "An Afro-Puerto Rican folk genre known as 'the sung newspaper' because of its narrative lyrics about local events. It centers on hand-held panderos frame drums and call-and-response vocals.",
+      "description": "Plena is a music and dance genre of Puerto Rico, first played by Afro-Puerto Ricans, that originated in Barrio San Antón, Ponce, around 1900. It was first played on guitar, accordion and pandero, with singing added in 1907. Its beat is carried by panderetas, hand-held frame drums, and it was called the \"sung newspaper\" because its songs spread news among the people."
+    },
+    {
+      "genre": "Punto Guajiro",
+      "currentDescription": "Cuban rural song form built on decima poetry and string accompaniment.",
+      "description": "Punto guajiro, also called punto cubano or simply punto, is a sung genre of Cuban music: a poetic art set to music. It became popular in the western and central regions of Cuba in the 17th century and consolidated as a genre in the 18th. Its origins are Andalusian and Canary Islander, and in Cuba it integrated African elements."
+    },
+    {
+      "genre": "Rake-and-Scrape",
+      "currentDescription": "A Bahamian folk music built around a carpenter's saw scraped with a metal object, accordion, and goatskin drum. It accompanies quadrille dances and is strongest in the Family Islands.",
+      "description": "Rake-and-scrape is the traditional music of The Bahamas, alongside Junkanoo. It combines African and European musical elements into a sound comparable to other Caribbean music while remaining distinct. Accounts from Nassau in 1864, which mention \"the rasp and saw\", and 1878 refer to it, which undercuts the unproven claim that Turks and Caicos immigrants brought it in the 1920s."
+    },
+    {
+      "genre": "Regional Mexicano",
+      "currentDescription": "Umbrella for regional Mexican styles like banda, norteno, mariachi, corridos, and sirreno.",
+      "description": "Regional Mexican music (música mexicana) is an umbrella term for the regional folk genres of Mexico and their derivatives from the southwestern United States. Rooted in a 16th to 19th century fusion of Indigenous, Spanish, African and European traditions, it includes mariachi, banda, norteño, corridos, tejano, duranguense and sierreño. Recent decades brought technobanda, Sinaloan banda and, in the 2020s, corridos tumbados."
+    },
+    {
+      "genre": "Salsa Romantica",
+      "currentDescription": "Smooth salsa emphasizing lush arrangements, romantic lyrics, and polished studio production.",
+      "description": "Salsa romántica is a soft form of salsa music that emerged between the mid-1980s and early 1990s in New York City, Puerto Rico and the Dominican Republic. Its romantic style set it apart from the harder salsa dura, and critics dismissed it as a pale imitation of \"real\" salsa."
+    },
+    {
+      "genre": "Sierreno",
+      "currentDescription": "Northern Mexican sirreno style using guitars and bass for corridos, rancheras, and intimate storytelling.",
+      "description": "Sierreño is a subgenre of regional Mexican music derived from norteño, built on melodic lines played mainly by guitars and sometimes accordion. The usual instruments are the twelve-string guitar, acoustic guitar and electric bass. Its repertoire includes rancheras and corridos as well as ballads and other Latin American genres, and it is popular in Mexico and Mexican-American communities, especially among Generation Z."
+    },
+    {
+      "genre": "Spouge",
+      "currentDescription": "A Barbadian popular music created by Jackie Opel, combining Jamaican ska with Trinidadian calypso rhythms. It enjoyed local prominence in the late 1960s and 70s before declining in favor of soca.",
+      "description": "Spouge is a Barbadian popular music created by Jackie Opel in the 1960s, mainly a fusion of Jamaican ska and Trinidadian calypso. It also drew on sea shanties, hymns and spirituals, and the cowbell and guitar are seen as its most integral instruments. Raw spouge and dragon spouge were its two 1960s styles, and by the late 1970s it had produced stars such as The Escorts International and the Draytons Two."
+    },
+    {
+      "genre": "Tambora Dominicana",
+      "currentDescription": "Dominican drum-and-dance music using tambora, guira, and call-and-response vocals.",
+      "description": "The tambora is the two-headed Dominican drum of merengue, often made from salvaged rum barrels. It has its largest role in merengue típico, or perico ripiao, the oldest form of merengue, where it plays many rhythms and variations. In orchestra merengue it usually keeps the merengue derecho rhythm in the background behind congas and güira. Its basic strokes are the slap, the rim and the open tone."
     }
   ]
 }
