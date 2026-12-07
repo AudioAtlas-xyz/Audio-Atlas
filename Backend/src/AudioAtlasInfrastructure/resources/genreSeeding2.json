@@ -134,7 +134,16 @@
     "klapa": "Klapa",
     "pinpeat": "Pinpeat",
     "urtiin-duu": "Urtiin Duu",
-    "kantan-chamorrita": "Kantan Chamorrita"
+    "kantan-chamorrita": "Kantan Chamorrita",
+    "bachata": "Bachata",
+    "mariachi": "Mariachi",
+    "son-cubano": "Son Cubano",
+    "forro": "Forro",
+    "mpb": "MPB",
+    "enka": "Enka",
+    "gqom": "Gqom",
+    "ranchera": "Ranchera",
+    "sertanejo": "Sertanejo"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -10482,6 +10491,86 @@
     {
       "genreId": "benna",
       "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Antigua_and_Barbuda"
+    },
+    {
+      "genreId": "salsa",
+      "sourceLink": "https://en.wikipedia.org/wiki/Salsa_music"
+    },
+    {
+      "genreId": "samba",
+      "sourceLink": "https://en.wikipedia.org/wiki/Samba"
+    },
+    {
+      "genreId": "bossa-nova",
+      "sourceLink": "https://en.wikipedia.org/wiki/Bossa_nova"
+    },
+    {
+      "genreId": "reggaeton",
+      "sourceLink": "https://en.wikipedia.org/wiki/Reggaeton"
+    },
+    {
+      "genreId": "soul",
+      "sourceLink": "https://en.wikipedia.org/wiki/Soul_music"
+    },
+    {
+      "genreId": "merengue",
+      "sourceLink": "https://en.wikipedia.org/wiki/Merengue_music"
+    },
+    {
+      "genreId": "bachata",
+      "sourceLink": "https://en.wikipedia.org/wiki/Bachata_(music)"
+    },
+    {
+      "genreId": "mariachi",
+      "sourceLink": "https://en.wikipedia.org/wiki/Mariachi"
+    },
+    {
+      "genreId": "j-pop",
+      "sourceLink": "https://en.wikipedia.org/wiki/J-pop"
+    },
+    {
+      "genreId": "deep-house",
+      "sourceLink": "https://en.wikipedia.org/wiki/Deep_house"
+    },
+    {
+      "genreId": "son-cubano",
+      "sourceLink": "https://en.wikipedia.org/wiki/Son_cubano"
+    },
+    {
+      "genreId": "forro",
+      "sourceLink": "https://en.wikipedia.org/wiki/Forr%C3%B3"
+    },
+    {
+      "genreId": "mpb",
+      "sourceLink": "https://en.wikipedia.org/wiki/M%C3%BAsica_popular_brasileira"
+    },
+    {
+      "genreId": "kompa",
+      "sourceLink": "https://en.wikipedia.org/wiki/Compas"
+    },
+    {
+      "genreId": "soukous",
+      "sourceLink": "https://en.wikipedia.org/wiki/Soukous"
+    },
+    {
+      "genreId": "enka",
+      "sourceLink": "https://en.wikipedia.org/wiki/Enka"
+    },
+    {
+      "genreId": "gqom",
+      "sourceLink": "https://en.wikipedia.org/wiki/Gqom"
+    },
+    {
+      "genreId": "morna",
+      "sourceLink": "https://en.wikipedia.org/wiki/Morna_(music)"
+    },
+    {
+      "genreId": "ranchera",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ranchera"
+    },
+    {
+      "genreId": "sertanejo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sertanejo_music"
     }
   ],
   "genreAliases": [
@@ -14046,6 +14135,108 @@
     {
       "genre": "Zouglou",
       "youtubeId": "7aV8BZk9imY"
+    }
+  ],
+  "descriptionUpdates": [
+    {
+      "genre": "Salsa",
+      "currentDescription": "Afro-Latin dance music built from son, mambo, and Caribbean and New York band traditions.",
+      "description": "Salsa is a dance music of the Hispanic Caribbean and its diaspora, built mainly on Cuban son and son montuno with elements of mambo, cha-cha-chá, bolero, rumba, Puerto Rican bomba and plena, merengue and jazz. Its origins are debated: Cuban bands used the salsa name in the 1950s, while musicians from Cuba, Puerto Rico, the Dominican Republic, Colombia, Venezuela and the United States all shaped the style, which joins African and European musical roots."
+    },
+    {
+      "genre": "Samba",
+      "currentDescription": "Brazilian dance music driven by syncopated percussion, communal singing, and propulsive swing.",
+      "description": "Samba is a family of Brazilian rhythms and song forms that grew from Afro-Brazilian communities in Bahia and Rio de Janeiro in the late 19th and early 20th centuries, with roots in West African musical traditions. Its many forms range from the circle-dance samba de roda to urban Carioca samba. The 1917 song \"Pelo Telefone\" is treated as its first landmark recording, and samba remains one of Brazil's defining cultural symbols."
+    },
+    {
+      "genre": "Bossa Nova",
+      "currentDescription": "Brazilian style combining samba rhythm and jazz harmony with understated vocals and nylon-string guitar.",
+      "description": "Bossa nova is a relaxed, guitar-led style of samba that emerged in Rio de Janeiro in the late 1950s and early 1960s. João Gilberto's guitar distilled the rhythm of a samba percussion section into a calm, syncopated pattern under unusual, often ambiguous chords, heard on songs by Tom Jobim and Vinicius de Moraes such as \"Chega de Saudade\". It drew on jazz harmony too, and many bossa nova songs became jazz standards."
+    },
+    {
+      "genre": "Reggaeton",
+      "currentDescription": "Puerto Rican-rooted urbano built on dembow rhythm, rap-sung vocals, and club-facing production.",
+      "description": "Reggaeton is a dance music sung, rapped and toasted mostly in Spanish over the dembow beat. Its roots run through Panama's Spanish-language reggae of the late 1980s, itself drawn from Jamaican dancehall, and through Puerto Rico, where producers blending hip hop and dancehall shaped the genre from the early 1990s and gave it its name. By the 2010s it had become one of the most popular styles across Latin America and beyond."
+    },
+    {
+      "genre": "Soul",
+      "currentDescription": "Black popular music centered on gospel-informed vocals, groove, and emotional directness.",
+      "description": "Soul is a popular music that arose in African-American communities across the United States in the late 1950s and early 1960s, joining gospel, rhythm and blues and jazz. It is marked by call and response between lead and backing singers, intense vocals and handclap-driven rhythms. Closely tied to the civil rights movement as an expression of Black identity and pride, it spread worldwide through labels such as Motown, Atlantic and Stax."
+    },
+    {
+      "genre": "Merengue",
+      "currentDescription": "Dominican dance music with brisk two-step rhythm, accordion or horn lines, and nonstop momentum.",
+      "description": "Merengue is a music and dance from the Dominican Republic that developed in the mid-19th century, first on European string instruments. Its classic trio of accordion, tambora drum and güira scraper is often read as joining the country's European, African and Taíno heritage. Promoted as national music under the Trujillo dictatorship, it is now popular across Latin America and in Latino communities in the United States. UNESCO recognised it as intangible heritage in 2016."
+    },
+    {
+      "genre": "Bachata",
+      "currentDescription": "Dominican guitar music that grew from bolero into a dance style with requinto, bongos, and guira.",
+      "description": "Bachata is a guitar-based music and dance from the Dominican Republic that took shape in the 20th century, blending Spanish, Indigenous Taíno and African elements with the Latin American troubadour song tradition. First called amargue (\"bitter music\"), it moved from nylon-string guitar and maracas to electric guitar and güira in the 1990s. Urban bachata acts such as Aventura then made it one of the most popular styles of Latin music worldwide."
+    },
+    {
+      "genre": "Mariachi",
+      "currentDescription": "Mexican ensemble tradition with trumpets, violins, guitars, and songs of love, pride, and festivity.",
+      "description": "Mariachi is a regional Mexican music that grew in the countryside of western Mexico from at least the 18th century. A modern group combines violins, trumpets, guitar, the high-pitched vihuela and the guitarrón bass, with players sharing lead and backing vocals. Migration to Guadalajara and national promotion on radio and at state events in the early 20th century made it a symbol of Mexico, and UNESCO recognised it as intangible heritage in 2011."
+    },
+    {
+      "genre": "J-Pop",
+      "currentDescription": "Japanese pop marked by polished production, strong melodies, and idol, rock, and electronic influences.",
+      "description": "J-pop, short for Japanese popular music and known in Japan simply as \"pops\", became the mainstream of the Japanese music industry in the 1990s, taking over from kayōkyoku. It grew from 1960s and 1970s bands such as Happy End, who fused Western rock and pop with Japanese music, and from late-1970s acts such as Yellow Magic Orchestra and Southern All Stars. It spans styles from city pop and technopop to Shibuya-kei."
+    },
+    {
+      "genre": "Deep House",
+      "currentDescription": "House music with warm chords, spacious grooves, and a smoother, moodier dancefloor feel.",
+      "description": "Deep house is a style of house music that emerged in the 1980s, joining the Chicago house beat with the lush chords of 1980s jazz-funk and touches of soul. Its origins are credited to the early recordings of Larry Heard (Mr. Fingers), especially \"Can You Feel It\". It typically runs at 110 to 125 bpm, with muted basslines, spacious percussion and soft keyboard chords."
+    },
+    {
+      "genre": "Son Cubano",
+      "currentDescription": "Cuban root style combining Spanish song forms and Afro-Cuban rhythm, foundational to salsa.",
+      "description": "Son cubano is a music and dance that emerged in the highlands of eastern Cuba in the late 19th century, blending Spanish and African traditions. Its vocal style, verse forms and the tres guitar come from the Hispanic side, while the clave rhythm, call and response and percussion such as bongos and maracas come from traditions of Bantu origin. First recorded in Havana in 1917, it became Cuba's most influential genre and a root of salsa and cha-cha-chá."
+    },
+    {
+      "genre": "Forro",
+      "currentDescription": "Northeastern Brazilian dance music centered on accordion, zabumba, triangle, and close-couple dancing.",
+      "description": "Forró is a music, rhythm and couple dance from the Northeast Region of Brazil, and also the name of the party where it is played. Its core trio is accordion, zabumba drum and metal triangle, and Luiz Gonzaga carried it from the Northeast to the rest of the country. Central to Brazil's June festivals, it now has scenes across Brazil and in Europe, and was recognised as Brazilian cultural heritage in 2021."
+    },
+    {
+      "genre": "MPB",
+      "currentDescription": "Musica Popular Brasileira, a songwriter tradition blending samba, bossa nova, and modern harmony.",
+      "description": "MPB (música popular brasileira, \"Brazilian popular music\") is a post-bossa nova current in Brazilian urban song that took shape in the late 1960s. It revisits samba, samba-canção, baião and other regional styles and combines them with jazz and rock, with rich harmony and literary lyrics. Artists such as Caetano Veloso, Gal Costa, Chico Buarque, Elis Regina, Jorge Ben Jor and Djavan each shaped it, and tropicália grew within it."
+    },
+    {
+      "genre": "Kompa",
+      "currentDescription": "Haitian dance music driven by steady guitar, brass or synth lines, and a smooth interlocking groove.",
+      "description": "Kompa (konpa dirèk, or compas direct) is a modern méringue dance music of Haiti, created by Nemours Jean-Baptiste with his ensemble in Port-au-Prince from 1955. It modernised méringue with structured rhythms, electric guitars, saxophones and brass, blending African, Latin and European influences. Touring Haitian bands spread it across the Caribbean, where it also shaped zouk in Martinique and Guadeloupe."
+    },
+    {
+      "genre": "Soukous",
+      "currentDescription": "Congolese dance music marked by bright guitars, sebene grooves, and polished band interplay.",
+      "description": "Soukous (from French secousse, \"jolt\") is a dance music from the Democratic Republic of the Congo and the Republic of the Congo. It grew out of Congolese rumba in the 1960s with faster rhythms, longer dance sections and bright, intricate electric guitar, and won a wide following in France in the 1980s. Songs are sung in Lingala, Kikongo, French or Swahili, about love, struggle, success and society."
+    },
+    {
+      "genre": "Enka",
+      "currentDescription": "Japanese sentimental song style with dramatic vocals, ornamented melody, and nostalgic themes.",
+      "description": "Enka (演歌) is a Japanese sentimental ballad style whose modern form developed after the Second World War, with a vocal style closer to traditional Japanese music than prewar ryūkōka. Singers use kobushi, a melismatic ornament in which the pitch wavers within one note, over largely pentatonic melodies about love, loss and endurance. Keiko Fuji's 1969 debut revived it, and singers such as Shinichi Mori and Kiyoshi Hikawa carried it on."
+    },
+    {
+      "genre": "Gqom",
+      "currentDescription": "Durban club music with stark drums, dark bass pressure, and minimal melodic content.",
+      "description": "Gqom (also igqomu, sgubhu or 3-step) is a South African electronic dance music that emerged in Durban in the early 2010s, pioneered by producers including Naked Boyz, Rudeboyz, DJ Lag and Distruction Boyz. Its isiZulu name echoes the sound of a kick drum. Unlike other South African house styles, it is minimal, raw and repetitive, with heavy bass and no four-on-the-floor beat."
+    },
+    {
+      "genre": "Morna",
+      "currentDescription": "Cape Verdean song style known for wistful melodies, saudade, and acoustic string accompaniment.",
+      "description": "Morna is a music and dance from Cape Verde, widely regarded as the islands' national music. It is usually sung in Cape Verdean Creole with cavaquinho, guitar, violin, clarinet, accordion or piano. Cesária Évora made it known worldwide, and Cape Verdean communities keep it alive in the United States, Portugal, the Netherlands, France and West Africa. UNESCO recognised it as intangible heritage in 2019."
+    },
+    {
+      "genre": "Ranchera",
+      "currentDescription": "Mexican song style of strong melodies, dramatic singing, and themes of love, pride, and heartbreak.",
+      "description": "Ranchera (canción ranchera) is a traditional song form of Mexico that dates to before the Mexican Revolution. It drew on rural folk music and became a symbol of a new national consciousness, in contrast to the aristocratic tastes of the time. Rancheras are now played in most regional Mexican styles, and composers such as José Alfredo Jiménez, Cuco Sánchez and Juan Gabriel wrote many of the best-known songs."
+    },
+    {
+      "genre": "Sertanejo",
+      "currentDescription": "Brazilian country-pop tradition evolving from rural roots into modern duets and arena ballads.",
+      "description": "Sertanejo is a Brazilian popular music with roots in the rural caipira music of São Paulo and the Brazilian interior, popularised from the 1920s. Many of its artists are duos, often siblings, singing close harmonies with frequent vibrato. It has been the most played genre on Brazilian radio since the 1990s, and the guitar-led sertanejo universitário, popular with young listeners since the mid-2000s, now leads the scene."
     }
   ]
 }
