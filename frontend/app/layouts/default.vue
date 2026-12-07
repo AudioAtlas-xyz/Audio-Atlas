@@ -9,9 +9,17 @@ import AppBanner from '@/components/Banners/AppBanner.vue'
 import { useAuth } from '@/composables/useAuth'
 import { useUIState } from '@/composables/useUIState'
 
+// alternateName helps Google settle on "Audio Atlas" as the site name and
+// match the brand when it is searched as one word. sameAs lists only profiles
+// the project actually runs: add official social profiles here when they exist.
 useSchemaOrg([
+  defineWebSite({
+    name: 'Audio Atlas',
+    alternateName: ['AudioAtlas', 'audioatlas.xyz']
+  }),
   defineOrganization({
     name: 'Audio Atlas',
+    alternateName: 'AudioAtlas',
     url: 'https://audioatlas.xyz',
     logo: 'https://audioatlas.xyz/logo.png',
     sameAs: ['https://github.com/AudioAtlas-xyz/Audio-Atlas'],
