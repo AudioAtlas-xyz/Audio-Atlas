@@ -1,4 +1,4 @@
-import { onScopeDispose, toValue } from 'vue'
+import { computed, onScopeDispose, toValue } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 import { injectHead, useHead, useSchemaOrg, useSeoMeta, defineBreadcrumb, defineWebPage } from '#imports'
 import { SITE_URL } from '~/utils/seo'
@@ -66,19 +66,39 @@ export function useContentPageSeo(input: MaybeRefOrGetter<ContentPageSeo>) {
   })
   if (unhook) onScopeDispose(unhook)
 
-  useSchemaOrg([
-    defineWebPage({
-      // Fixed per page, so read once rather than as a getter.
-      '@type': seo().pageType ?? 'WebPage',
-      'name': () => seo().title,
-      'description': () => seo().description,
-      'about': () => seo().about
-    }),
-    defineBreadcrumb({
-      itemListElement: () => [
-        { name: 'Home', item: `${SITE_URL}/` },
-        ...(seo().breadcrumbs ?? []).map(b => ({ name: b.name, item: `${SITE_URL}${b.path}` }))
-      ]
-    })
-  ])
+  // Built as one computed graph so the client can swap the whole thing when
+  // the entity loads. The subject (genre or country) is its own node with an
+  // explicit id, referenced from the page: passed inline as `about`, the
+  // resolver would type it as an Organization and merge it into the site's
+  // identity.
+  useSchemaOrg(computed(() => {
+    const s = seo()
+    const self = s.breadcrumbs?.at(-1)
+    const subjectId = s.about && self ? `${SITE_URL}${self.path}#subject` : undefined
+    // Keyed on the entity's own URL: the module keys nodes on the path alone,
+    // which is /genres for every genre, and merges same-id nodes, so the
+    // shell's one-item trail and the loaded trail were concatenated.
+    const breadcrumbId = self ? `${SITE_URL}${self.path}#breadcrumb` : undefined
+    return [
+      defineWebPage({
+        '@type': s.pageType ?? 'WebPage',
+        'name': s.title,
+        'description': s.description,
+        ...(subjectId ? { about: { '@id': subjectId } } : {}),
+        ...(breadcrumbId ? { breadcrumb: { '@id': breadcrumbId } } : {})
+      }),
+      // No trail until the page knows what it is: a one-item placeholder
+      // would be merged into the real trail once the entity loads.
+      ...(breadcrumbId
+        ? [defineBreadcrumb({
+            '@id': breadcrumbId,
+            'itemListElement': [
+              { name: 'Home', item: `${SITE_URL}/` },
+              ...(s.breadcrumbs ?? []).map(b => ({ name: b.name, item: `${SITE_URL}${b.path}` }))
+            ]
+          })]
+        : []),
+      ...(subjectId ? [{ ...s.about, '@id': subjectId }] : [])
+    ]
+  }))
 }

@@ -117,6 +117,15 @@ export default defineNuxtConfig({
     enabled: false
   },
 
+  // Genre and country pages only get their data in the browser (they are
+  // query-string URLs on one prerendered shell), so their JSON-LD must update
+  // on the client. In production the module freezes JSON-LD at render time
+  // unless `reactive` is on, which left every genre page with the shell's
+  // generic WebPage node and no DefinedTerm or breadcrumb.
+  schemaOrg: {
+    reactive: true
+  },
+
   // Canonical URLs. Genre and country pages are addressed by query string
   // (/genres?genreId=…, /CountryPage?countryId=…), so those ids must survive
   // into the canonical; by default the module strips them, which made every
