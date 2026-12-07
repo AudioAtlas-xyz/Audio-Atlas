@@ -16044,6 +16044,30 @@
       "intoName": "Nueva Trova",
       "moveSources": false,
       "reason": "Duplicate name. The Cuban entry survives; the duplicate's nueva canción source and Chile/Argentina links are not moved, as they describe nueva canción rather than nueva trova."
+    },
+    {
+      "fromId": "99fa823b-d3aa-47d5-896d-16ba3300cc6c",
+      "fromName": "Qawwali",
+      "intoId": "a1b00725-deec-4e1e-8fcb-9583f7635336",
+      "intoName": "Qawwali",
+      "moveSources": true,
+      "reason": "Duplicate name. The surviving entry has the sourced description, aliases, the Sufi Music (South Asia) parent and the sensitivity flag; this copy has only India/Pakistan, which the survivor already has."
+    },
+    {
+      "fromId": "d511e3f5-74ee-43e1-a45b-7ecc1f696c9f",
+      "fromName": "Qawwali",
+      "intoId": "a1b00725-deec-4e1e-8fcb-9583f7635336",
+      "intoName": "Qawwali",
+      "moveSources": true,
+      "reason": "Duplicate name. The surviving entry has the sourced description, aliases, the Sufi Music (South Asia) parent and the sensitivity flag; this copy has only India/Pakistan, which the survivor already has."
+    },
+    {
+      "fromId": "4279fb31-a145-48ba-9231-96af56fd89cb",
+      "fromName": "Bhangra",
+      "intoId": "f3bc6a42-e7e4-4381-bfe8-b03dab20d9ea",
+      "intoName": "Bhangra",
+      "moveSources": true,
+      "reason": "Duplicate name. The surviving entry has the source, the Panjabi Bhangra alias, the UK link and the same example song; this copy has only India/Pakistan, which the survivor already has."
     }
   ],
   "genreArchives": [
