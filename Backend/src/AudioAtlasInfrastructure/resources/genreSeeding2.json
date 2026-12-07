@@ -292,7 +292,13 @@
     "rai": "Rai",
     "stambeli": "Stambeli",
     "tamboo-bamboo": "Tamboo Bamboo",
-    "tinku-music": "Tinku Music"
+    "tinku-music": "Tinku Music",
+    "nanchang-folk-opera": "Nanchang Folk Opera",
+    "pasaje": "Pasaje",
+    "pop-sunda": "Pop Sunda",
+    "tassou": "Tassou",
+    "tcha-tcho": "Tcha Tcho",
+    "yemeni-homayni": "Yemeni Homayni"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -11412,6 +11418,30 @@
     {
       "genreId": "tinku-music",
       "sourceLink": "https://en.wikipedia.org/wiki/Tinku"
+    },
+    {
+      "genreId": "nanchang-folk-opera",
+      "sourceLink": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%98%8C%E9%87%87%E8%8C%B6%E6%88%8F"
+    },
+    {
+      "genreId": "pasaje",
+      "sourceLink": "https://es.wikipedia.org/wiki/Joropo"
+    },
+    {
+      "genreId": "pop-sunda",
+      "sourceLink": "https://id.wikipedia.org/wiki/Musik_Sunda"
+    },
+    {
+      "genreId": "tassou",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Senegal"
+    },
+    {
+      "genreId": "tcha-tcho",
+      "sourceLink": "https://fr.wikipedia.org/wiki/Koffi_Olomid%C3%A9"
+    },
+    {
+      "genreId": "yemeni-homayni",
+      "sourceLink": "https://ar.wikipedia.org/wiki/%D8%B4%D8%B9%D8%B1_%D8%AD%D9%85%D9%8A%D9%86%D9%8A"
     }
   ],
   "genreAliases": [
@@ -15948,6 +15978,36 @@
       "genre": "Tinku Music",
       "currentDescription": "Andean music tied to the Bolivian tinku ritual, marked by heavy percussion and communal chant.",
       "description": "Tinku is a Bolivian Quechua tradition from Norte Potosí; in Quechua the word means \"meeting\" or \"encounter\". It began as a form of ritual combat, in which people from different communities meet and open the festivities with dancing and chanting. Large tinkus are held in Potosí in the first weeks of May, pututu horn trumpets were used to call people to them, and the dance is known for colourful costumes."
+    },
+    {
+      "genre": "Nanchang Folk Opera",
+      "currentDescription": "Regional opera from Jiangxi combining stylized singing, percussion cues, and staged drama.",
+      "description": "Nanchang caicha (tea-picking) opera is a folk opera of the Nanchang area of Jiangxi, also popular in the former prefecture's Xinjian, Anyi, Jinxian, Fengcheng, Yongfeng and Yongxiu. It grew in the late Qing dynasty from the huadeng lantern plays and the \"twelve months tea-picking\" tunes of central and northern Jiangxi. Its core repertoire is the \"four great records\": Nangua Ji, Mingyuan Ji, Gujia Ji and Huajiao Ji."
+    },
+    {
+      "genre": "Pasaje",
+      "currentDescription": "A Venezuelan and Colombian llanero song form played with harp, cuatro, maracas, and bass, slower and more lyrical than the joropo. It is central to the ballad repertoire of the Orinoco plains.",
+      "description": "The pasaje is one of the two genres of joropo llanero, the music of the plains: the calmer of the two, and generally by a known composer. It is danced with the same choreography as the joropo, but slowly, as the music requires. In the joropo tuyero of central Venezuela, the pasaje is also the opening section of the revuelta; famous pasajes tuyeros include \"El Ermitaño\" by Mario Díaz and \"El gato enmochilado\" by Fulgencio Aquino."
+    },
+    {
+      "genre": "Pop Sunda",
+      "currentDescription": "A West Javanese popular music style blending Sundanese instruments like kacapi and suling with pop song forms. It rose to prominence with artists such as Doel Sumbang and Nining Meida.",
+      "description": "Pop Sunda is Indonesian pop music that blends traditional Sundanese music from West Java with contemporary Western pop. Its songs also feed other local styles: pongdut, for example, takes Pop Sunda songs and plays them with characteristic Sundanese kendang drumming. Singers of Sundanese music include Darso, Doel Sumbang, Detty Kurnia and Nining Meida, who has sung Sundanese songs since the early 1980s, many by the composer Nano S."
+    },
+    {
+      "genre": "Tassou",
+      "currentDescription": "A Senegalese Wolof chanted-poetry tradition performed primarily by women, combining rhythmic spoken verse with handclaps and percussion. It is often cited as a precursor to Senegalese hip hop.",
+      "description": "Tassou (tassu) is a Senegalese tradition of rhythmic spoken verse, often described as traditional rapping. It descends from njuup, the ritual music of the Serer, and was used when chanting ancient religious verses; griots of Senegambia still use it at marriages, naming ceremonies and in praise of patrons. A formal tassou is performed by Laobe women the morning after a wedding, and Youssou N'Dour brought tassou into his mbalax."
+    },
+    {
+      "genre": "Tcha Tcho",
+      "currentDescription": "A Congolese subgenre of soukous emphasizing light, melodic vocal harmonies and a slower groove than the sebene-driven mainstream. It was championed by artists like Pepe Kalle in the early 1990s.",
+      "description": "Tcha tcho, also called soukous love, is the style of the Congolese singer Koffi Olomidé, who presented it as music for young women. A compilation titled Tcha Tcho appeared in 1990, and with his tcha tcho style Olomidé became an emblematic figure of African music, winning his first gold record in 1994 with the album Noblesse Oblige."
+    },
+    {
+      "genre": "Yemeni Homayni",
+      "currentDescription": "A sung poetic tradition from Yemen using colloquial Arabic verse accompanied by the qanbus lute. It has shaped both Sanaani art song and broader Gulf music traditions.",
+      "description": "Humayni poetry is the sung vernacular poetry of Yemen and the south of the Arabian Peninsula, the counterpart of Nabati poetry elsewhere in the peninsula and of zajal in other Arab countries. It takes many forms, including mubayyat and muwashshah verse, and a melody enriches it, though it is not required. Mohammed Hamoud Al-Harithi is regarded as the most famous singer of Sanaani humayni. The name may come from al-Humayniya, a village near Hays in Hodeidah."
     }
   ],
   "genreRenames": [
