@@ -272,7 +272,27 @@
     "tarantella": "Tarantella",
     "tsamiko": "Tsamiko",
     "verbunkos": "Verbunkos",
-    "zeibekiko": "Zeibekiko"
+    "zeibekiko": "Zeibekiko",
+    "ainu-music": "Ainu Music",
+    "bel-air": "Bel Air",
+    "capoeira-music": "Capoeira Music",
+    "chalga-pop-fusion": "Chalga-Pop Fusion",
+    "corridos-tumbados": "Corridos Tumbados",
+    "hat-chau-van": "Hat Chau Van",
+    "hula--hawaii": "Hula (Hawaii)",
+    "jongo": "Jongo",
+    "liwa": "Liwa",
+    "lundu": "Lundu",
+    "manele": "Manele",
+    "mapouka": "Mapouka",
+    "muzica-lautareasca": "Muzica Lautareasca",
+    "nhac-vang": "Nhac Vang",
+    "nueva-cancion-chilena": "Nueva Cancion Chilena",
+    "nyabinghi": "Nyabinghi",
+    "rai": "Rai",
+    "stambeli": "Stambeli",
+    "tamboo-bamboo": "Tamboo Bamboo",
+    "tinku-music": "Tinku Music"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -11300,6 +11320,98 @@
     {
       "genreId": "zeibekiko",
       "sourceLink": "https://en.wikipedia.org/wiki/Zeibekiko"
+    },
+    {
+      "genreId": "ainu-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ainu_folk_music"
+    },
+    {
+      "genreId": "bel-air",
+      "sourceLink": "https://en.wikipedia.org/wiki/B%C3%A9l%C3%A9"
+    },
+    {
+      "genreId": "capoeira-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Capoeira_music"
+    },
+    {
+      "genreId": "chalga-pop-fusion",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chalga"
+    },
+    {
+      "genreId": "corridos-tumbados",
+      "sourceLink": "https://en.wikipedia.org/wiki/Corridos_tumbados"
+    },
+    {
+      "genreId": "flamenco",
+      "sourceLink": "https://en.wikipedia.org/wiki/Flamenco"
+    },
+    {
+      "genreId": "haka",
+      "sourceLink": "https://en.wikipedia.org/wiki/Haka"
+    },
+    {
+      "genreId": "hat-chau-van",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ch%E1%BA%A7u_v%C4%83n"
+    },
+    {
+      "genreId": "hula--hawaii",
+      "sourceLink": "https://en.wikipedia.org/wiki/Hula"
+    },
+    {
+      "genreId": "jongo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Jongo"
+    },
+    {
+      "genreId": "liwa",
+      "sourceLink": "https://en.wikipedia.org/wiki/Liwa_(music)"
+    },
+    {
+      "genreId": "lundu",
+      "sourceLink": "https://en.wikipedia.org/wiki/Lundu_(dance)"
+    },
+    {
+      "genreId": "maloya",
+      "sourceLink": "https://en.wikipedia.org/wiki/Maloya"
+    },
+    {
+      "genreId": "manele",
+      "sourceLink": "https://en.wikipedia.org/wiki/Manele"
+    },
+    {
+      "genreId": "mapouka",
+      "sourceLink": "https://en.wikipedia.org/wiki/Mapouka"
+    },
+    {
+      "genreId": "muzica-lautareasca",
+      "sourceLink": "https://en.wikipedia.org/wiki/L%C4%83ut%C4%83reasc%C4%83_music"
+    },
+    {
+      "genreId": "nhac-vang",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Vietnam#Yellow_music"
+    },
+    {
+      "genreId": "nueva-cancion-chilena",
+      "sourceLink": "https://en.wikipedia.org/wiki/Nueva_canci%C3%B3n_chilena"
+    },
+    {
+      "genreId": "nyabinghi",
+      "sourceLink": "https://en.wikipedia.org/wiki/Nyabinghi_rhythm"
+    },
+    {
+      "genreId": "rai",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ra%C3%AF"
+    },
+    {
+      "genreId": "stambeli",
+      "sourceLink": "https://en.wikipedia.org/wiki/Stambali"
+    },
+    {
+      "genreId": "tamboo-bamboo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tamboo_bamboo"
+    },
+    {
+      "genreId": "tinku-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tinku"
     }
   ],
   "genreAliases": [
@@ -15721,6 +15833,121 @@
       "genre": "Zeibekiko",
       "currentDescription": "A Greek solo male dance music in irregular 9/8 meter performed in rebetiko and laiko clubs. It evokes individual pathos, with the dancer improvising around a lamenting bouzouki melody.",
       "description": "Zeibekiko is a Greek folk dance, similar to the Turkish zeybek, named after the Zeybeks, an irregular militia of the Ottoman Empire. Originally a dance for two armed people, it became an improvised solo for one man, in a space of about a square metre, usually in 9/4 or 9/8. After the 1922 population exchange it spread in mainland Greece with rebetiko and laïko songs, and women now dance it too."
+    },
+    {
+      "genre": "Ainu Music",
+      "currentDescription": "Indigenous music of the Ainu people of Hokkaido and Sakhalin, including upopo round-songs, yukar epic chants, and the tonkori five-string zither. A vital revival movement now sustains this heritage.",
+      "description": "Ainu music is the musical tradition of the Ainu people of northern Japan, whose culture, without an indigenous writing system, has been passed on orally, often through song. Its genres include upopo, ballads on daily life and ritual, and yukar, rhythmic epic poetry. The main instruments are the tonkori, a plucked zither usually with five strings, and the mukkuri jaw harp, and performers such as Oki carry the music into the present."
+    },
+    {
+      "genre": "Bel Air",
+      "currentDescription": "Martinican drum-and-dance tradition built on tanbou rhythms, call-and-response singing, and communal movement.",
+      "description": "Bèlè (bel air) is a folk dance, drum and music of Martinique and other Creole-speaking islands, including Dominica, Guadeloupe, Haiti, Saint Lucia, Grenada and Trinidad and Tobago. It formed from African dance traditions reshaped in the Caribbean and may be the oldest Creole dance of the French West Indies. A lead singer, the chantuelle, sings with a refrain (lavway) answered by a chorus, while a couple dance to the bèlè drum."
+    },
+    {
+      "genre": "Capoeira Music",
+      "currentDescription": "Afro-Brazilian roda music led by berimbau, response singing, and rhythms that guide capoeira play.",
+      "description": "Capoeira music is the traditional accompaniment of capoeira, the Afro-Brazilian art, played on berimbau, pandeiro, atabaque, agogô and reco-reco. It is central to the roda, the circle in which capoeira is played, setting the style and energy of each game. Its instruments carry African heritage: the atabaque drums are shared with candomblé, and the berimbau descends from African musical bows."
+    },
+    {
+      "genre": "Chalga-Pop Fusion",
+      "currentDescription": "A Bulgarian popular style that blends chalga's Balkan-Romani grooves with Western pop production, autotuned vocals, and Euro-dance beats. It dominates commercial Bulgarian nightlife.",
+      "description": "Chalga, often called pop-folk or ethno-pop, is a genre of Bulgarian pop music and the most popular form of music in Bulgaria. It is folk-inspired dance music that blends traditional Bulgarian music with influences from Greek, Serbian, Turkish, Romani and Arabic music. It is strongly associated with Bulgaria's Romani minority, and is related to Romanian manele, Greek skyladiko and Serbian turbo-folk."
+    },
+    {
+      "genre": "Corridos Tumbados",
+      "currentDescription": "Mexican corridos blended with trap and urbano production, often focused on youth and street narratives.",
+      "description": "Corridos tumbados, also known as trap corridos, are a subgenre of regional Mexican music that combines the corrido with elements of narcocorrido and rap. The style originated in the late 2010s and was popularised by Natanael Cano. It gained international recognition through songs by Peso Pluma and artists such as Junior H, Gabito Ballesteros and Fuerza Regida."
+    },
+    {
+      "genre": "Flamenco",
+      "currentDescription": "Andalusian art music of cante, guitar, and dance, shaped by compas, duende, and deep vocal expression.",
+      "description": "Flamenco is an art form based on the folk music traditions of southern Spain, developed within the gitano culture of Andalusia, with a historical presence in Extremadura and Murcia. Romani gitanos contributed greatly to its origin and professionalisation, though its style is Andalusian and its artists have included both gitanos and non-gitanos. Often described as an oral tradition, it is also a complex musical system combining song, guitar and dance."
+    },
+    {
+      "genre": "Haka",
+      "currentDescription": "Maori ceremonial chant-dance combining forceful group movement, rhythm, and vocal declamation.",
+      "description": "Haka are a variety of ceremonial dances of Māori culture and other Polynesian cultures, performed by groups with vigorous movement, stamping and rhythmically shouted accompaniment. Traditionally performed by both men and women, they mark social occasions: welcoming distinguished guests, acknowledging achievements, and funerals. Kapa haka groups are common in New Zealand schools, and Te Matatini, the main Māori performing arts competition, is held every two years."
+    },
+    {
+      "genre": "Hat Chau Van",
+      "currentDescription": "Vietnamese ritual music for spirit-medium ceremonies, using flexible ensemble backing and sung invocation.",
+      "description": "Hát chầu văn is a traditional folk art of northern Vietnam combining singing and dance, which originated in the 16th century and spread quickly. Its main instrument is the đàn nguyệt, the moon-shaped lute, with a variety of rhythms, pauses and tempos. It is known for its use in rituals of deity mediumship; its secular stage form, without the devotional word chầu, is called hát văn (\"sung literature\")."
+    },
+    {
+      "genre": "Hula (Hawaii)",
+      "currentDescription": "Hawaiian chant and song tradition that accompanies dance, from sacred mele to modern staged performance.",
+      "description": "Hula is a Hawaiian dance form developed by Native Hawaiians that portrays the words of a mele, or song, in movement. It survived the colonisation of Hawaiʻi, often practised in secret. Its two main categories are hula kahiko, the ancient form accompanied by chant and traditional instruments, and hula ʻauana, which evolved under Western influence in the 19th and 20th centuries and is accompanied by song, guitar, ʻukulele and double bass."
+    },
+    {
+      "genre": "Jongo",
+      "currentDescription": "Afro-Brazilian song and dance tradition with drums, response singing, and improvised verses.",
+      "description": "Jongo, also known as caxambu or tabu, is a dance and musical genre of black communities of south-east Brazil. It grew from the dances of enslaved people on the coffee plantations of the Paraíba Valley, between Rio de Janeiro and São Paulo, and on farms in Minas Gerais and Espírito Santo. Like batuque and tambor de crioula, it uses fire-tuned drums, call-and-response singing and the umbigada step, often at nightlong gatherings."
+    },
+    {
+      "genre": "Liwa",
+      "currentDescription": "Afro-Arab dance music of the Arabian Peninsula brought by East African communities, featuring the mizmar reed pipe and large drums. Performed at weddings and celebrations in the Gulf states.",
+      "description": "Liwa is a traditional Gulf dance of African origin performed in Eastern Arabia, in the Arab states of the Persian Gulf. It is kept mainly by communities descended from people of the Swahili Coast, in present-day Tanzania and Zanzibar. It is also performed by the African-descended Sheedi community and by the Baloch of the Makran Coast and the Karachi area."
+    },
+    {
+      "genre": "Lundu",
+      "currentDescription": "One of the earliest Afro-Brazilian musical genres, blending Bantu song and dance with Portuguese guitar and poetic forms. It was foundational to later genres such as maxixe and samba.",
+      "description": "Lundu is a style of Afro-Brazilian music and dance with origins among Bantu Africans and the Portuguese, shaped by the exchange between Brazil, Angola and Portugal in the 17th and 18th centuries. Usually a flirtatious couple dance accompanied by guitar, it reached Lisbon in 1749 with the musician Manuel de Almeida Botelho, alongside the modinha. Historians call it the most characteristic dance and song of late 18th century Portugal and Brazil."
+    },
+    {
+      "genre": "Maloya",
+      "currentDescription": "Reunionnais Creole music of African and Malagasy roots, built on percussion, chant, and trance energy.",
+      "description": "Maloya is a music of Réunion, usually sung in Reunionese Creole, with roots in the music of African and Malagasy slaves and Indian indentured workers. Its instruments include the roulèr barrel drum, the kayamb rattle of sugar cane, the pikèr and sati idiophones and the bob musical bow, and its songs often address slavery and poverty. Long suppressed by the French state, it was revived by Firmin Viry and is carried today by Danyèl Waro."
+    },
+    {
+      "genre": "Manele",
+      "currentDescription": "Romanian pop-folk style mixing lautareasca influence, synth production, and urban party themes.",
+      "description": "Manele is a genre of Romanian pop-folk music. Classical manele are a Turkish-derived genre performed by Romani lăutari in the lăutărească manner, while modern manele mix Turkish, Greek, Arabic, Bulgarian and Serbian elements with electronic instruments and beats. Similar styles exist across the Balkans, among them Bulgarian chalga, Greek skyladiko and Serbian turbo-folk."
+    },
+    {
+      "genre": "Mapouka",
+      "currentDescription": "Ivorian dance music centered on percussion-heavy grooves and hip-focused dance performance.",
+      "description": "Mapouka is a modernised form of a traditional dance from the Dabou area of south-east Côte d'Ivoire, originating among the Ahizi, Alladian, Dida and Avikam peoples. It entered the music scene in 1991, after the rise of zouglou and the arrival of dancehall and hip hop, and grew popular especially among young people. It is also popular in Tanzania, and has drawn criticism from some Ivorians."
+    },
+    {
+      "genre": "Muzica Lautareasca",
+      "currentDescription": "Romanian lautari music with ornate singing and violin, cimbalom, and accordion performance.",
+      "description": "Lăutărească music is a professional music tradition of the Romanian lands, rooted in court and urban life rather than peasant culture. Its musicians, the lăutari, are predominantly Romani and play at weddings, village dances, christenings and funerals, passing repertoire on by ear. The central ensemble is the taraf, led by the first violin, which carries the melody and improvises while the others provide rhythm and harmony."
+    },
+    {
+      "genre": "Nhac Vang",
+      "currentDescription": "South Vietnamese popular song style known for sentimental lyrics and bolero-influenced melody.",
+      "description": "Nhạc vàng (\"yellow music\") is the common name for the popular music that formed in South Vietnam in the late 1950s. It drew on many melodies and rhythms, including bolero, enka, rumba, tango, ballade, mambo and cha-cha-cha. Its ballads and boleros remain among the most popular slow-tempo Vietnamese music, especially for karaoke, including productions such as Paris by Night."
+    },
+    {
+      "genre": "Nueva Cancion Chilena",
+      "currentDescription": "Chilean song movement linking folk instruments with socially engaged lyrics and collective identity.",
+      "description": "Nueva canción chilena (\"new Chilean song\") was a movement and genre of Chilean music with strong political and social themes, drawing on Chilean folk music. Its foundations were laid by Violeta Parra's work to revive over 3,000 Chilean songs and traditions, and it aligned with Salvador Allende's 1970 campaign through Víctor Jara, Inti-Illimani and Quilapayún. It spread across Latin America in the 1960s and 1970s as nueva canción."
+    },
+    {
+      "genre": "Nyabinghi",
+      "currentDescription": "A Rastafarian ceremonial drumming and chanting tradition from Jamaica, using bass, funde, and repeater drums. Its meditative grooves helped shape the rhythmic foundation of reggae.",
+      "description": "Nyabinghi is the traditional music of Rastafari, a blend of 19th century gospel music and African drumming, sung and drummed at gatherings for praise and worship. Its rhythms were largely shaped by Count Ossie, who drew on Jamaican kumina drumming and the recordings of Babatunde Olatunji. Nyabinghi drumming is common to all Rastafari, and its rhythms influenced ska, rocksteady and reggae."
+    },
+    {
+      "genre": "Rai",
+      "currentDescription": "Algerian popular music mixing folk roots with modern grooves, direct vocals, and urban attitude.",
+      "description": "Raï is a form of Algerian popular music whose origins date back to the 1920s, arising in the city of Oran, primarily among the poor. Younger singers are called cheb or cheba (\"young\"), as opposed to sheikh, the name for older singers. Traditionally sung by men, it had many female singers by the end of the 20th century, and its earliest lyrics dealt with social issues such as disease and colonial policing."
+    },
+    {
+      "genre": "Stambeli",
+      "currentDescription": "A Tunisian trance and healing music of Sub-Saharan-descended communities, centered on the gumbri lute and metal shqashiq. Like Moroccan Gnawa, it accompanies ceremonies invoking saints and spirits.",
+      "description": "Stambeli, or stambali, is both a music genre and a therapeutic rite practised in parts of Tunisia, primarily by Black Tunisians of slave descent. It combines music, dance and song, bringing together elements of West African and Maghrebi origin. Its beliefs and practices were traditionally passed on orally rather than written down, and the tradition shaped the encounter between Black and non-Black Tunisians."
+    },
+    {
+      "genre": "Tamboo Bamboo",
+      "currentDescription": "An Afro-Trinidadian percussion tradition using tuned bamboo tubes struck on the ground, developed after colonial bans on African drums. It directly preceded the invention of the steelpan.",
+      "description": "Tamboo bamboo is a Trinidadian percussion instrument, an idiophone made mainly of bamboo, whose name comes from the French tambour (drum). It was the dominant instrument of Trinidad's carnival at the turn of the 20th century and is still played by carnival-goers today. It is a notable precursor of the steelpan."
+    },
+    {
+      "genre": "Tinku Music",
+      "currentDescription": "Andean music tied to the Bolivian tinku ritual, marked by heavy percussion and communal chant.",
+      "description": "Tinku is a Bolivian Quechua tradition from Norte Potosí; in Quechua the word means \"meeting\" or \"encounter\". It began as a form of ritual combat, in which people from different communities meet and open the festivities with dancing and chanting. Large tinkus are held in Potosí in the first weeks of May, pututu horn trumpets were used to call people to them, and the dance is known for colourful costumes."
     }
   ]
 }
