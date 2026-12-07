@@ -251,7 +251,28 @@
     "salsa-romantica": "Salsa Romantica",
     "sierreno": "Sierreno",
     "spouge": "Spouge",
-    "tambora-dominicana": "Tambora Dominicana"
+    "tambora-dominicana": "Tambora Dominicana",
+    "buleras": "Buleras",
+    "cante-alentejano": "Cante Alentejano",
+    "cantigas-de-amigo": "Cantigas de Amigo",
+    "cantu-a-tenore": "Cantu a Tenore",
+    "chastushka": "Chastushka",
+    "cocek": "Cocek",
+    "doina": "Doina",
+    "gorale-music": "Gorale Music",
+    "kaba-gaida": "Kaba Gaida",
+    "manouche-jazz": "Manouche Jazz",
+    "muineira": "Muineira",
+    "nisiotika": "Nisiotika",
+    "russian-romance": "Russian Romance",
+    "seguiriya": "Seguiriya",
+    "skiladiko": "Skiladiko",
+    "soleares": "Soleares",
+    "starogradska-muzika": "Starogradska Muzika",
+    "tarantella": "Tarantella",
+    "tsamiko": "Tsamiko",
+    "verbunkos": "Verbunkos",
+    "zeibekiko": "Zeibekiko"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -11183,6 +11204,102 @@
     {
       "genreId": "tambora-dominicana",
       "sourceLink": "https://en.wikipedia.org/wiki/Tambora_(Dominican_drum)"
+    },
+    {
+      "genreId": "buleras",
+      "sourceLink": "https://en.wikipedia.org/wiki/Buler%C3%ADas"
+    },
+    {
+      "genreId": "cante-alentejano",
+      "sourceLink": "https://en.wikipedia.org/wiki/Cante_Alentejano"
+    },
+    {
+      "genreId": "cantigas-de-amigo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Cantiga_de_amigo"
+    },
+    {
+      "genreId": "cantu-a-tenore",
+      "sourceLink": "https://en.wikipedia.org/wiki/Cantu_a_tenore"
+    },
+    {
+      "genreId": "chastushka",
+      "sourceLink": "https://en.wikipedia.org/wiki/Chastushka"
+    },
+    {
+      "genreId": "cocek",
+      "sourceLink": "https://en.wikipedia.org/wiki/%C4%8Co%C4%8Dek"
+    },
+    {
+      "genreId": "doina",
+      "sourceLink": "https://en.wikipedia.org/wiki/Doina"
+    },
+    {
+      "genreId": "gorale-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Poland#Podhale"
+    },
+    {
+      "genreId": "hi-nrg",
+      "sourceLink": "https://en.wikipedia.org/wiki/Hi-NRG"
+    },
+    {
+      "genreId": "kaba-gaida",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kaba_gaida"
+    },
+    {
+      "genreId": "manouche-jazz",
+      "sourceLink": "https://en.wikipedia.org/wiki/Gypsy_jazz"
+    },
+    {
+      "genreId": "muineira",
+      "sourceLink": "https://en.wikipedia.org/wiki/Mui%C3%B1eira"
+    },
+    {
+      "genreId": "nisiotika",
+      "sourceLink": "https://en.wikipedia.org/wiki/Nisiotika"
+    },
+    {
+      "genreId": "pop-punk",
+      "sourceLink": "https://en.wikipedia.org/wiki/Pop-punk"
+    },
+    {
+      "genreId": "russian-romance",
+      "sourceLink": "https://en.wikipedia.org/wiki/Russian_romance"
+    },
+    {
+      "genreId": "seguiriya",
+      "sourceLink": "https://en.wikipedia.org/wiki/Siguiriyas"
+    },
+    {
+      "genreId": "skiladiko",
+      "sourceLink": "https://en.wikipedia.org/wiki/Skiladiko"
+    },
+    {
+      "genreId": "soleares",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sole%C3%A1"
+    },
+    {
+      "genreId": "starogradska-muzika",
+      "sourceLink": "https://en.wikipedia.org/wiki/Starogradska_muzika"
+    },
+    {
+      "genreId": "tahitian-himene",
+      "sourceLink": "https://en.wikipedia.org/wiki/Himene"
+    },
+    {
+      "genreId": "tarantella",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tarantella"
+    },
+    {
+      "genreId": "tsamiko",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tsamiko"
+    },
+    {
+      "genreId": "verbunkos",
+      "sourceLink": "https://en.wikipedia.org/wiki/Verbunkos"
+    },
+    {
+      "genreId": "zeibekiko",
+      "sourceLink": "https://en.wikipedia.org/wiki/Zeibekiko"
     }
   ],
   "genreAliases": [
@@ -15484,6 +15601,126 @@
       "genre": "Tambora Dominicana",
       "currentDescription": "Dominican drum-and-dance music using tambora, guira, and call-and-response vocals.",
       "description": "The tambora is the two-headed Dominican drum of merengue, often made from salvaged rum barrels. It has its largest role in merengue típico, or perico ripiao, the oldest form of merengue, where it plays many rhythms and variations. In orchestra merengue it usually keeps the merengue derecho rhythm in the background behind congas and güira. Its basic strokes are the slap, the rim and the open tone."
+    },
+    {
+      "genre": "Buleras",
+      "currentDescription": "Fast flamenco palo with intense compas, handclaps, guitar accents, and explosive dance energy.",
+      "description": "Bulerías is a fast flamenco rhythm built on a 12-beat cycle, which can be thought of as a bar of 6/8 followed by a bar of 3/4, while dancers often count it in six. A bulería always starts on beat twelve of the compás, so the accented beat is heard first. It is normally played at 195 to 240 beats per minute, most commonly in A Phrygian (por medio) with a sharpened third, making A major the root chord."
+    },
+    {
+      "genre": "Cante Alentejano",
+      "currentDescription": "A polyphonic a cappella singing tradition from the Alentejo region of southern Portugal, performed by male choirs. Recognized by UNESCO in 2014, its slow, stately harmonies evoke rural labor life.",
+      "description": "Cante alentejano is a Portuguese genre of unaccompanied vocal music from the Alentejo region. In 2014 it was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity, one of two Portuguese music traditions on the list alongside fado. It is traced to a similar singing tradition of the campinos, bull herders of the Minde region, who sang without instruments to coordinate their work."
+    },
+    {
+      "genre": "Cantigas de Amigo",
+      "currentDescription": "Medieval Galician-Portuguese lyric songs voiced from a female perspective, often tied to courtly tradition.",
+      "description": "The cantiga de amigo (\"friend song\") is a genre of medieval Galician-Portuguese lyric poetry, apparently rooted in a female-voiced song tradition of the north-west Iberian Peninsula. Its songs use a woman's voice, simple strophic forms with repetition, parallelism and, in 88% of texts, a refrain. Martín Codax's seven songs survive with music in the 13th-century Pergaminho Vindel, and the genre is the largest surviving body of medieval European female-voiced love lyric."
+    },
+    {
+      "genre": "Cantu a Tenore",
+      "currentDescription": "A Sardinian four-voice polyphonic singing tradition performed by male quartets (bassu, contra, mesa oche, oche). UNESCO-recognized, its drone vocal timbre evokes pastoral life.",
+      "description": "Cantu a tenore is a style of polyphonic folk singing characteristic of the island of Sardinia, particularly the Barbagia region, though examples are found in other parts of the island. It is known in Sardinian by many names, including su tenore, su cuncordu and su cuntrattu. In 2005 UNESCO proclaimed cantu a tenore an example of the intangible cultural heritage of humanity."
+    },
+    {
+      "genre": "Chastushka",
+      "currentDescription": "Russian folk genre of short, witty rhymed verses, often humorous or satirical, sung to simple repeating melodies accompanied by accordion or balalaika. Improvised at weddings and village gatherings.",
+      "description": "A chastushka is a short, humorous Russian folk song, named from the word for \"quick\" because of its fast beat. Its roots lie in old dance and wedding songs and the performances of balagurs, but the form took shape in the last third of the 19th century, amid the end of serfdom and industrialisation. The spread of the squeezebox as accompaniment partly separated it from dance music. Gleb Uspensky first identified and named the form in 1889."
+    },
+    {
+      "genre": "Cocek",
+      "currentDescription": "Balkan Romani dance music driven by brass, percussion, and asymmetrical rhythms with high energy.",
+      "description": "Čoček is a Balkan music and dance genre that emerged in the early 19th century from Ottoman military bands across Serbia, Bulgaria, North Macedonia and Romania. Handed down mainly by Roma communities at village weddings and banquets, it is a staple of Romani brass bands. It is especially popular among the Muslim Roma and Albanian populations of Kosovo, southern Serbia and North Macedonia, and has many ethnic sub-styles."
+    },
+    {
+      "genre": "Doina",
+      "currentDescription": "Romanian and Moldovan lyrical folk song form, typically sung solo in free rhythm with improvised melismatic melodies expressing longing, love of nature, or lament. A UNESCO-listed heritage genre.",
+      "description": "The doina is a Romanian musical tune style, customary in peasant music and in lăutărească music, and later adopted into klezmer. It is a free-rhythm, highly ornamented and usually melismatic improvisation, stretching the notes of a mostly descending pattern according to the performer's mood. The doina is part of the pastoral poem of the shepherd who lost his sheep, and it was added to UNESCO's Intangible Cultural Heritage list in 2009."
+    },
+    {
+      "genre": "Gorale Music",
+      "currentDescription": "Highland folk music of the Polish Tatra mountains, featuring distinctive vocal ornamentation and ensembles of fiddles and bass. Performed at weddings and shepherd festivals in the Podhale region.",
+      "description": "Gorale music is the folk music of the Gorals of Podhale, the Tatra mountain region of southern Poland, a tourist area that has kept its traditions lively. Its musical life is closer to the Carpathian music of Ukraine, Slovakia, Moravia and Romania than to the rest of Poland. Dances include the swift krzesany and the zbójnicki, and composer Karol Szymanowski, who encountered Goral music in Zakopane, helped make the area fashionable."
+    },
+    {
+      "genre": "Hi-NRG",
+      "currentDescription": "Fast electronic dance-pop with driving sequencers, bright synth hooks, and relentless four-on-the-floor.",
+      "description": "Hi-NRG (\"high energy\") is a genre of uptempo disco or electronic dance music that originated in the late 1970s and early 1980s. It is typified by a fast tempo, staccato hi-hats over a four-on-the-floor beat, reverberated, intense vocals and pulsating octave basslines. It was particularly influential on the disco scene."
+    },
+    {
+      "genre": "Kaba Gaida",
+      "currentDescription": "Bulgarian low-pitched bagpipe tradition from the Rhodope mountains, known for its deep drone and ornamented melodic lines. Accompanies both solo singing and ensemble dances at village celebrations.",
+      "description": "The kaba gaida (\"large gaida\"), or Rhodope gaida, is the bagpipe of the central Rhodope Mountains and a distinctive symbol of Bulgarian folk music. Lower pitched than the gaida, with a larger bag and usually an E drone, it is played at weddings, celebrations and events. The song \"Izlel e Delio Haidutin\" on kaba gaida was included on the Voyager Golden Record, and the instrument now also appears on the ethno jazz scene."
+    },
+    {
+      "genre": "Manouche Jazz",
+      "currentDescription": "Gypsy jazz with acoustic guitars, violin, swing rhythm, and virtuosic improvisation.",
+      "description": "Gypsy jazz, also called jazz manouche or manouche jazz, is an idiom inspired by the Romani guitarist Django Reinhardt and violinist Stéphane Grappelli, through their Quintette du Hot Club de France. It originated in France among the Manouche Romani, with whom it has stayed popular. Reinhardt led a group of Romani guitarists in Paris from the 1930s to the 1950s, and the style spread across Europe before and just after the Second World War."
+    },
+    {
+      "genre": "Muineira",
+      "currentDescription": "A traditional Galician bagpipe dance in 6/8 meter, performed with gaita, tamboril, and pandeireta. It is a cornerstone of Galicia's Celtic-identified folk revival.",
+      "description": "The muiñeira is a traditional dance and musical genre of Galicia and parts of Asturias, in Spain. It has a lively tempo, usually in 6/8, though some variants use other time signatures or shift the accent. It is associated with traditional choreography and with the Galician bagpipe, the gaita, and is interpreted in very different ways in local traditions; it has been described as the Galician equivalent of the jig."
+    },
+    {
+      "genre": "Nisiotika",
+      "currentDescription": "Folk music of the Greek islands, particularly the Aegean, featuring lyra, laouto, and violin. Repertoire includes lively dances like syrtos and ballos sung at weddings and festivals.",
+      "description": "Nisiotika (\"island songs\") are the songs and dances of the Aegean islands, in a variety of styles, also played in the Greek diaspora. The lyra is the main folk instrument, with laouto, violin, tsampouna and souravli; lyra and violin bend strings to reach microtonal intervals in modes such as rast, uşşak and beyati. Mariza Koch is credited with reviving the music in the 1970s, alongside performers such as Domna Samiou and the Konitopoulos family."
+    },
+    {
+      "genre": "Pop Punk",
+      "currentDescription": "Pop punk fuses punk rock's guitar energy with melodic hooks, pioneered by Green Day and The Offspring in the early 1990s and dominant in the 2000s mainstream through Blink-182, Sum 41, and Paramore.",
+      "description": "Pop-punk is a rock genre that combines punk rock and pop: fast, energetic tempos with classic pop songcraft and adolescent, anti-suburban themes. It draws more heavily than other punk styles on 1960s bands such as the Beatles, the Kinks and the Beach Boys. Its groundwork was laid in the late 1970s by the Ramones, the Undertones and Buzzcocks, and it has since absorbed new wave, ska, emo and even hardcore."
+    },
+    {
+      "genre": "Russian Romance",
+      "currentDescription": "Russian urban art song tradition of the 19th century, combining lyric poetry with sentimental melodies for voice and guitar or piano. A parlor genre that later influenced Soviet estrada.",
+      "description": "Russian romance (romans) is a type of sentimental art song that developed in the Russian Empire in the 19th century. Notable composers in the style include Nikolai Titov, Alexander Alyabyev, Alexander Varlamov and Alexander Gurilyov. Well-known romances include \"Black Eyes\", \"Shine, Shine, My Star\", \"Evening Bell\" and \"Dorogoi dlinnoyu\", known in English as \"Those Were the Days\"."
+    },
+    {
+      "genre": "Seguiriya",
+      "currentDescription": "A deep, mournful flamenco palo considered one of the cante jondo forms, expressing sorrow and tragedy. Its complex meter alternates between 3/4 and 6/8, accompanied by somber guitar.",
+      "description": "Siguiriyas (also seguiriyas) is a form of flamenco in the cante jondo category, a deep, expressive style among the most important in flamenco. Unlike other palos, it is considered purely Romani (Calé) in origin, and it is older than soleares. It is normally played in A Phrygian, with a 12-count compás accented on beats 1, 3, 5, 8 and 11, which can be read as alternating 3/4 and 6/8."
+    },
+    {
+      "genre": "Skiladiko",
+      "currentDescription": "Greek nightclub popular style tied to urban nightlife, emotional singing, and dance hits.",
+      "description": "Skyladiko (\"doghouse\") is a derogatory Greek term for a branch of laïko music, its so-called decadent form, and for the nightclubs where it is performed. It first described cheap, often unlicensed clubs of shady reputation on the outskirts of Greek towns. In today's skyladika, singers and musicians perform Greek songs on a raised stage, the palco, with heavily amplified bouzouki and electric guitars."
+    },
+    {
+      "genre": "Soleares",
+      "currentDescription": "Foundational flamenco palo with grave mood, 12-beat compas, and expressive cante.",
+      "description": "Soleares (plural of soleá) is one of the most basic forms, or palos, of flamenco, probably originating among the Calé Romani of Cádiz or Seville in Andalusia. It is usually accompanied by a single guitar in the Phrygian mode \"por arriba\". Soleares is sometimes called the \"mother of palos\", although it is not the oldest (siguiriyas is older) and is not related to every other palo."
+    },
+    {
+      "genre": "Starogradska Muzika",
+      "currentDescription": "Balkan old-town song tradition with salon ensembles, romance, and urban nostalgia.",
+      "description": "Starogradska muzika (\"old town music\") is urban traditional music of Bulgaria, North Macedonia and Serbia. In Macedonia it grew with the towns and Western-influenced bourgeoisie of the 19th century, singing of city life, loves, tragedies and characters, from rich traders to beggars. It uses violins and clarinets rather than rural instruments such as the gajda, and in Serbia it was very popular in the early 20th century, especially in Vojvodina."
+    },
+    {
+      "genre": "Tahitian Himene",
+      "currentDescription": "Tahitian choral hymn tradition featuring layered voices, crescendos, and community worship.",
+      "description": "Himene are formal Tahitian choral songs, often religious; the word is derived from the English \"hymn\". Protestant missionaries brought their faith to Tahiti after the first European contact, and himene are based in verse and harmony on Protestant hymns. Observers have compared the sound to an ocean wave: women's voices carry the melody while men provide a deep rhythmic counterpoint, the singers rocking as they sing."
+    },
+    {
+      "genre": "Tarantella",
+      "currentDescription": "A southern Italian folk dance music in fast 6/8, historically linked to the ritual cure for tarantism (spider-bite-induced frenzy). Tambourines, accordions, and fiddles drive the propulsive rhythm.",
+      "description": "Tarantella is a group of southern Italian folk dances from Calabria, Campania, Sicily and Apulia, among the most recognised forms of traditional southern Italian music. It has a fast, upbeat tempo, usually in 6/8, accompanied by tambourines. Its name and form vary by region, such as sonu a ballu in Calabria, tammurriata in Campania and pizzica in Salento, and it is also popular in Greece and Malta."
+    },
+    {
+      "genre": "Tsamiko",
+      "currentDescription": "A Greek mainland line dance and its accompanying music in 3/4 meter, historically associated with klephts and revolutionary heroism. Clarinet, laouto, and violin typically drive the ensemble.",
+      "description": "Tsamiko is a popular traditional Greek folk dance done to music in 3/4 time. Its alternative name, Kleftikos, means \"dance of the klephts\", from its link with the klephts who fought in the Greek War of Independence (1821 to 1830). Dancers hold hands in a line, and the leader performs high acrobatic leaps; the tempo is strict and slow, stressing attitude and grace. Once danced only by men, it is now danced by men and women."
+    },
+    {
+      "genre": "Verbunkos",
+      "currentDescription": "Hungarian dance-music style that emerged in the late 18th century from army-recruiting dances, later influencing Liszt and Brahms. Features dotted rhythms, virtuosic violin, and rhapsodic structure.",
+      "description": "Verbunkos is a Hungarian dance and music genre, typically in two sections: a slow lassú with a characteristic dotted rhythm, and a fast friss with virtuosic running passages. Its name comes from the German Werbung, \"recruiting\": the music and dance were performed during military recruiting before conscription was introduced in 1849. A dozen hussars danced it, led by a sergeant with slow movements and joined by the younger soldiers for the faster parts."
+    },
+    {
+      "genre": "Zeibekiko",
+      "currentDescription": "A Greek solo male dance music in irregular 9/8 meter performed in rebetiko and laiko clubs. It evokes individual pathos, with the dancer improvising around a lamenting bouzouki melody.",
+      "description": "Zeibekiko is a Greek folk dance, similar to the Turkish zeybek, named after the Zeybeks, an irregular militia of the Ottoman Empire. Originally a dance for two armed people, it became an improvised solo for one man, in a space of about a square metre, usually in 9/4 or 9/8. After the 1922 population exchange it spread in mainland Greece with rebetiko and laïko songs, and women now dance it too."
     }
   ]
 }
