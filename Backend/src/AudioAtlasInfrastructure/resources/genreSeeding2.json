@@ -187,7 +187,18 @@
     "cumbia-colombiana": "Cumbia Colombiana",
     "frevo": "Frevo",
     "mapale": "Mapale",
-    "maracatu": "Maracatu"
+    "maracatu": "Maracatu",
+    "maxixe": "Maxixe",
+    "pagode": "Pagode",
+    "partido-alto": "Partido Alto",
+    "porro": "Porro",
+    "samba-de-roda": "Samba de Roda",
+    "samba-cancao": "Samba-Cancao",
+    "tamunangue": "Tamunangue",
+    "tecnobrega": "Tecnobrega",
+    "tondero": "Tondero",
+    "vallenato": "Vallenato",
+    "xote": "Xote"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -10827,6 +10838,70 @@
     {
       "genreId": "marinera",
       "sourceLink": "https://en.wikipedia.org/wiki/Marinera"
+    },
+    {
+      "genreId": "maxixe",
+      "sourceLink": "https://en.wikipedia.org/wiki/Maxixe_(dance)"
+    },
+    {
+      "genreId": "milonga",
+      "sourceLink": "https://en.wikipedia.org/wiki/Milonga_(music)"
+    },
+    {
+      "genreId": "murga-uruguaya",
+      "sourceLink": "https://en.wikipedia.org/wiki/Murga"
+    },
+    {
+      "genreId": "musica-criolla",
+      "sourceLink": "https://en.wikipedia.org/wiki/M%C3%BAsica_criolla"
+    },
+    {
+      "genreId": "pagode",
+      "sourceLink": "https://en.wikipedia.org/wiki/Pagode"
+    },
+    {
+      "genreId": "partido-alto",
+      "sourceLink": "https://en.wikipedia.org/wiki/Partido_alto"
+    },
+    {
+      "genreId": "pasillo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Pasillo"
+    },
+    {
+      "genreId": "porro",
+      "sourceLink": "https://en.wikipedia.org/wiki/Porro"
+    },
+    {
+      "genreId": "samba-de-roda",
+      "sourceLink": "https://en.wikipedia.org/wiki/Samba_(Brazilian_dance)"
+    },
+    {
+      "genreId": "samba-cancao",
+      "sourceLink": "https://en.wikipedia.org/wiki/Samba-can%C3%A7%C3%A3o"
+    },
+    {
+      "genreId": "tamunangue",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tamunangue"
+    },
+    {
+      "genreId": "tecnobrega",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tecno_brega"
+    },
+    {
+      "genreId": "tondero",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tondero"
+    },
+    {
+      "genreId": "vallenato",
+      "sourceLink": "https://en.wikipedia.org/wiki/Vallenato"
+    },
+    {
+      "genreId": "xote",
+      "sourceLink": "https://en.wikipedia.org/wiki/Xote"
+    },
+    {
+      "genreId": "zamba",
+      "sourceLink": "https://en.wikipedia.org/wiki/Zamba_(artform)"
     }
   ],
   "genreAliases": [
@@ -14763,6 +14838,86 @@
       "genre": "Marinera",
       "currentDescription": "Peruvian couple dance music with elegant phrasing, guitar or band backing, and flirtatious choreography.",
       "description": "Marinera is a partner dance and music from coastal Peru, often called the country's most prominent traditional dance. A stylised courtship performed with handkerchiefs, it blends Spanish contradanza, Andean zamacueca and older local influences. It was named in 1879 in honour of the Peruvian Navy. It is accompanied by cajón, guitars, clarinets, drums and bugles, and Trujillo, its recognised birthplace, hosts the annual Marinera Festival."
+    },
+    {
+      "genre": "Maxixe",
+      "currentDescription": "A fast Brazilian ballroom dance music that emerged in late 19th-century Rio de Janeiro, blending lundu, habanera, and polka. It was a direct precursor to samba and influential on early choro.",
+      "description": "Maxixe, sometimes called the Brazilian tango, is a dance and its music that arose in Rio de Janeiro around 1868, as tango was taking shape in Argentina and Uruguay. It grew from Afro-Brazilian dances, above all lundu, and European ones, chiefly the polka, with touches of habanera and Spanish tango, in a rapid 2/4. Often played as a form of choro, it reached Europe and the US in the early 1900s and fed into samba de gafieira and lambada."
+    },
+    {
+      "genre": "Milonga",
+      "currentDescription": "Rio de la Plata song and dance form that helped shape tango through guitar rhythm and poetic lyrics.",
+      "description": "Milonga is a music of the Río de la Plata region of Argentina, Uruguay and Rio Grande do Sul, sung or instrumental, and a precursor of tango. It has been called an excited habanera: the tempo doubled and every beat grew strong, giving a lilting three-plus-one feel. The payador Gabino Ezeiza traced it to African rhythms such as candombe, and it was especially popular among Afro-Argentines in Buenos Aires around 1900 before feeding into tango."
+    },
+    {
+      "genre": "Murga Uruguaya",
+      "currentDescription": "A Uruguayan carnival choral-theatrical genre featuring large male choruses singing satirical verses backed by bombo, platillos, and redoblante. It is a cornerstone of Montevideo's carnival.",
+      "description": "Uruguayan murga is a form of popular musical theatre performed during Carnival, above all in Montevideo. It derives from the chirigota of Cádiz, Spain, but has grown into its own form. A chorus sings satirical and comic verses, backed by bass drum, cymbals and snare. Unlike the Buenos Aires murga, which centres on dance and parades, the Uruguayan form puts its weight on the singing and the words."
+    },
+    {
+      "genre": "Musica Criolla",
+      "currentDescription": "Peruvian musica criolla centered on coastal guitar styles, vals, marinera, and cajon-based rhythm.",
+      "description": "Música criolla, Peruvian Creole music, is a varied family of coastal Peruvian music with European, African and Andean influences. Its name reflects how criollo, once a term for people of Spanish descent, came to stand for a more inclusive national coastal culture. Lima's popular musicians reshaped imported waltzes, mazurkas and polkas into Peruvian forms, and the vals criollo and Peruvian polka are its most representative genres."
+    },
+    {
+      "genre": "Pagode",
+      "currentDescription": "Brazilian samba offshoot centered on banjo, cavaquinho, hand percussion, and social singalong grooves.",
+      "description": "Pagode is a subgenre of samba from Rio de Janeiro. The word meant a party with food, music and dance, and also recalls gatherings of enslaved people in colonial Brazil. It became popular in the late 1970s and early 1980s, when Beth Carvalho recorded songs by Zeca Pagodinho and others and the group Fundo de Quintal added new instruments to the classic samba line-up. A later, more commercial pagode romântico followed."
+    },
+    {
+      "genre": "Partido Alto",
+      "currentDescription": "Improvisation-heavy samba style driven by response singing and strong pandeiro-based rhythm.",
+      "description": "Partido alto is a form of samba built for improvisation. Songs alternate a fixed refrain, sung by everyone present, with verses that one or more soloists improvise, often as a humorous or competitive duel. It is traditionally in a major key and has a strong singalong spirit at samba gatherings. The name also refers to the syncopated rhythm drawn from these songs, which is widely used in samba and in Brazilian jazz."
+    },
+    {
+      "genre": "Pasillo",
+      "currentDescription": "A 19th-century Andean salon genre that evolved from the European waltz in Ecuador, Colombia, Venezuela, and Panama. It features melancholic melodies often accompanied by guitar and requinto.",
+      "description": "Pasillo (\"little step\") is a music born in the Andes during the 19th-century wars of independence, in the lands of the former New Granada. Adapted from the European waltz for guitar, mandolin and other strings, it spread across Colombia and Ecuador, where it is considered the national style, and to the highlands of Venezuela and Panama, varying from village to village. UNESCO added pasillo to its intangible heritage list in 2021."
+    },
+    {
+      "genre": "Porro",
+      "currentDescription": "Colombian brass-led dance music from the Caribbean region with festive swing and circular melodies.",
+      "description": "Porro is a music and dance from Colombia's Caribbean region, a cumbia rhythm that grew into its own genre. It began as a folk expression of the Sinú River area and became a ballroom dance for couples, played mostly by brass bands or orchestras. Its two folk forms are porro palitiao, named for strikes on the bombo's rim, and porro tapao. Songs such as \"Pachito E'ché\" and \"Se Va el Caimán\" carried it across Latin America in the 1960s."
+    },
+    {
+      "genre": "Samba de Roda",
+      "currentDescription": "Bahian Afro-Brazilian samba circle tradition with handclaps, response singing, and dance.",
+      "description": "Samba de roda (\"samba of the circle\") is an Afro-Brazilian dance and music from the Recôncavo region of Bahia, rooted in African circle dances such as batuque. It began as informal celebration after Candomblé ceremonies, using the same atabaque drums. Drummers improvise on shared patterns while participants sing, clap and dance, and in the umbigada one dancer invites another into the centre of the circle."
+    },
+    {
+      "genre": "Samba-Cancao",
+      "currentDescription": "Song-oriented samba with slower tempos, romantic themes, and crooner-style interpretation.",
+      "description": "Samba-canção (\"song samba\") is a Brazilian popular song with a slow or moderate samba rhythm, which appeared after the Second World War in the late 1940s and faded by the mid-1960s. Its main theme is love, often lamenting a lost one, and it was seen as more sophisticated than ordinary samba. Songs usually have two repeated parts with a short instrumental introduction, and accompaniment ranged from solo piano to jazz-style big band."
+    },
+    {
+      "genre": "Tamunangue",
+      "currentDescription": "An Afro-Venezuelan festive music and dance from Lara state performed in honor of San Antonio de Padua. It combines African-derived drumming, Spanish strings, and a suite of seven sones.",
+      "description": "Tamunangue is a folk music and dance from Lara state, Venezuela, performed above all on 13 June in honour of St Anthony of Padua, the state's patron saint, and usually opened with an invocation to the Virgin Mary. It is a suite of dances with drums, cuatro and cinco, sung in two voices, including La Bella, La Juruminga, El Poco a Poco and El Galerón. It blends Indigenous, Spanish and African traditions."
+    },
+    {
+      "genre": "Tecnobrega",
+      "currentDescription": "Electronic pop from Belem that joins brega sentiment with cheap synths and dance beats.",
+      "description": "Tecnobrega is an electronic music from northern Brazil, above all Belém, Pará, that grew out of brega. Producers in home studios make mostly original tracks while also reworking pop and 1980s songs. Instead of shops it is distributed by street vendors, who sell cheap CDs that double as adverts for large sound-system parties where the music is played. Its copy-friendly model featured in the documentary Good Copy Bad Copy."
+    },
+    {
+      "genre": "Tondero",
+      "currentDescription": "Peruvian coastal song and dance style blending guitar, cajon, and Afro-indigenous rhythmic feel.",
+      "description": "Tondero is a dance and guitar rhythm from Peru's northern coast and the valleys of Piura, Sechura and Lambayeque, with its oldest form found in Morropón. A classic group has a lead singer, a small chorus and two criollo guitarists, one playing the bass line, with cajón, clapping or the gourd checo, and it is also played by brass bands. Each piece moves through three parts: the glosa, the dulce and the fuga."
+    },
+    {
+      "genre": "Vallenato",
+      "currentDescription": "Colombian accordion song tradition with caja and guacharaca, built around storytelling and regional identity.",
+      "description": "Vallenato is a popular folk music from Colombia's Caribbean region. Its name means \"born in the valley\", after the valley around Valledupar between the Sierra Nevada de Santa Marta and the Serranía de Perijá. It grew from cattle herders who, like Spanish minstrels, travelled between towns singing the news. Today it is led by accordion with caja drum and guacharaca. UNESCO lists traditional vallenato as heritage in need of urgent safeguarding."
+    },
+    {
+      "genre": "Xote",
+      "currentDescription": "Forro dance rhythm with a lighter, gliding feel, usually led by accordion, zabumba, and triangle.",
+      "description": "Xote is a Brazilian music and dance in binary or quaternary rhythm and one of the most common forms of forró. Its name is a Brazilian rendering of the German schottisch, the schottische brought to Brazil in 1851 and danced by the upper classes under Emperor Pedro II. Enslaved Africans danced their own versions, which made it a popular dance. Regional forms include the southern xote gaúcho."
+    },
+    {
+      "genre": "Zamba",
+      "currentDescription": "An Argentine folk song-and-dance form in 6/8 meter, slower and more lyrical than chacarera, involving a couple circling with handkerchiefs. Its repertoire is central to Argentine folklore poetry.",
+      "description": "Zamba is an Argentine folk music and dance, distinct from Brazilian samba. In six beats to the bar, it is a stately couple dance in which partners circle each other waving white handkerchiefs, with the bombo legüero prominent. It descends from the Peruvian zamacueca, which reached Salta through Upper Peru around 1824. Zambas celebrate historical figures and events, landscapes and love, and some are songs of political protest."
     }
   ]
 }
