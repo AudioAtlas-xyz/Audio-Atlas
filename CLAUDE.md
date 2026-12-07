@@ -64,6 +64,9 @@ migration means the API does not boot. Treat every migration as a deployment gat
 - `DbInitializer.SeedAdditionalDataAsync` — supplemental, runs on **every startup** via
   `SupplementalSeedBackgroundService` (15s delay). Additive and idempotent. This is the one that
   reaches production. It reads `genreSeeding2.json`.
+  It only fills fields when it *creates* a genre. To change an existing genre's description, add a
+  `descriptionUpdates` entry (`genre`, `currentDescription`, `description`): it applies only while the
+  live text still equals `currentDescription`, so a curator's later edit is never overwritten.
 
 **The two seed JSON files are not edited the same way.**
 

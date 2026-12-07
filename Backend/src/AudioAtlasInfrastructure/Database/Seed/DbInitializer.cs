@@ -179,6 +179,7 @@ public class DbInitializer
         logger.LogInformation("Supplemental genres: {Count} mapped", genreMapping.Count);
 
         await BackfillExampleSongsAsync(dbContext, root, logger);
+        await ApplyDescriptionUpdatesAsync(dbContext, root, logger);
 
 
         // Resolve existingGenreRefs into genreMapping
@@ -452,6 +453,95 @@ public class DbInitializer
             logger.LogInformation("Supplemental example songs: {Applied} applied, {Skipped} already set", applied, skipped);
         }
     }
+
+    /// <summary>
+    /// Applies the "descriptionUpdates" section: a list of
+    /// { genre, currentDescription, description } entries that rewrite the
+    /// description of a genre that already exists.
+    /// </summary>
+    /// <remarks>
+    /// The seeder only fills fields when it creates a genre, so a reviewed
+    /// rewrite of an existing description has no other route to production.
+    ///
+    /// Guarded compare-and-set: an entry applies only while the live text still
+    /// equals <c>currentDescription</c>, so a curator's or contributor's edit made
+    /// after the batch was written is never overwritten. This runs on every
+    /// startup, so a genre that already carries the new text counts as done and
+    /// is skipped quietly. Anything else that cannot apply (unknown or duplicated
+    /// name, text changed since) logs a DataQuality warning and is skipped.
+    /// Whitespace is collapsed before comparing, so line-ending or spacing
+    /// differences do not block an update.
+    /// </remarks>
+    internal static async Task ApplyDescriptionUpdatesAsync(AppDbContext dbContext, JsonElement root, ILogger<DbInitializer> logger)
+    {
+        if (!root.TryGetProperty("descriptionUpdates", out JsonElement updates) || updates.ValueKind != JsonValueKind.Array)
+        {
+            return;
+        }
+
+        int applied = 0;
+        int alreadyApplied = 0;
+        int skipped = 0;
+
+        foreach (JsonElement entry in updates.EnumerateArray())
+        {
+            string? name = TryGetStringProperty(entry, "genre");
+            string? expected = TryGetStringProperty(entry, "currentDescription");
+            string? replacement = TryGetStringProperty(entry, "description");
+
+            if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(replacement))
+            {
+                logger.LogWarning("DataQuality: description update is missing a genre name or new description; skipping.");
+                skipped++;
+                continue;
+            }
+
+            List<Genre> matches = await dbContext.Genres.Where(g => g.Name == name).Take(2).ToListAsync();
+            if (matches.Count != 1)
+            {
+                logger.LogWarning(
+                    matches.Count == 0
+                        ? "DataQuality: description update references unknown genre '{Genre}'; skipping."
+                        : "DataQuality: description update matches more than one genre named '{Genre}'; skipping until the duplicates are merged.",
+                    name);
+                skipped++;
+                continue;
+            }
+
+            Genre genre = matches[0];
+            string live = NormalizeDescription(genre.Description);
+
+            if (live == NormalizeDescription(replacement))
+            {
+                alreadyApplied++;
+                continue;
+            }
+
+            if (live != NormalizeDescription(expected))
+            {
+                logger.LogWarning(
+                    "DataQuality: description of '{Genre}' changed since the update was written; skipping so the newer edit is kept.",
+                    name);
+                skipped++;
+                continue;
+            }
+
+            genre.Description = replacement.Trim();
+            applied++;
+        }
+
+        if (applied > 0)
+        {
+            await dbContext.SaveChangesAsync();
+        }
+
+        logger.LogInformation(
+            "Supplemental description updates: {Applied} applied, {AlreadyApplied} already applied, {Skipped} skipped",
+            applied, alreadyApplied, skipped);
+    }
+
+    private static string NormalizeDescription(string? text)
+        => string.Join(' ', (text ?? string.Empty).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
     /// <summary>
     /// Seed files may carry either a bare video id or a full YouTube URL; both
