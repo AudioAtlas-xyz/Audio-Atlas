@@ -67,6 +67,9 @@ migration means the API does not boot. Treat every migration as a deployment gat
   It only fills fields when it *creates* a genre. To change an existing genre's description, add a
   `descriptionUpdates` entry (`genre`, `currentDescription`, `description`): it applies only while the
   live text still equals `currentDescription`, so a curator's later edit is never overwritten.
+  Renames, duplicate merges and archives go in `genreRenames`, `genreMerges` and `genreArchives`: each
+  names the genre by database id *and* current name and applies only while both match. Nothing is
+  hard-deleted; a merge keeps the old name as an alias and archives the duplicate.
 
 **The two seed JSON files are not edited the same way.**
 
