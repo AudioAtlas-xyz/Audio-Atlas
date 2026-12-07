@@ -6,4 +6,6 @@ export interface NestedGenre {
   status?: string
   contributorsCount?: number
   aliases?: string[]
+  /** Bare 11-character YouTube video ID, validated server-side. */
+  exampleSongYoutubeId?: string | null
 }

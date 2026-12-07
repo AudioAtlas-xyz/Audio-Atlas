@@ -58,7 +58,9 @@ public class CountryService : ICountryService
             {
                 Id = genre.Id,
                 Name = genre.Name,
-                Description = genre.Description
+                Description = genre.Description,
+                // Lets the country panel play a song in one click.
+                ExampleSongYoutubeId = genre.ExampleSongYoutubeId
             });
 
 
