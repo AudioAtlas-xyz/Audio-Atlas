@@ -102,7 +102,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   flex-direction: column;
   align-items: flex-start;
   gap: 0.187rem;
-  min-width: 32.727rem;
+  min-width: 0;
   font-size: 0.6rem;
   color: #60b8ff;
   font-family: 'Space Mono';
