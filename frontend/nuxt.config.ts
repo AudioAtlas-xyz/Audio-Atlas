@@ -12,35 +12,37 @@ const apiBase = (process.env.NUXT_PUBLIC_API_BASE || (process.env.NODE_ENV === '
 const apiProxyTarget = (process.env.NUXT_API_PROXY_TARGET || defaultBackendBaseUrl).replace(/\/+$/, '')
 
 /**
- * Every genre gets a prerendered page at /genre/<slug>. The list comes from
- * the live API when the site is built, so a genre added later gets its static
- * page (and its sitemap entry) at the next frontend deploy; until then its
- * page is still served, rendered in the browser.
+ * Every genre and every country gets a prerendered page (/genre/<slug>,
+ * /country/<slug>). The lists come from the live API when the site is built,
+ * so a genre or country added later gets its static page (and its sitemap
+ * entry) at the next frontend deploy, which runs nightly; until then its page
+ * is still served, rendered in the browser.
  *
- * If the list cannot be fetched the build fails rather than shipping a sitemap
- * with every genre missing from it.
+ * If a list cannot be fetched the build fails rather than shipping a sitemap
+ * with those pages missing from it.
  */
-async function genrePageRoutes(): Promise<string[]> {
-  const url = `${backendBaseUrl}/api/genres`
+async function slugPageRoutes(listPath: string, prefix: string): Promise<string[]> {
+  const url = `${backendBaseUrl}/api${listPath}`
   let lastError: unknown
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  // Up to ~3.5 minutes in all: long enough to outlast an API restart.
+  for (let attempt = 1; attempt <= 6; attempt++) {
     try {
       const res = await fetch(url)
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const genres = await res.json() as Array<{ id: string, name: string }>
-      if (!Array.isArray(genres) || genres.length === 0) throw new Error('the API returned no genres')
-      const { entries, collisions } = buildGenreSlugIndex(genres)
+      const items = await res.json() as Array<{ id: string, name: string }>
+      if (!Array.isArray(items) || items.length === 0) throw new Error('the API returned an empty list')
+      const { entries, collisions } = buildGenreSlugIndex(items)
       for (const c of collisions) {
-        console.warn(`[genre-pages] DataQuality: genres ${c.names.map(n => `"${n}"`).join(', ')} share the slug "${c.slug}"; only the first gets /genre/${c.slug}`)
+        console.warn(`[slug-pages] DataQuality: ${c.names.map(n => `"${n}"`).join(', ')} share the slug "${c.slug}"; only the first gets ${prefix}/${c.slug}`)
       }
-      console.info(`[genre-pages] prerendering ${entries.length} genre pages from ${url}`)
-      return entries.map(e => `/genre/${e.slug}`)
+      console.info(`[slug-pages] prerendering ${entries.length} ${prefix}/ pages from ${url}`)
+      return entries.map(e => `${prefix}/${e.slug}`)
     } catch (err) {
       lastError = err
-      await new Promise(r => setTimeout(r, attempt * 2000))
+      await new Promise(r => setTimeout(r, attempt * 10000))
     }
   }
-  throw new Error(`[genre-pages] could not load the genre list from ${url}: ${lastError instanceof Error ? lastError.message : String(lastError)}`)
+  throw new Error(`[slug-pages] could not load ${url}: ${lastError instanceof Error ? lastError.message : String(lastError)}`)
 }
 
 export default defineNuxtConfig({
@@ -113,7 +115,9 @@ export default defineNuxtConfig({
   hooks: {
     async 'prerender:routes'({ routes }) {
       routes.add('/genre-slugs.json')
-      for (const route of await genrePageRoutes()) routes.add(route)
+      routes.add('/country-slugs.json')
+      for (const route of await slugPageRoutes('/genres', '/genre')) routes.add(route)
+      for (const route of await slugPageRoutes('/countries/all', '/country')) routes.add(route)
     }
   },
 
@@ -125,8 +129,13 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'static',
     prerender: {
-      // ~750 genre pages, each one API request. One at a time took minutes.
-      concurrency: 6
+      // ~750 genre and ~220 country pages, each one API request.
+      concurrency: 6,
+      // A page whose API request fails is retried. The API returns 500s for
+      // a minute or two while App Service restarts after a backend deploy,
+      // and a frontend build running at the same time used to fail on it.
+      retry: 6,
+      retryDelay: 20000
     }
   },
 
@@ -171,22 +180,19 @@ export default defineNuxtConfig({
     enabled: false
   },
 
-  // Country pages (and the old /genres?genreId= address) only get their data
-  // in the browser: they are query-string URLs on one prerendered shell, so
-  // their JSON-LD must update on the client. In production the module freezes
-  // JSON-LD at render time unless `reactive` is on, which left every such page
-  // with the shell's generic WebPage node.
+  // Genre and country pages refresh their data in the browser after load (and
+  // the old query-string addresses only ever get it there), so JSON-LD must
+  // update on the client. In production the module freezes JSON-LD at render
+  // time unless `reactive` is on.
   schemaOrg: {
     reactive: true
   },
 
-  // Canonical URLs. Country pages are addressed by query string
-  // (/CountryPage?countryId=…), so that id must survive into the canonical; by
-  // default the module strips it, which made every country page declare itself
-  // a duplicate of the bare shell. genreId is kept for the old genre address,
-  // which now forwards to /genre/<slug>. Paths are also kept in their real
-  // case: /CountryPage and /browse/Africa are the URLs the site links to, and a
-  // lowercased canonical pointed at different URLs.
+  // Canonical URLs. genreId and countryId are kept for the old query-string
+  // addresses (/genres?genreId=…, /CountryPage?countryId=…), which now forward
+  // to /genre/<slug> and /country/<slug>. Paths are also kept in their real
+  // case: /browse/North%20America is the URL the site links to, and a
+  // lowercased canonical pointed at a different URL.
   seo: {
     canonicalQueryWhitelist: ['genreId', 'countryId'],
     canonicalLowercase: false
@@ -207,15 +213,12 @@ export default defineNuxtConfig({
   },
 
   // The sitemap lists the prerendered pages: the static pages, every
-  // /browse/<continent|region> page, and every /genre/<slug> page (see
-  // genrePageRoutes above). A genre page whose description is under
-  // MIN_INDEXABLE_DESCRIPTION_LENGTH is prerendered with `noindex`, and the
-  // sitemap module leaves any prerendered page marked noindex out, so thin
-  // genres stay out of the sitemap until they are enriched and the site is
-  // rebuilt.
-  //
-  // Country pages are not listed yet. They still live at query-string URLs on
-  // a single prerendered shell (/CountryPage?countryId=…).
+  // /browse/<continent|region> page, and every /genre/<slug> and
+  // /country/<slug> page (see slugPageRoutes above). A genre page whose
+  // description is under MIN_INDEXABLE_DESCRIPTION_LENGTH, and a country page
+  // with no documented genres, is prerendered with `noindex`, and the sitemap
+  // module leaves any prerendered page marked noindex out, so those stay out
+  // of the sitemap until they gain content and the site is rebuilt.
   sitemap: {
     strictNuxtContentPaths: false,
     exclude: [

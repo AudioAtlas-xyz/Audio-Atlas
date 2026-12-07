@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildGenreSlugIndex, genrePath, genreSlug } from '~/utils/genreSlug'
+import { buildGenreSlugIndex, countryPath, genrePath, genreSlug } from '~/utils/genreSlug'
 
 describe('genreSlug', () => {
   it('lowercases and hyphenates', () => {
@@ -27,6 +27,8 @@ describe('genreSlug', () => {
 
   it('builds a page path', () => {
     expect(genrePath({ name: 'Electrotango' })).toBe('/genre/electrotango')
+    expect(countryPath({ name: 'Côte d\'Ivoire' })).toBe('/country/cote-divoire')
+    expect(countryPath({ name: 'Trinidad and Tobago' })).toBe('/country/trinidad-and-tobago')
   })
 })
 

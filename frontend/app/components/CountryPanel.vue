@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { genrePath } from '~/utils/genreSlug'
+import { countryPath, genrePath } from '~/utils/genreSlug'
 import { computed, nextTick, ref, watch } from 'vue'
 import type { Country } from '~/types/country'
 import { useApi } from '@/composables/useApi'
@@ -13,9 +13,12 @@ const emit = defineEmits(['close'])
 
 const { api } = useApi()
 
-const countryPageHref = computed(() => `/CountryPage?countryId=${props.countryId}`)
-
 const data = ref<Country | null>(null)
+
+// Before the country loads only its id is known; the old address forwards.
+const countryPageHref = computed(() =>
+  data.value ? countryPath(data.value) : `/CountryPage?countryId=${props.countryId}`
+)
 const pending = ref(false)
 const error = ref<Error | null>(null)
 

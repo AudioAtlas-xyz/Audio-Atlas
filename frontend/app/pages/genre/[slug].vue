@@ -2,8 +2,8 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useAsyncData, useApi, createError, navigateTo } from '#imports'
 import { useContentPageSeo } from '~/composables/useContentPageSeo'
-import { useGenreSlugs } from '~/composables/useGenreSlugs'
-import { genrePath } from '~/utils/genreSlug'
+import { useSlugResolver } from '~/composables/useSlugResolver'
+import { countryPath, genrePath } from '~/utils/genreSlug'
 import { SITE_URL, hasIndexableDescription, listNames, sameAsLinks, toMetaDescription } from '~/utils/seo'
 import type { Genre } from '~/types/genre'
 import SourceList from '~/components/SourceList.vue'
@@ -11,7 +11,7 @@ import { useAuth } from '~/composables/useAuth'
 
 const route = useRoute()
 const { api } = useApi()
-const { resolveGenreId } = useGenreSlugs()
+const { resolveGenreId } = useSlugResolver()
 
 const slug = computed(() => String(route.params.slug ?? '').toLowerCase())
 
@@ -86,7 +86,7 @@ const subGenres = computed(() => genre.value?.subGenres ?? [])
  * Country badges
  */
 const countryBadges = computed(() =>
-  countries.value.map(c => ({ label: c.name, to: `/CountryPage?countryId=${c.id}` }))
+  countries.value.map(c => ({ label: c.name, to: countryPath(c) }))
 )
 
 /**
