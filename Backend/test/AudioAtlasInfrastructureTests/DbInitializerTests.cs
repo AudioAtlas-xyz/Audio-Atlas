@@ -266,6 +266,116 @@ public class DbInitializerTests
         Assert.Equal("zzzzzzzzzzz", genre.ExampleSongYoutubeId);
     }
 
+    private static JsonElement DescriptionUpdates(params (string Genre, string? Current, string? New)[] entries)
+    {
+        var payload = new
+        {
+            descriptionUpdates = entries.Select(e => new { genre = e.Genre, currentDescription = e.Current, description = e.New })
+        };
+        return JsonDocument.Parse(JsonSerializer.Serialize(payload)).RootElement.Clone();
+    }
+
+    [Fact]
+    public async Task ApplyDescriptionUpdates_rewrites_a_description_that_still_matches()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        harness.Context.Genres.Add(new AudioAtlasDomain.Genres.Genre { Name = "Salsa", Description = "Old  one-liner.\r\n" });
+        await harness.Context.SaveChangesAsync();
+
+        await DbInitializer.ApplyDescriptionUpdatesAsync(harness.Context,
+            DescriptionUpdates(("Salsa", "Old one-liner.", "  A reviewed, sourced description.  ")), logger);
+
+        AudioAtlasDomain.Genres.Genre genre = await harness.Context.Genres.SingleAsync(g => g.Name == "Salsa");
+        await harness.Context.Entry(genre).ReloadAsync();
+        Assert.Equal("A reviewed, sourced description.", genre.Description);
+        Assert.Contains(logger.Entries, e => e.Message.Contains("1 applied"));
+    }
+
+    [Fact]
+    public async Task ApplyDescriptionUpdates_keeps_an_edit_made_after_the_batch_was_written()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        harness.Context.Genres.Add(new AudioAtlasDomain.Genres.Genre { Name = "Samba", Description = "A curator's newer edit." });
+        await harness.Context.SaveChangesAsync();
+
+        await DbInitializer.ApplyDescriptionUpdatesAsync(harness.Context,
+            DescriptionUpdates(("Samba", "Old one-liner.", "Batch text.")), logger);
+
+        Assert.Equal("A curator's newer edit.", (await harness.Context.Genres.SingleAsync(g => g.Name == "Samba")).Description);
+        Assert.Contains(logger.Entries, e =>
+            e.Level == LogLevel.Warning && e.Message.Contains("DataQuality") && e.Message.Contains("changed since"));
+    }
+
+    [Fact]
+    public async Task ApplyDescriptionUpdates_is_quiet_once_applied()
+    {
+        // Runs on every startup, so a batch that has already landed must not
+        // warn forever after.
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        harness.Context.Genres.Add(new AudioAtlasDomain.Genres.Genre { Name = "Soul", Description = "Old one-liner." });
+        await harness.Context.SaveChangesAsync();
+        JsonElement batch = DescriptionUpdates(("Soul", "Old one-liner.", "New text."));
+
+        await DbInitializer.ApplyDescriptionUpdatesAsync(harness.Context, batch, logger);
+        await DbInitializer.ApplyDescriptionUpdatesAsync(harness.Context, batch, logger);
+
+        Assert.DoesNotContain(logger.Entries, e => e.Level == LogLevel.Warning);
+        Assert.Contains(logger.Entries, e => e.Message.Contains("0 applied, 1 already applied, 0 skipped"));
+    }
+
+    [Fact]
+    public async Task ApplyDescriptionUpdates_fills_an_empty_description()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        harness.Context.Genres.Add(new AudioAtlasDomain.Genres.Genre { Name = "Kompa", Description = null });
+        await harness.Context.SaveChangesAsync();
+
+        await DbInitializer.ApplyDescriptionUpdatesAsync(harness.Context,
+            DescriptionUpdates(("Kompa", null, "New text.")), logger);
+
+        Assert.Equal("New text.", (await harness.Context.Genres.SingleAsync(g => g.Name == "Kompa")).Description);
+    }
+
+    [Fact]
+    public async Task ApplyDescriptionUpdates_skips_unknown_and_duplicated_names()
+    {
+        using var harness = new DbInitializerTestHarness();
+        var logger = new CapturingLogger();
+        harness.Context.Genres.AddRange(
+            new AudioAtlasDomain.Genres.Genre { Name = "Nueva Trova", Description = "Copy one." },
+            new AudioAtlasDomain.Genres.Genre { Name = "Nueva Trova", Description = "Copy one." });
+        await harness.Context.SaveChangesAsync();
+
+        await DbInitializer.ApplyDescriptionUpdatesAsync(harness.Context,
+            DescriptionUpdates(("Nueva Trova", "Copy one.", "New."), ("Forró", "x", "New.")), logger);
+
+        Assert.All(await harness.Context.Genres.Where(g => g.Name == "Nueva Trova").ToListAsync(),
+            g => Assert.Equal("Copy one.", g.Description));
+        Assert.Contains(logger.Entries, e => e.Message.Contains("more than one genre named 'Nueva Trova'"));
+        Assert.Contains(logger.Entries, e => e.Message.Contains("unknown genre 'Forró'"));
+    }
+
+    [Fact]
+    public void Every_seeded_description_update_names_its_genre_and_new_text()
+    {
+        // Guards the batches as they ship: a malformed entry is skipped at
+        // startup with only a log line to show for it.
+        using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(SeedFilePath()));
+        if (!doc.RootElement.TryGetProperty("descriptionUpdates", out JsonElement updates)) return;
+
+        foreach (JsonElement entry in updates.EnumerateArray())
+        {
+            Assert.False(string.IsNullOrWhiteSpace(entry.GetProperty("genre").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(entry.GetProperty("description").GetString()));
+            Assert.True(entry.TryGetProperty("currentDescription", out _),
+                $"Description update for '{entry.GetProperty("genre").GetString()}' has no currentDescription.");
+        }
+    }
+
     [Fact]
     public void Every_seeded_example_song_parses_to_a_video_id()
     {
