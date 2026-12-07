@@ -163,7 +163,19 @@
     "arab-art-music": "Arab Art Music",
     "chaabi-algerien": "Chaabi Algerien",
     "chaabi-marocain": "Chaabi Marocain",
-    "saidi-music": "Saidi Music"
+    "saidi-music": "Saidi Music",
+    "batida": "Batida",
+    "kuduro": "Kuduro",
+    "bambara-dance-music": "Bambara Dance Music",
+    "coupe-decale": "Coupe-Decale",
+    "gospel-highlife": "Gospel Highlife",
+    "juju": "Juju",
+    "maringa-sierra-leonean": "Maringa Sierra Leonean",
+    "takamba": "Takamba",
+    "waka-music": "Waka Music",
+    "were-music": "Were Music",
+    "ziglibithy": "Ziglibithy",
+    "zouglou": "Zouglou"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -10679,6 +10691,62 @@
     {
       "genreId": "saidi-music",
       "sourceLink": "https://en.wikipedia.org/wiki/Tahtib"
+    },
+    {
+      "genreId": "batida",
+      "sourceLink": "https://en.wikipedia.org/wiki/DJ_Marfox"
+    },
+    {
+      "genreId": "kuduro",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kuduro"
+    },
+    {
+      "genreId": "kwela",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kwela"
+    },
+    {
+      "genreId": "maskandi",
+      "sourceLink": "https://en.wikipedia.org/wiki/Maskandi"
+    },
+    {
+      "genreId": "bambara-dance-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Super_Biton_de_S%C3%A9gou"
+    },
+    {
+      "genreId": "coupe-decale",
+      "sourceLink": "https://en.wikipedia.org/wiki/Coup%C3%A9-d%C3%A9cal%C3%A9"
+    },
+    {
+      "genreId": "gospel-highlife",
+      "sourceLink": "https://en.wikipedia.org/wiki/Highlife"
+    },
+    {
+      "genreId": "juju",
+      "sourceLink": "https://en.wikipedia.org/wiki/J%C3%B9j%C3%BA_music"
+    },
+    {
+      "genreId": "maringa-sierra-leonean",
+      "sourceLink": "https://en.wikipedia.org/wiki/Palm-wine_music"
+    },
+    {
+      "genreId": "takamba",
+      "sourceLink": "https://en.wikipedia.org/wiki/Takamba"
+    },
+    {
+      "genreId": "waka-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Waka_music"
+    },
+    {
+      "genreId": "were-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Were_music"
+    },
+    {
+      "genreId": "ziglibithy",
+      "sourceLink": "https://en.wikipedia.org/wiki/Ziglibithy"
+    },
+    {
+      "genreId": "zouglou",
+      "sourceLink": "https://en.wikipedia.org/wiki/Zouglou"
     }
   ],
   "genreAliases": [
@@ -14460,6 +14528,76 @@
       "genre": "Saidi Music",
       "currentDescription": "A folk-popular music from Upper Egypt characterized by the mizmar double-reed, tabla baladi, and tahtib stick-dance rhythms. The Musicians of the Nile brought Saidi to global world-music audiences.",
       "description": "Saidi music is the folk music of Upper Egypt (the Sa'id). Its typical ensemble pairs the mizmar, a loud conical double-reed shawm, with the tabl baladi, a double-headed bass drum, and it is played at weddings and festivals. It accompanies tahtib, an ancient stick-fighting art of Upper Egypt that became a folk dance, performed today in Luxor and Aswan. At Egyptian weddings a mizmar group greets the bride and groom."
+    },
+    {
+      "genre": "Batida",
+      "currentDescription": "Lisbon club music merging kuduro, house, and Afro-diasporic rhythms with sharp digital percussion.",
+      "description": "Batida, also called batucada or the \"ghetto sound of Lisbon\", is an electronic dance music that emerged from the housing estates of Lisbon's African diaspora in the 2000s. It mixes African-influenced dance styles such as kuduro, kizomba, funaná and tarraxinha with house and techno. DJ Marfox pioneered it, and the 2006 compilation DJs do Guetto Vol. I, later reissued by the Lisbon label Príncipe Discos, is seen as its founding release."
+    },
+    {
+      "genre": "Kuduro",
+      "currentDescription": "A fast, aggressive Angolan electronic dance music combining semba, house, and techno with shouted vocals. It emerged from Luanda nightclubs and developed a vibrant diaspora scene in Lisbon.",
+      "description": "Kuduro is an uptempo, energetic music and dance from Luanda, Angola, developed in the late 1980s. Producers mixed African percussion samples with Caribbean soca and zouk béton, a style first called batida, and then with European and American house and techno. It is primarily electronic, built on a fast four-to-the-floor bass drum with accents from the tresillo pattern, is related to semba, and carries identities shaped by Angola's turbulent history."
+    },
+    {
+      "genre": "Kwela",
+      "currentDescription": "A pennywhistle-led South African jive style that emerged in township streets during the apartheid era. Its swinging rhythms and tin whistle melodies helped pave the way for mbaqanga.",
+      "description": "Kwela is a street music of southern Africa, led by the pennywhistle, with jazz elements and a skiffle-like rhythm. It grew out of marabi and brought South African music to international attention in the 1950s. The pennywhistle was cheap, portable and close to older flute traditions. The name is usually traced to the Zulu for \"climb\", and township slang also used it for police vans. Its sound runs through later South African jazz."
+    },
+    {
+      "genre": "Maskandi",
+      "currentDescription": "A Zulu folk-guitar genre from KwaZulu-Natal associated with migrant workers, combining finger-style guitar, concertina and praise-poetry vocals. It is sometimes called 'the Zulu blues'.",
+      "description": "Maskandi is a Zulu folk music of South Africa, first associated with migrant workers and thought to have been pioneered by Phuzushukela (John Bhengu). It is known for a picking guitar style with roots traced to monochord bow songs and to guitar music of the 1930s, played on cheap, portable instruments. Players have licence to criticise powerful people in public, and it has been called the music of \"the Zulu blues\". Women such as Busi Mhlongo have become leading figures."
+    },
+    {
+      "genre": "Bambara Dance Music",
+      "currentDescription": "A Malian popular style built on Bambara-language vocals, electric guitars imitating n'goni lines, and dance grooves drawing on Mande rhythms. It was central to the post-independence dance-band scene.",
+      "description": "Bambara dance music is the dance-band music of Mali's Bambara (Bamana) people, often called Bambara jazz, which flourished after independence in regional orchestras. Its best-known band, Super Biton de Ségou, formed in the 1960s and named after Bamana king Bitòn Coulibaly, became Mali's national orchestra in the 1970s. It blends Bambara styles with brass, Cuban influences such as congas and bongos, and touches of Fulani, Mandingo and Somono music."
+    },
+    {
+      "genre": "Coupe-Decale",
+      "currentDescription": "Ivorian club music built on rolling percussion, shouted hooks, and fast-moving dance trends.",
+      "description": "Coupé-décalé is a percussive dance music from Côte d'Ivoire, drawing on zouglou and ndombolo, with African samples, deep bass and repetitive, minimalist arrangements. It was created around 2001 by the Jet Set, a group of young Ivorian club promoters and performers led by Douk Saga, whose 2003 hit \"Sagacité\" spread it. Its flamboyant atalaku hype men and displays of wealth gave Ivorian youth an escape during the civil war that began in 2002."
+    },
+    {
+      "genre": "Gospel Highlife",
+      "currentDescription": "A Ghanaian fusion of highlife instrumentation with Pentecostal Christian lyrics and worship arrangements. It dominates Ghanaian churches, media, and the gospel music industry across West Africa.",
+      "description": "Gospel highlife is a Ghanaian form of highlife, the dance music that blends local African rhythms with Western instruments, jazzy horns and two-finger guitar picking. Similar in sound to burger highlife, it draws its inspiration and lyrics from Charismatic Christianity and Pentecostalism. It is one of the most popular genres among Ghanaians at home and abroad, where churches give the diaspora social and cultural support. Highlife was recognised by UNESCO in 2025."
+    },
+    {
+      "genre": "Juju",
+      "currentDescription": "Yoruba popular music built on talking drums, guitars, layered percussion, and praise-singing.",
+      "description": "Jùjú is a Yoruba popular music from Lagos, Nigeria, which began developing in the 1920s with Tunde King and became a recognisable genre in the 1930s. It grew from palm-wine guitar music and the asikò drumming of Yoruba Christian communities. Early trios played banjo, tambourine and sèkèrè rattle. Call-and-response singing, polyrhythmic percussion and lyrics of praise and storytelling define its long performances."
+    },
+    {
+      "genre": "Maringa Sierra Leonean",
+      "currentDescription": "Sierra Leonean guitar-band dance music shaped by palm-wine and highlife influences.",
+      "description": "Maringa is the name for palm-wine music in Sierra Leone, a guitar-based West African popular style that grew among coastal dockworkers, sailors and Kru musicians in the late 19th century. Local melodies and rhythms met the Portuguese guitar and Caribbean calypso. Sierra Leone Creole musician Ebenezer Calendar and His Maringa Band made it popular in the 1950s and early 1960s, and the style influenced both highlife and soukous."
+    },
+    {
+      "genre": "Takamba",
+      "currentDescription": "A Songhai-Tuareg dance music of the Niger Bend region built around the tehardent lute and hand percussion. Its loping rhythm accompanies shoulder-led social dancing at weddings and celebrations.",
+      "description": "Takamba is a music and dance of the Songhai and Tuareg peoples of Niger and Mali, rooted in the Songhai Empire. Before it took this name, Tuareg griots and blacksmiths performed it to celebrate good harvests, welcome warriors home and praise noble families. Musicians play the kurbu or tehardent lute with calabash percussion, while dancers sway their shoulders and arms seated or standing. Its name means \"take the hand\" in Songhai."
+    },
+    {
+      "genre": "Waka Music",
+      "currentDescription": "A Yoruba female-led Islamic popular song tradition from Nigeria, popularized by Batile Alake and especially Salawa Abeni. It uses talking drums, sakara drums, and devotional and social lyrics.",
+      "description": "Waka is a popular Islamic-oriented music of the Yoruba of Nigeria. Alhaja Batile Alake of Ijebu took it into mainstream Nigerian music, playing it at concerts and parties, and was the first waka singer to record an album. Younger singers such as Salawa Abeni and Kuburatu Alaragbo followed, and in 1992 the Alafin of Oyo crowned Salawa Abeni \"Queen of Waka\". It is unrelated to the 2010 World Cup song \"Waka Waka\"."
+    },
+    {
+      "genre": "Were Music",
+      "currentDescription": "Yoruba Ramadan wake-up music built on frame drums, chant, and devotional street performance.",
+      "description": "Wéré is a Yoruba Islamic music performed during Ramadan to wake the faithful to pray and eat before the day's fast. Groups of young men write songs and dances, roam the streets from after the night prayers until about 4 a.m., and compete for prizes near the end of the month. In the 1960s and 1970s Ibadan and Lagos singers such as Dauda Epo-Akara and Sikiru Ayinde Barrister took it to parties and records, and it gave rise to fuji."
+    },
+    {
+      "genre": "Ziglibithy",
+      "currentDescription": "Ivorian popular music pioneered by Ernesto Djedje, combining Bete rhythms, guitar riffs, and dance energy.",
+      "description": "Ziglibithy is an Ivorian popular music developed in the 1970s, often described as the first major genre from Côte d'Ivoire. It was pioneered by Ernesto Djédjé of Daloa with his band Les Ziglibithiens, who combined a Bété roots music with Congolese rumba rhythms. It is highly syncopated dance music in which sinuous guitar lines are punctuated by brass. Djédjé's 1977 album Le Roi du Ziglibithy is its best-known record."
+    },
+    {
+      "genre": "Zouglou",
+      "currentDescription": "Ivorian social commentary music with group vocals, campus origins, and grooving danceable rhythm.",
+      "description": "Zouglou is a dance-oriented music from Côte d'Ivoire that began among Ivorian students around 1990, drawing on other popular styles; as a dance it was spreading through Abidjan by 1989. Its songs recount the social realities of Ivorian youth, sometimes with humour, sometimes with political messages, and often with advice about life. Magic System brought it international fame in 1999, and it has spread to Burkina Faso, Cameroon and Gabon. It later fed into coupé-décalé."
     }
   ]
 }
