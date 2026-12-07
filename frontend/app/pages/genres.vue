@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, useAsyncData, useHead, useApi } from '#imports'
+import { useRoute, useAsyncData, useApi } from '#imports'
+import { useContentPageSeo } from '~/composables/useContentPageSeo'
+import { hasIndexableDescription, listNames, sameAsLinks, toMetaDescription } from '~/utils/seo'
 import type { Genre } from '~/types/genre'
 import SourceList from '~/components/SourceList.vue'
 import { useAuth } from '~/composables/useAuth'
@@ -75,13 +77,42 @@ const breadcrumbItems = computed(() =>
 )
 
 /**
- * Dynamic title
+ * Search metadata. Genres without enough descriptive text are served with
+ * `noindex, follow` until they are enriched (see MIN_INDEXABLE_DESCRIPTION_LENGTH).
  */
-useHead(() => ({
-  title: genre.value?.name
-    ? `${genre.value.name} | Audio Atlas`
-    : 'Genre | Audio Atlas'
-}))
+const seoDescription = computed(() => {
+  const g = genre.value
+  if (!g) return 'Explore the world\'s music genres on Audio Atlas: origins, related genres, instruments and example songs.'
+  if (g.description?.trim()) return toMetaDescription(g.description)
+  const where = listNames(countries.value.map(c => c.name))
+  return toMetaDescription(`${g.name} is a music genre${where ? ` from ${where}` : ''}. Explore its origins, related genres, instruments and sources on Audio Atlas.`)
+})
+
+useContentPageSeo(() => {
+  const g = genre.value
+  const path = g ? `/genres?genreId=${g.id}` : '/genres'
+  const aliasNames = (g?.aliases ?? []).map(a => a.alias).filter(Boolean)
+  const sameAs = sameAsLinks(sources.value.map(s => s.sourceLink))
+  return {
+    title: g?.name ? `${g.name} music genre` : 'Genre',
+    description: seoDescription.value,
+    indexable: hasIndexableDescription(g?.description),
+    entityLoaded: !!g,
+    pageType: 'ItemPage',
+    breadcrumbs: g ? [{ name: g.name, path }] : [],
+    about: g
+      ? {
+          '@type': 'DefinedTerm',
+          'name': g.name,
+          ...(g.description?.trim() ? { description: toMetaDescription(g.description, 500) } : {}),
+          ...(aliasNames.length ? { alternateName: aliasNames } : {}),
+          ...(sameAs.length ? { sameAs } : {}),
+          'inDefinedTermSet': { '@type': 'DefinedTermSet', 'name': 'Audio Atlas music genres', 'url': 'https://audioatlas.xyz/' },
+          'url': `https://audioatlas.xyz${path}`
+        }
+      : undefined
+  }
+})
 
 const { user } = useAuth()
 const canSuggest = computed(() =>

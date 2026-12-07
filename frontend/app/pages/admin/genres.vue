@@ -11,7 +11,7 @@ import type {
 } from '~/types/adminGenre'
 
 definePageMeta({ middleware: 'curator' })
-useHead({ title: 'Genre Catalogue | Audio Atlas Admin' })
+useHead({ title: 'Genre Catalogue · Admin' })
 
 const route = useRoute()
 const router = useRouter()

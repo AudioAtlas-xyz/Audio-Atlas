@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Privacy Policy | Audio Atlas',
+  title: 'Privacy Policy',
   description: 'Read the Audio Atlas privacy policy — how we collect, use and protect your data when you use the site or sign in with Google or GitHub.',
   ogTitle: 'Privacy Policy | Audio Atlas',
   ogDescription: 'Read the Audio Atlas privacy policy — how we collect, use and protect your data when you use the site or sign in with Google or GitHub.',

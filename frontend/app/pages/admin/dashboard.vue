@@ -8,7 +8,7 @@ import type { DashboardResponse } from '~/types/dashboard'
 
 definePageMeta({ middleware: 'curator' })
 
-useHead({ title: 'Metrics dashboard | Audio Atlas Admin' })
+useHead({ title: 'Metrics dashboard · Admin' })
 
 const { api } = useApi()
 const { user } = useAuth()

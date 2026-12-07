@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, useAsyncData, useHead, useApi } from '#imports'
+import { useRoute, useAsyncData, useApi } from '#imports'
+import { useContentPageSeo } from '~/composables/useContentPageSeo'
+import { listNames, toMetaDescription } from '~/utils/seo'
 import type { Country } from '~/types/country'
 
 const route = useRoute()
@@ -71,13 +73,37 @@ const pageDescription = computed(() => {
 })
 
 /**
- * Dynamic page title
+ * Search metadata. A country with no documented genres is served with
+ * `noindex, follow` until one is added.
  */
-useHead(() => ({
-  title: country.value?.name
-    ? `${country.value.name} | Audio Atlas`
-    : 'Country | Audio Atlas'
-}))
+const seoDescription = computed(() => {
+  const c = country.value
+  if (!c) return 'Explore the music genres of countries around the world on Audio Atlas.'
+  if (c.description?.trim()) return toMetaDescription(c.description)
+  const names = listNames(genres.value.map(g => g.name))
+  return toMetaDescription(names
+    ? `Music genres from ${c.name}, including ${names}. Explore their origins, instruments and example songs on Audio Atlas.`
+    : `Music genres from ${c.name} on Audio Atlas, a community-built map of the world's music.`)
+})
+
+useContentPageSeo(() => {
+  const c = country.value
+  const path = c ? `/CountryPage?countryId=${c.id}` : '/CountryPage'
+  return {
+    title: c?.name ? `Music of ${c.name}: genres and traditions` : 'Country',
+    description: seoDescription.value,
+    indexable: genreCount.value > 0,
+    entityLoaded: !!c,
+    pageType: 'CollectionPage',
+    breadcrumbs: c
+      ? [
+          ...(c.region ? [{ name: c.region, path: `/browse/${encodeURIComponent(c.region)}` }] : []),
+          { name: c.name, path }
+        ]
+      : [],
+    about: c ? { '@type': 'Country', 'name': c.name } : undefined
+  }
+})
 </script>
 
 <template>

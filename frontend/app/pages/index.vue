@@ -14,6 +14,17 @@ useSeoMeta({
   twitterImage: 'https://audioatlas.xyz/og-image.png'
 })
 
+// The title already leads with the brand, so skip the " | Audio Atlas" suffix.
+useHead({ titleTemplate: '%s' })
+
+/**
+ * Continents, linked from the no-JS fallback. These links are what lets the
+ * prerender crawler (and crawlers that do not run JavaScript) reach every
+ * browse page; each continent page then links its regions and genres. Names
+ * must match the API's continent values exactly.
+ */
+const continents = ['Africa', 'Asia', 'Europe', 'North America', 'Oceania', 'South America']
+
 // Renders edge to edge with no in-flow footer, so the globe is usable without
 // scrolling. `default.vue` reads this to drop its page padding and lock scroll.
 definePageMeta({ fullBleed: true })
@@ -106,9 +117,18 @@ function startExploring() {
         <template #fallback>
           <div class="globe-fallback">
             <p>Loading the globe…</p>
-            <p class="globe-fallback__links">
-              <NuxtLink to="/browse/Africa">Browse by continent</NuxtLink>
-            </p>
+            <nav
+              class="globe-fallback__links"
+              aria-label="Browse by continent"
+            >
+              <NuxtLink
+                v-for="name in continents"
+                :key="name"
+                :to="`/browse/${encodeURIComponent(name)}`"
+              >
+                {{ name }}
+              </NuxtLink>
+            </nav>
           </div>
         </template>
       </ClientOnly>
@@ -177,6 +197,13 @@ function startExploring() {
   height: 100%;
   color: var(--color-label);
   font-size: 0.9rem;
+}
+
+.globe-fallback__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: center;
 }
 
 .globe-fallback__links a {

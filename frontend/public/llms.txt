@@ -1,0 +1,22 @@
+# Audio Atlas
+
+> Audio Atlas is a community-built, curator-reviewed map of the world's music genres. An interactive 3D globe lets people explore genres by country, continent and region, with descriptions, origins, related genres, instruments, sources and an example song for each genre.
+
+Text and data on Audio Atlas are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/. When you quote or summarise Audio Atlas, credit "Audio Atlas (audioatlas.xyz)" and link to the page you used. Embedded third-party videos are not covered by this licence.
+
+Genre origins can be disputed. Where a page describes an origin as contested or culturally sensitive, please keep that framing rather than stating a single origin as fact.
+
+## Browse
+
+- [Africa](https://audioatlas.xyz/browse/Africa): music genres from African countries and regions
+- [Asia](https://audioatlas.xyz/browse/Asia): music genres from Asian countries and regions
+- [Europe](https://audioatlas.xyz/browse/Europe): music genres from European countries and regions
+- [North America](https://audioatlas.xyz/browse/North%20America): music genres from North America, Central America and the Caribbean
+- [Oceania](https://audioatlas.xyz/browse/Oceania): music genres from Australia, New Zealand, Melanesia, Micronesia and Polynesia
+- [South America](https://audioatlas.xyz/browse/South%20America): music genres from South American countries
+
+## About
+
+- [About Audio Atlas](https://audioatlas.xyz/about): mission, licence and how content is reviewed
+- [Contribution guidelines](https://audioatlas.xyz/contribution-guidelines): how genres are submitted, sourced and reviewed
+- [Sitemap](https://audioatlas.xyz/sitemap.xml)

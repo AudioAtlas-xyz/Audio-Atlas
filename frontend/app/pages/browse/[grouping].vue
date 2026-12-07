@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute, useAsyncData, useHead, useApi } from '#imports'
+import { computed, onMounted } from 'vue'
+import { useRoute, useAsyncData, useApi } from '#imports'
+import { useContentPageSeo } from '~/composables/useContentPageSeo'
+import { listNames, toMetaDescription } from '~/utils/seo'
 import type { Genre } from '~/types/genre'
 
 const route = useRoute()
@@ -8,14 +10,35 @@ const { api } = useApi()
 
 const grouping = computed(() => route.params.grouping as string)
 
-const { data: genres, pending, error } = await useAsyncData<Genre[]>(
+const { data: genres, pending, error, refresh } = await useAsyncData<Genre[]>(
   () => `browse-${grouping.value}`,
   () => api<Genre[]>(`/genres/browse/${encodeURIComponent(grouping.value)}`),
   { default: () => [] }
 )
 
-useHead(() => ({
-  title: grouping.value ? `${grouping.value} | Audio Atlas` : 'Browse | Audio Atlas'
+// A failed fetch during prerender bakes an error into the static page. Retry on
+// the client so visitors still get the list, and keep the broken copy out of
+// search results.
+onMounted(() => {
+  if (error.value) refresh()
+})
+
+const seoDescription = computed(() => {
+  const names = listNames(genres.value.map(g => g.name))
+  return toMetaDescription(names
+    ? `${genres.value.length} music genres from ${grouping.value}, including ${names}. Explore their origins, instruments and example songs on Audio Atlas.`
+    : `Music genres from ${grouping.value} on Audio Atlas, a community-built map of the world's music.`)
+})
+
+useContentPageSeo(() => ({
+  title: grouping.value ? `Music genres of ${grouping.value}` : 'Browse',
+  description: seoDescription.value,
+  indexable: !error.value && genres.value.length > 0,
+  entityLoaded: !!grouping.value,
+  pageType: 'CollectionPage',
+  breadcrumbs: grouping.value
+    ? [{ name: grouping.value, path: `/browse/${encodeURIComponent(grouping.value)}` }]
+    : []
 }))
 </script>
 

@@ -44,8 +44,8 @@ const { data: instrumentData } = await useAsyncData<Instrument[]>(
 
 useHead(() => ({
   title: genre.value?.name
-    ? `Suggest edit: ${genre.value.name} | Audio Atlas`
-    : 'Suggest edit | Audio Atlas'
+    ? `Suggest edit: ${genre.value.name}`
+    : 'Suggest edit'
 }))
 
 // ── Select options ────────────────────────────────────────────────────────────
