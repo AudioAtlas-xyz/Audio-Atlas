@@ -24,7 +24,8 @@ const apiProxyTarget = (process.env.NUXT_API_PROXY_TARGET || defaultBackendBaseU
 async function slugPageRoutes(listPath: string, prefix: string): Promise<string[]> {
   const url = `${backendBaseUrl}/api${listPath}`
   let lastError: unknown
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  // Up to ~3.5 minutes in all: long enough to outlast an API restart.
+  for (let attempt = 1; attempt <= 6; attempt++) {
     try {
       const res = await fetch(url)
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -38,7 +39,7 @@ async function slugPageRoutes(listPath: string, prefix: string): Promise<string[
       return entries.map(e => `${prefix}/${e.slug}`)
     } catch (err) {
       lastError = err
-      await new Promise(r => setTimeout(r, attempt * 2000))
+      await new Promise(r => setTimeout(r, attempt * 10000))
     }
   }
   throw new Error(`[slug-pages] could not load ${url}: ${lastError instanceof Error ? lastError.message : String(lastError)}`)
@@ -129,7 +130,12 @@ export default defineNuxtConfig({
     preset: 'static',
     prerender: {
       // ~750 genre and ~220 country pages, each one API request.
-      concurrency: 6
+      concurrency: 6,
+      // A page whose API request fails is retried. The API returns 500s for
+      // a minute or two while App Service restarts after a backend deploy,
+      // and a frontend build running at the same time used to fail on it.
+      retry: 6,
+      retryDelay: 20000
     }
   },
 
