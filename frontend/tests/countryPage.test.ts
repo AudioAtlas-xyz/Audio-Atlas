@@ -6,13 +6,27 @@ import type { Country } from '~/types/country'
 import type { ContentPageSeo } from '~/composables/useContentPageSeo'
 
 import {
+  __getNavigations,
   __resetNuxtMocks,
   __setAsyncDataResult,
   __setRoute,
   __setMockApiFunction
 } from './support/nuxt-imports'
 
-import CountryPage from '~/pages/CountryPage.vue'
+import CountryPage from '~/pages/country/[slug].vue'
+
+// Slugs resolve through a static index at runtime; here every known slug maps
+// to an id of the form "id-<slug>".
+const knownSlugs = vi.hoisted(() => new Set<string>())
+vi.mock('~/composables/useSlugResolver', () => ({
+  useSlugResolver: () => ({
+    resolveCountryId: async (slug: string) => (knownSlugs.has(slug) ? `id-${slug}` : null)
+  })
+}))
+
+function visit(slug: string) {
+  __setRoute({}, `/country/${slug}`, { slug })
+}
 
 const seoInputs = vi.hoisted(() => [] as Array<() => ContentPageSeo>)
 vi.mock('~/composables/useContentPageSeo', () => ({
@@ -128,17 +142,21 @@ beforeEach(() => {
   __setMockApiFunction(mockApi)
 })
 
-describe('CountryPage', () => {
-  it('fetches country data and renders overview', async () => {
+describe('country page', () => {
+  beforeEach(() => {
+    knownSlugs.clear()
+    knownSlugs.add('brazil')
+  })
+
+  it('resolves the slug, fetches the country and renders it', async () => {
     const country = createCountry()
     mockApi.mockResolvedValue(country)
-    
-    __setRoute({ countryId: country.id }, `/CountryPage?countryId=${country.id}`)
+    visit('brazil')
 
     const wrapper = await renderPage()
     await flushPromises()
 
-    expect(mockApi).toHaveBeenCalledWith(`/countries/${country.id}`)
+    expect(mockApi).toHaveBeenCalledWith('/countries/id-brazil')
 
     const heroProps = JSON.parse(wrapper.get('[data-test="hero-props"]').text())
     expect(heroProps.countryName).toBe('Brazil')
@@ -148,14 +166,18 @@ describe('CountryPage', () => {
       description: 'Deep rhythmic traditions across multiple regions.',
       indexable: true,
       entityLoaded: true,
-      about: { '@type': 'Country', 'name': 'Brazil' }
+      about: { '@type': 'Country', 'name': 'Brazil' },
+      breadcrumbs: [
+        { name: 'Americas', path: '/browse/Americas' },
+        { name: 'Brazil', path: '/country/brazil' }
+      ]
     })
+    expect(__getNavigations()).toEqual([])
   })
 
   it('keeps a country with no documented genres out of search results', async () => {
-    const country = createCountry({ genres: [] })
-    mockApi.mockResolvedValue(country)
-    __setRoute({ countryId: country.id }, `/CountryPage?countryId=${country.id}`)
+    mockApi.mockResolvedValue(createCountry({ genres: [] }))
+    visit('brazil')
 
     await renderPage()
     await flushPromises()
@@ -163,36 +185,41 @@ describe('CountryPage', () => {
     expect(lastSeo()).toMatchObject({ indexable: false, entityLoaded: true })
   })
 
-  it('handles missing countryId', async () => {
-    __setRoute({}, '/CountryPage')
+  it('shows not found, noindexed, for an unknown slug', async () => {
+    visit('atlantis')
 
     const wrapper = await renderPage()
     await flushPromises()
 
     const alerts = wrapper.findAll('[data-test="alert"]').map(n => n.text())
     expect(mockApi).not.toHaveBeenCalled()
-    expect(alerts.some(a => a.includes('Missing countryId'))).toBe(true)
-    // The prerendered shell: no entity, so no canonical and no server-side noindex.
-    expect(lastSeo()).toMatchObject({ entityLoaded: false, title: 'Country' })
+    expect(alerts.some(a => a.includes('Country not found'))).toBe(true)
+    expect(lastSeo()).toMatchObject({ indexable: false, title: 'Country not found' })
+  })
+
+  it('moves a renamed country to its new address', async () => {
+    mockApi.mockResolvedValue(createCountry({ name: 'Brasil' }))
+    visit('brazil')
+
+    await renderPage()
+    await flushPromises()
+
+    expect(__getNavigations()).toEqual(['/country/brasil'])
   })
 
   it('handles API error', async () => {
     mockApi.mockRejectedValue(new Error('Backend unavailable'))
-    
-    __setRoute({ countryId: 'broken' }, '/CountryPage?countryId=broken')
+    visit('brazil')
 
     const wrapper = await renderPage()
     await flushPromises()
-
-    expect(mockApi).toHaveBeenCalledWith('/countries/broken')
 
     const alerts = wrapper.findAll('[data-test="alert"]').map(n => n.text())
     expect(alerts.some(a => a.includes('Could not load country data'))).toBe(true)
   })
 
   it('renders skeleton state', async () => {
-    __setRoute({ countryId: 'loading' }, '/CountryPage?countryId=loading')
-
+    visit('brazil')
     __setAsyncDataResult({
       data: null,
       pending: true,
