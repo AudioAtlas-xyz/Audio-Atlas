@@ -95,6 +95,17 @@ if (allowedOrigins.Length == 0)
         "Check that the production settings file is deployed with the correct Linux casing.");
 }
 
+// Server-side cache for the public, read-only data every globe visit loads
+// (country list, genre counts, country panels). One database query per entry
+// per five minutes instead of one per visitor, so a traffic spike (a launch,
+// a shared link) does not queue on Azure SQL. Requests carrying an
+// Authorization header are never cached, so admin and contributor views are
+// unaffected; public edits can take up to five minutes to show on these routes.
+builder.Services.AddOutputCache(options =>
+{
+    options.AddPolicy(OutputCachePolicies.PublicCatalogue, policy => policy.Expire(TimeSpan.FromMinutes(5)));
+});
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
@@ -260,6 +271,9 @@ if (app.Environment.IsDevelopment())
 //app.UseHttpsRedirection();
 
 app.UseCors("AllowFrontend");
+
+// After CORS, so cached responses still get their CORS headers per request.
+app.UseOutputCache();
 
 app.UseAuthentication();
 app.UseAuthorization();
