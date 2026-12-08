@@ -613,7 +613,7 @@ const breadcrumbItems = [
                 {{ editTarget?.isEditSuggestion ? editTarget.targetGenreName : (editForm.newGenreName || 'Unnamed genre') }}
               </p>
             </div>
-            <UButton icon="i-heroicons-x-mark" variant="ghost" color="primary" @click="editOpen = false" />
+            <UButton icon="i-lucide-x" variant="ghost" color="primary" aria-label="Close editor" @click="editOpen = false" />
           </div>
 
           <!-- Form -->

@@ -361,7 +361,7 @@ const breadcrumbItems = [
                   transition-colors
                   ${roleBadgeClass(row.role)}
                 `,
-                trailingIcon: 'i-heroicons-chevron-down-20-solid'
+                trailingIcon: 'i-lucide-chevron-down'
                 }"
                 class="inline-flex w-fit max-w-[140px]"
                 @update:model-value="(v) => changeRole(row, v as AdminUserRole)"

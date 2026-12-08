@@ -264,7 +264,7 @@ function startExploring() {
       @click="showOnboarding = true"
     >
       <UIcon
-        name="i-heroicons-question-mark-circle"
+        name="i-lucide-circle-help"
         class="how-it-works__icon"
       />
       How it works

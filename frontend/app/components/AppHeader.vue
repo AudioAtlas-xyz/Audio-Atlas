@@ -81,6 +81,8 @@ onBeforeUnmount(() => {
       <button
         class="mobile-menu-btn"
         :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
+        :aria-expanded="menuOpen"
+        aria-controls="mobile-menu"
         @click="menuOpen = !menuOpen"
       >
         <UIcon
@@ -92,16 +94,10 @@ onBeforeUnmount(() => {
 
     <!-- Mobile drawer -->
     <Transition name="drawer">
-      <div v-if="menuOpen" class="mobile-drawer">
+      <div v-if="menuOpen" id="mobile-menu" class="mobile-drawer">
 
-        <!-- Drawer header with close button -->
-        <div class="drawer-header">
-          <span class="drawer-header__title">Menu</span>
-          <button class="drawer-close-btn" aria-label="Close menu" @click="menuOpen = false">
-            <UIcon name="i-lucide-x" class="drawer-close-btn__icon" />
-          </button>
-        </div>
-
+        <!-- The header's menu button turns into the close button while the
+             drawer is open, so the drawer needs no second one. -->
         <!-- Search -->
         <div class="drawer-search">
           <SearchBar />
@@ -366,46 +362,6 @@ onBeforeUnmount(() => {
   .mobile-drawer {
     display: none;
   }
-}
-
-.drawer-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 0.5rem;
-}
-
-.drawer-header__title {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-meta);
-}
-
-.drawer-close-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  background: color-mix(in srgb, var(--color-accent-soft) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 18%, transparent);
-  border-radius: 8px;
-  color: var(--color-accent-soft);
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.drawer-close-btn:hover,
-.drawer-close-btn:active {
-  background: color-mix(in srgb, var(--color-accent-soft) 16%, transparent);
-}
-
-.drawer-close-btn__icon {
-  width: 1.1rem;
-  height: 1.1rem;
-  color: var(--color-accent-soft);
 }
 
 .drawer-search :deep(.search-wrapper) {

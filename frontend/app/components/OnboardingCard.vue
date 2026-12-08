@@ -20,7 +20,7 @@ const emit = defineEmits<{ (e: 'dismiss'): void }>()
       @click="emit('dismiss')"
     >
       <UIcon
-        name="i-heroicons-x-mark"
+        name="i-lucide-x"
         class="close__icon"
       />
     </button>
@@ -38,21 +38,21 @@ const emit = defineEmits<{ (e: 'dismiss'): void }>()
     <ul class="features">
       <li class="feature">
         <UIcon
-          name="i-heroicons-globe-alt-20-solid"
+          name="i-lucide-globe"
           class="feature__icon"
         />
         <span>Spin the globe and click any country to hear its music</span>
       </li>
       <li class="feature">
         <UIcon
-          name="i-heroicons-magnifying-glass-20-solid"
+          name="i-lucide-search"
           class="feature__icon"
         />
         <span>Search across cultures, eras and continents</span>
       </li>
       <li class="feature">
         <UIcon
-          name="i-heroicons-pencil-square-20-solid"
+          name="i-lucide-square-pen"
           class="feature__icon"
         />
         <span>Sign in to contribute genres and suggest edits</span>

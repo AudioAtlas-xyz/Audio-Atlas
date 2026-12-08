@@ -551,6 +551,7 @@ const breadcrumbItems = [
                                   color="neutral"
                                   variant="ghost"
                                   size="xs"
+                                  :aria-label="`Remove alias ${alias || i + 1}`"
                                   @click="removeAlias(i)"
                                 />
                               </div>
@@ -587,6 +588,7 @@ const breadcrumbItems = [
                                   color="neutral"
                                   variant="ghost"
                                   size="xs"
+                                  :aria-label="`Remove source ${i + 1}`"
                                   @click="removeSource(i)"
                                 />
                               </div>
