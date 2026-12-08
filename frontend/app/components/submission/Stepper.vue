@@ -7,11 +7,11 @@ const props = defineProps({
 })
 
 const getColor = (stateNumber: number) => {
-  return props.currentState >= stateNumber ? '#3de8c8' : '#e4e8f5'
+  return props.currentState >= stateNumber ? 'var(--color-aurora)' : 'var(--color-ink)'
 }
 
 const getLineColor = (stateNumber: number) => {
-  return props.currentState > stateNumber ? '#3de8c8' : '#b0b8d4'
+  return props.currentState > stateNumber ? 'var(--color-aurora)' : 'var(--color-label)'
 }
 </script>
 
@@ -21,7 +21,7 @@ const getLineColor = (stateNumber: number) => {
       <div :class="$style.stepperItem" :style="{ backgroundColor: getColor(1) }">
         <div :class="$style.number">1</div>
       </div>
-      <div :class="$style.address" :style="{ color: props.currentState >= 1 ? '#ffffff' : '#e4e8f5' }">
+      <div :class="$style.address" :style="{ color: props.currentState >= 1 ? 'var(--color-white)' : 'var(--color-ink)' }">
         Identity
       </div>
     </div>
@@ -32,7 +32,7 @@ const getLineColor = (stateNumber: number) => {
       <div :class="$style.stepperItem" :style="{ backgroundColor: getColor(2) }">
         <div :class="$style.number">2</div>
       </div>
-      <div :class="$style.address" :style="{ color: props.currentState >= 2 ? '#ffffff' : '#e4e8f5' }">
+      <div :class="$style.address" :style="{ color: props.currentState >= 2 ? 'var(--color-white)' : 'var(--color-ink)' }">
         About
       </div>
     </div>
@@ -43,7 +43,7 @@ const getLineColor = (stateNumber: number) => {
       <div :class="$style.stepperItem" :style="{ backgroundColor: getColor(3) }">
         <div :class="$style.number">3</div>
       </div>
-      <div :class="$style.address" :style="{ color: props.currentState >= 3 ? '#ffffff' : '#e4e8f5' }">
+      <div :class="$style.address" :style="{ color: props.currentState >= 3 ? 'var(--color-white)' : 'var(--color-ink)' }">
         Connections
       </div>
     </div>
@@ -89,7 +89,7 @@ const getLineColor = (stateNumber: number) => {
         flex-direction: column;
         align-items: flex-start;
         text-align: center;
-        color: #e4e8f5;
+        color: var(--color-ink);
     }
     .address {
 
@@ -99,7 +99,7 @@ const getLineColor = (stateNumber: number) => {
     .number {
       font-size: 12px;
       font-weight: 600;
-      color: #07080f;
+      color: var(--color-on-aurora);
 
 
     }

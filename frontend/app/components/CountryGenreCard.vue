@@ -77,7 +77,7 @@ const statusTone = computed(() => {
       </div>
     </template>
 
-    <p v-if="summary" class="text-sm leading-7 text-[#8b94b5]">
+    <p v-if="summary" class="text-sm leading-7 text-meta">
       {{ summary }}
     </p>
 

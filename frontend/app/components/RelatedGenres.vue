@@ -18,18 +18,18 @@ defineProps<{
         { label: 'Similar Genres', genres: similarGenres }
       ]"
       :key="label"
-      class="overflow-hidden rounded-[6px] border border-[#1c2038] bg-[#0d0f1a]"
+      class="overflow-hidden rounded-[6px] border border-border bg-surface"
     >
-      <div class="border-b border-[#1c2038] px-4 py-2">
-        <span class="font-mono text-[0.65rem] uppercase tracking-[1.25px] text-[#8a93b8]">{{ label }}</span>
+      <div class="border-b border-border px-4 py-2">
+        <span class="font-mono text-[0.65rem] uppercase tracking-[1.25px] text-meta">{{ label }}</span>
       </div>
 
-      <div v-if="genres.length" class="divide-y divide-[#1c2038]">
+      <div v-if="genres.length" class="divide-y divide-border">
         <NuxtLink
           v-for="genre in genres"
           :key="genre.id"
           :to="genrePath(genre)"
-          class="block px-4 py-2.5 text-sm text-space-50 transition-colors hover:bg-[#111420] hover:text-aurora"
+          class="block px-4 py-2.5 text-sm text-space-50 transition-colors hover:bg-surface-2 hover:text-aurora"
         >
           {{ genre.name }}
           <p v-if="genre.countries?.length" class="mt-0.5 text-[10px] text-meta">

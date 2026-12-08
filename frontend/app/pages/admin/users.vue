@@ -190,10 +190,10 @@ function formatDate(iso: string | null | undefined): string {
 
 function roleBadgeClass(role: AdminUserRole): string {
   switch (role) {
-    case 'Admin':   return 'border-[#3DE8C8] text-[#3DE8C8]'
-    case 'Curator': return 'border-[#8ddbe6] text-[#8ddbe6]'
-    case 'Banned':  return 'border-[#ff6b6b] text-[#ff6b6b]'
-    default:        return 'border-[#7a84a8] text-meta'
+    case 'Admin':   return 'border-aurora text-aurora'
+    case 'Curator': return 'border-accent-soft text-accent-soft'
+    case 'Banned':  return 'border-danger text-danger'
+    default:        return 'border-meta text-meta'
   }
 }
 
@@ -369,7 +369,7 @@ const breadcrumbItems = [
 
                     <p
                       v-if="rowErrors[row.id]"
-                      class="text-[11px] text-[#ff6b6b]"
+                      class="text-[11px] text-danger"
                     >
                       {{ rowErrors[row.id] }}
                     </p>

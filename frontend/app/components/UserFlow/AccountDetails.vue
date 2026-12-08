@@ -304,7 +304,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
       rgba(61, 232, 200, 0.06),
       transparent
     ),
-    #040713;
+    var(--color-bg);
   border: 1px solid rgba(141, 219, 230, 0.08);
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.6),
@@ -317,7 +317,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 .title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #e8f6fb;
+  color: var(--color-ink);
 }
 
 .section {
@@ -327,17 +327,17 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 }
 
 .section-title {
-  color: #8ec7d2;
+  color: var(--color-accent-soft);
   font-size: 0.9rem;
 }
 
 .provider {
   font-weight: 500;
-  color: #dffaff;
+  color: var(--color-ink);
 }
 
 .muted {
-  color: #6f9ea7;
+  color: var(--color-accent-soft);
   font-size: 0.85rem;
 }
 
@@ -352,7 +352,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   padding: 0 0.9rem;
   background: rgba(255, 255, 255, 0.015);
   border: 1px solid rgba(141, 219, 230, 0.15);
-  color: #dffaff;
+  color: var(--color-ink);
 }
 
 .input:focus {
@@ -366,11 +366,11 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 }
 
 .success {
-  color: #3de8c8;
+  color: var(--color-aurora);
 }
 
 .error {
-  color: #ff6b6b;
+  color: var(--color-danger);
 }
 
 .account-row {
@@ -386,8 +386,8 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 
 .connected {
   background: transparent;
-  border: 1px solid #3de8c8;
-  color: #3de8c8;
+  border: 1px solid var(--color-aurora);
+  color: var(--color-aurora);
   border-radius: 999px;
   padding: 0.35rem 0.9rem;
   font-size: 0.8rem;
@@ -395,8 +395,8 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 
 .disconnected {
   background: transparent;
-  border: 1px solid #ff6b6b;
-  color: #ff6b6b;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
   border-radius: 999px;
   padding: 0.35rem 0.9rem;
   font-size: 0.8rem;
@@ -408,8 +408,8 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 }
 
 .save {
-  background: #3de8c8;
-  color: #02211c;
+  background: var(--color-aurora);
+  color: var(--color-on-aurora);
   border-radius: 10px;
   padding: 0.6rem 1rem;
 }
@@ -420,7 +420,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 }
 
 .delete {
-  background: #c94b5b;
+  background: var(--color-danger-strong);
   color: white;
   border-radius: 10px;
   padding: 0.6rem 1rem;

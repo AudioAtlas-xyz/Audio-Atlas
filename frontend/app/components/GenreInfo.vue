@@ -61,7 +61,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   padding-bottom: 3rem;
   text-align: left;
   font-size: 0.875rem;
-  color: #e4e8f5;
+  color: var(--color-ink);
   font-family: 'Space Grotesk';
 }
 
@@ -78,8 +78,8 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
 }
 .culturalsensitivitynotice {
   align-self: stretch;
-  background: linear-gradient(135deg, #0a1a3a 0%, #1a3a6e 100%);
-  border-left: 3px solid #3de8c8;
+  background: linear-gradient(135deg, var(--color-notice-bg) 0%, var(--color-notice-border) 100%);
+  border-left: 3px solid var(--color-aurora);
   display: flex;
   align-items: flex-start;
   padding: 1rem 1.25rem;
@@ -104,7 +104,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   gap: 0.187rem;
   min-width: 0;
   font-size: 0.6rem;
-  color: #60b8ff;
+  color: var(--color-notice);
   font-family: 'Space Mono';
 }
 .divsensTitle {
@@ -124,7 +124,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   flex-direction: column;
   align-items: flex-start;
   font-size: 0.8rem;
-  color: #507090;
+  color: var(--color-meta);
   font-family: 'Space Grotesk';
 }
 .noticeText {
@@ -140,17 +140,17 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   padding: 0rem 0rem 0.5rem;
   gap: 0.681rem;
   font-size: 0.863rem;
-  color: #FFFFFF;
+  color: var(--color-white);
 }
 .overview {
   align-self: stretch;
-  border-bottom: 1px solid #1c2038;
+  border-bottom: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: 0rem 0rem 0.5rem;
   font-size: 0.7rem;
-  color: #7a84a8;
+  color: var(--color-meta);
   font-family: 'Space Mono';
 }
 .sectionTitle {
@@ -168,7 +168,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   align-self: stretch;
   height: 0.063rem;
   position: relative;
-  border-top: 1px solid #1c2038;
+  border-top: 1px solid var(--color-border);
   box-sizing: border-box;
   overflow: hidden;
   flex-shrink: 0;

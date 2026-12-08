@@ -418,7 +418,7 @@ const breadcrumbItems = [
                       variant="subtle"
                       color="neutral"
                       size="xs"
-                      class="border border-border text-[#8ddbe6]"
+                      class="border border-border text-accent-soft"
                     >
                       {{ name }}
                     </UBadge>
@@ -446,8 +446,8 @@ const breadcrumbItems = [
                   <div class="space-y-4">
 
                     <!-- Suggestion target genre link -->
-                    <div v-if="item.isEditSuggestion" class="rounded border border-[#8ddbe6]/20 bg-[#8ddbe6]/5 px-3 py-2">
-                      <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-[#8ddbe6]">Edit suggestion for</p>
+                    <div v-if="item.isEditSuggestion" class="rounded border border-accent-soft/20 bg-accent-soft/5 px-3 py-2">
+                      <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-accent-soft">Edit suggestion for</p>
                       <NuxtLink
                         :to="`/genres?genreId=${item.targetGenreId}`"
                         class="mt-0.5 text-sm font-semibold text-aurora hover:opacity-70"
@@ -460,7 +460,7 @@ const breadcrumbItems = [
                     <div class="grid gap-3 sm:grid-cols-2">
                       <div>
                         <p class="mb-1 font-mono text-[10px] uppercase tracking-[0.15em] text-label">Description</p>
-                        <p class="text-sm leading-relaxed text-[#b9c6df]">{{ item.description || '—' }}</p>
+                        <p class="text-sm leading-relaxed text-label">{{ item.description || '—' }}</p>
                       </div>
 
                       <div class="space-y-3">
@@ -526,9 +526,9 @@ const breadcrumbItems = [
                       </ul>
                     </div>
 
-                    <div v-if="item.isSensitive" class="rounded border border-[#ff6b6b]/20 bg-[#ff6b6b]/5 px-3 py-2">
-                      <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-[#ff6b6b]">Sensitive content</p>
-                      <p class="mt-1 text-sm text-[#b9c6df]">{{ item.sensitiveDescription || '—' }}</p>
+                    <div v-if="item.isSensitive" class="rounded border border-danger/20 bg-danger/5 px-3 py-2">
+                      <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-danger">Sensitive content</p>
+                      <p class="mt-1 text-sm text-label">{{ item.sensitiveDescription || '—' }}</p>
                     </div>
                   </div>
 

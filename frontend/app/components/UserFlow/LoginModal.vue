@@ -92,7 +92,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
       rgba(61, 232, 200, 0.06),
       transparent
     ),
-    #040713;
+    var(--color-bg);
 
   border: 1px solid rgba(141, 219, 230, 0.08);
 
@@ -111,12 +111,12 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 .header h2 {
   font-size: 1.3rem;
   font-weight: 600;
-  color: #e8f6fb;
+  color: var(--color-ink);
 }
 
 .header p {
   font-size: 0.85rem;
-  color: #7aaeb8;
+  color: var(--color-accent-soft);
 }
 
 /* CLOSE */
@@ -127,7 +127,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 
   background: none;
   border: none;
-  color: #7aaeb8;
+  color: var(--color-accent-soft);
   font-size: 1.2rem;
   cursor: pointer;
 }
@@ -150,8 +150,8 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 
 /* Google */
 .oauth-button.google {
-  background: #3de8c8;
-  color: #02211c;
+  background: var(--color-aurora);
+  color: var(--color-on-aurora);
 }
 
 .oauth-button.google:hover {
@@ -162,7 +162,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 .oauth-button.github {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(141, 219, 230, 0.2);
-  color: #dffaff;
+  color: var(--color-ink);
 }
 
 .oauth-button.github:hover {

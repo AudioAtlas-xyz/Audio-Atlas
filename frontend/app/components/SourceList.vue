@@ -88,8 +88,8 @@ const sourceRows = computed(() =>
   width: 100%;
   position: relative;
   border-radius: 6px;
-  background-color: #0d0f1a;
-  border: 1px solid #1c2038;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-sizing: border-box;
   overflow: hidden;
   display: flex;
@@ -97,7 +97,7 @@ const sourceRows = computed(() =>
   align-items: flex-start;
   text-align: left;
   font-size: 9px;
-  color: #373d5a;
+  color: var(--color-meta);
   font-family: 'Space Mono';
 }
 </style>

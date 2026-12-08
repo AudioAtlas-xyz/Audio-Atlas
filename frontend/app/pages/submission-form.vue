@@ -235,7 +235,7 @@ const submissionData = reactive ({
           </UFormField>
         </div>
         <div :class="$style.buttonAlone">
-          <UButton type="submit" style="background-color: #3DE8C8">
+          <UButton type="submit" style="background-color: var(--color-aurora)">
             Next: About
             <UIcon name="i-heroicons-arrow-right-20-solid" />
           </UButton>
@@ -289,13 +289,13 @@ const submissionData = reactive ({
               <h1> Describe how the genre may be culturally sensitive, sacred, or ceremonial. </h1>
             </UFormField>
           </div>
-          <div :class="$style.buttonRow" style="color: #3de8c8">
-            <UButton @click="prevStep" style="background-color: #8899FF">
+          <div :class="$style.buttonRow" style="color: var(--color-aurora)">
+            <UButton @click="prevStep" style="background-color: var(--color-starlight)">
               <UIcon name="i-heroicons-arrow-left-20-solid" />
               Back
             </UButton>
 
-            <UButton type="submit" style="background-color: #3DE8C8">
+            <UButton type="submit" style="background-color: var(--color-aurora)">
               Next: Connections
               <UIcon name="i-heroicons-arrow-right-20-solid" />
             </UButton>
@@ -348,19 +348,19 @@ const submissionData = reactive ({
             </UFormField>
 
             <UFormField label="SOURCES" name="SourceLinks">
-              <UInputTags v-model="submissionData.SourceLinks" placeholder="Add a link 'https://...' and press enter" style="color: #7a84a8" class="w-full"/>
+              <UInputTags v-model="submissionData.SourceLinks" placeholder="Add a link 'https://...' and press enter" style="color: var(--color-meta)" class="w-full"/>
               <h1>Wikipedia, academic papers, news articles, documentaries - anything that supports your submission. </h1>
             </UFormField>
 
           </div>
 
           <div :class="$style.buttonRow">
-            <UButton @click="prevStep" style="background-color: #8899FF">
+            <UButton @click="prevStep" style="background-color: var(--color-starlight)">
               <UIcon name="i-heroicons-arrow-left-20-solid" />
               Back
             </UButton>
 
-            <UButton @click="nextStep" style="background-color: #3DE8C8">
+            <UButton @click="nextStep" style="background-color: var(--color-aurora)">
               Next: Review
             </UButton>
           </div>
@@ -400,7 +400,7 @@ const submissionData = reactive ({
                   {{ item }}
                 </span>
               </template>
-              <span v-else style="font-size: 11px; color: #4a6070; font-style: italic">None added</span>
+              <span v-else style="font-size: 11px; color: var(--color-meta); font-style: italic">None added</span>
             </div>
 
             <div :class="$style.subjectName">Countries of origin</div>
@@ -437,7 +437,7 @@ const submissionData = reactive ({
                   {{ instrumentNameMap[item] ?? item }}
                 </span>
               </template>
-              <span v-else style="font-size: 11px; color: #4a6070; font-style: italic">None added</span>
+              <span v-else style="font-size: 11px; color: var(--color-meta); font-style: italic">None added</span>
             </div>
 
             <div :class="$style.subjectName">Playlist</div>
@@ -447,9 +447,9 @@ const submissionData = reactive ({
                 :href="submissionData.ExampleSongYoutubeId"
                 target="_blank"
                 rel="noopener"
-                style="color: #7a84a8; text-decoration: underline; text-underline-offset: 2px; word-break: break-all"
+                style="color: var(--color-meta); text-decoration: underline; text-underline-offset: 2px; word-break: break-all"
               >{{ submissionData.ExampleSongYoutubeId }}</a>
-              <span v-else style="font-size: 11px; color: #4a6070; font-style: italic">No example song provided</span>
+              <span v-else style="font-size: 11px; color: var(--color-meta); font-style: italic">No example song provided</span>
             </div>
           </div>
 
@@ -473,7 +473,7 @@ const submissionData = reactive ({
                   {{ genreNameMap[item] ?? item }}
                 </span>
               </template>
-              <span v-else style="font-size: 11px; color: #4a6070; font-style: italic">None added</span>
+              <span v-else style="font-size: 11px; color: var(--color-meta); font-style: italic">None added</span>
             </div>
             <div :class="$style.subjectName">Gave rise to</div>
             <div :class="$style.wrapper">
@@ -486,7 +486,7 @@ const submissionData = reactive ({
                   {{ genreNameMap[item] ?? item }}
                 </span>
               </template>
-              <span v-else style="font-size: 11px; color: #4a6070; font-style: italic">None added</span>
+              <span v-else style="font-size: 11px; color: var(--color-meta); font-style: italic">None added</span>
             </div>
             <div :class="$style.subjectName">Similar to</div>
             <div :class="$style.wrapper">
@@ -499,7 +499,7 @@ const submissionData = reactive ({
                   {{ genreNameMap[item] ?? item }}
                 </span>
               </template>
-              <span v-else style="font-size: 11px; color: #4a6070; font-style: italic">None added</span>
+              <span v-else style="font-size: 11px; color: var(--color-meta); font-style: italic">None added</span>
             </div>
             <div :class="$style.subjectName">Sources</div>
             <div :class="$style.wrapper">
@@ -512,7 +512,7 @@ const submissionData = reactive ({
                   {{ item }}
                 </span>
               </template>
-              <span v-else style="font-size: 11px; color: #4a6070; font-style: italic">None added</span>
+              <span v-else style="font-size: 11px; color: var(--color-meta); font-style: italic">None added</span>
             </div>
 
           </div>
@@ -535,13 +535,13 @@ const submissionData = reactive ({
             class="mb-4"
           />
 
-         <div :class="$style.buttonRow2" style="color: #3de8c8">
-            <UButton @click="prevStep" style="background-color: #8899FF">
+         <div :class="$style.buttonRow2" style="color: var(--color-aurora)">
+            <UButton @click="prevStep" style="background-color: var(--color-starlight)">
               <UIcon name="i-heroicons-arrow-left-20-solid" />
               Back
             </UButton>
 
-            <UButton type="submit" @click="submitForm" style="background-color: #3DE8C8">
+            <UButton type="submit" @click="submitForm" style="background-color: var(--color-aurora)">
               Submit for review
             </UButton>
           </div>
@@ -562,12 +562,12 @@ const submissionData = reactive ({
 .genreidentityformcard {
   width: min(90%, 640px);
   border-radius: 6px;
-  background-color: #0d0f1a;
-  border: 1px solid #1c2038;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-sizing: border-box;
   text-align: left;
   font-size: 0.75rem;
-  color: #7a84a8;
+  color: var(--color-meta);
   font-family: Space_Grotesk;
   margin: 2rem auto 4rem auto;
 }
@@ -577,7 +577,7 @@ const submissionData = reactive ({
   font-size: 1.25rem;
   font-weight: 500;
   font-family: 'Space Grotesk';
-  color: #e4e8f5;
+  color: var(--color-ink);
   text-align: left;
   display: inline-block;
 }
@@ -589,13 +589,13 @@ const submissionData = reactive ({
   font-size: 9px;
   letter-spacing: 0.2em;
   font-family: 'Space Mono';
-  color: #7a84a8;
+  color: var(--color-meta);
   text-align: left;
   display: inline-block;
 }
 
 h1 {
-  color: #7a84a8;
+  color: var(--color-meta);
 }
 
 .formFields {
@@ -640,7 +640,7 @@ h1 {
   position: relative;
   font-size: 12px;
   font-family: 'Space Grotesk';
-  color: #3de8c8;
+  color: var(--color-aurora);
   text-align: left;
   display: inline-block;
 }
@@ -657,7 +657,7 @@ h1 {
   font-size: 12px;
   letter-spacing: 0.2em;
   font-family: 'Space Mono', monospace;
-  color: #8899FF;
+  color: var(--color-starlight);
   text-transform: uppercase;
 }
 
@@ -666,7 +666,7 @@ h1 {
   height: 14px;
   font-size: 13px;
   font-family: 'Space Grotesk';
-  color: #FFFFFF;
+  color: var(--color-white);
 }
 
 .textfield {
@@ -678,11 +678,11 @@ h1 {
   line-height: 175%;
   font-weight: 300;
   font-family: 'Space Grotesk';
-  color: #7a84a8;
+  color: var(--color-meta);
   text-align: left;
   display: block;
   word-wrap: break-word;
-  background-color: #14192E;
+  background-color: var(--color-surface-2);
 }
 
 
@@ -695,10 +695,10 @@ h1 {
   line-height: 175%;
   font-weight: 300;
   font-family: 'Space Grotesk';
-  color: #7a84a8;
+  color: var(--color-meta);
   text-align: left;
   display: inline-block;
-  background-color: #14192E;
+  background-color: var(--color-surface-2);
 
 }
 
@@ -708,12 +708,12 @@ min-height: 44px;
 height: auto;
 position: relative;
 border-radius: 3px;
-background-color: #131624;
-border: 1px solid #1c2038;
+background-color: var(--color-surface-2);
+border: 1px solid var(--color-border);
 box-sizing: border-box;
 text-align: left;
 font-size: 11px;
-color: #7a84a8;
+color: var(--color-meta);
 font-family: 'Space Grotesk';
 padding: 12px 16px 12px 20px;
 }
@@ -722,7 +722,7 @@ padding: 12px 16px 12px 20px;
 position: absolute;
 top: 0px;
 left: 0px;
-background-color: #3de8c8;
+background-color: var(--color-aurora);
 width: 3px;
 height: 100%;
 border-radius: 3px 0 0 3px;
@@ -743,12 +743,12 @@ justify-content: center;
 position: relative;
 border-radius: 12px;
 background-color: rgba(136, 153, 255, 0.12);
-border: 1px solid #8899ff;
+border: 1px solid var(--color-starlight);
 box-sizing: border-box;
 overflow: hidden;
 text-align: left;
 font-size: 11px;
-color: #8899ff;
+color: var(--color-starlight);
 font-family: 'Space Grotesk';
 }
 

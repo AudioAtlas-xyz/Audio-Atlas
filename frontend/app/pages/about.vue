@@ -116,8 +116,8 @@ useSeoMeta({
 /* Page background and layout */
 .about-page {
   min-height: 100vh;
-  background: #02070a;
-  color: #eef2ff;
+  background: var(--color-shell);
+  color: var(--color-ink);
   padding: 2rem 1.5rem 4rem;
 }
 
@@ -127,7 +127,7 @@ useSeoMeta({
   margin: 0 auto;
   padding: 2.5rem;
 
-  background: #050816;
+  background: var(--color-bg);
   border: 1px solid rgba(120, 150, 255, 0.18);
   border-radius: 24px;
 
@@ -147,20 +147,20 @@ section {
 
 /* Section titles */
 h2 {
-  color: #44f0c4;
+  color: var(--color-aurora);
   margin-bottom: 0.75rem;
 }
 
 /* Subsection titles */
 h3 {
   margin-top: 1.5rem;
-  color: #eef2ff;
+  color: var(--color-ink);
 }
 
 /* Paragraph styling */
 p {
   line-height: 1.7;
-  color: #d7ddff;
+  color: var(--color-ink);
 }
 
 /* Remove default link styling */
@@ -170,7 +170,7 @@ a {
 
 /* Consistent green link style */
 .link-green {
-  color: #44f0c4;
+  color: var(--color-aurora);
   font-weight: 500;
   cursor: pointer;
   transition: opacity 0.2s ease, text-decoration 0.2s ease;

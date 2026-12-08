@@ -76,7 +76,7 @@ const geographicItems = computed(() =>
                 :key="country"
                 class="flex items-center gap-1.5 text-xs text-meta"
               >
-                <span class="h-1 w-1 shrink-0 rounded-full bg-[#e05570]" aria-hidden="true" />
+                <span class="h-1 w-1 shrink-0 rounded-full bg-rust" aria-hidden="true" />
                 {{ country }}
               </li>
             </ul>

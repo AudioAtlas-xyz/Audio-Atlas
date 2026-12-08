@@ -510,8 +510,8 @@ useSeoMeta({
 <style scoped>
 .legal-page {
   min-height: 100vh;
-  background: #02070a;
-  color: #eef2ff;
+  background: var(--color-shell);
+  color: var(--color-ink);
   padding: 4rem 1.5rem;
 }
 
@@ -519,7 +519,7 @@ useSeoMeta({
   max-width: 900px;
   margin: 0 auto;
   padding: 2.5rem;
-  background: #050816;
+  background: var(--color-bg);
   border: 1px solid rgba(120, 150, 255, 0.18);
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -531,16 +531,16 @@ h1 {
 }
 
 .meta {
-  color: #8a92b8;
+  color: var(--color-meta);
   margin-bottom: 2rem;
 }
 
 blockquote {
   margin: 0 0 2rem;
   padding: 1rem 1.25rem;
-  border-left: 3px solid #44f0c4;
+  border-left: 3px solid var(--color-aurora);
   background: rgba(68, 240, 196, 0.08);
-  color: #d6fff5;
+  color: var(--color-ink);
 }
 
 section {
@@ -548,19 +548,19 @@ section {
 }
 
 h2 {
-  color: #44f0c4;
+  color: var(--color-aurora);
   margin-bottom: 0.75rem;
 }
 
 h3 {
   margin-top: 1.5rem;
-  color: #eef2ff;
+  color: var(--color-ink);
 }
 
 p,
 li {
   line-height: 1.7;
-  color: #d7ddff;
+  color: var(--color-ink);
 }
 
 ul {
@@ -568,7 +568,7 @@ ul {
 }
 
 a {
-  color: #8b8dff;
+  color: var(--color-starlight);
 }
 
 table {

@@ -177,8 +177,8 @@ function startExploring() {
   /* dvh tracks mobile browser chrome collapsing; vh above is the fallback. */
   height: 100dvh;
   overflow: hidden;
-  color: #eefcf8;
-  background: #02070a;
+  color: var(--color-ink);
+  background: var(--color-shell);
 }
 
 .globe-layer {
@@ -189,7 +189,7 @@ function startExploring() {
 
   background:
     radial-gradient(circle at 50% 12%, rgba(98, 194, 210, 0.2), transparent 34rem),
-    linear-gradient(180deg, #02070a 0%, #071512 100%);
+    linear-gradient(180deg, var(--color-shell) 0%, var(--color-sacred-bg) 100%);
 }
 
 .globe-fallback {
@@ -236,7 +236,7 @@ function startExploring() {
 
 .how-it-works:hover {
   border-color: rgba(141, 219, 230, 0.6);
-  color: #eefcf8;
+  color: var(--color-ink);
 }
 
 .how-it-works__icon {

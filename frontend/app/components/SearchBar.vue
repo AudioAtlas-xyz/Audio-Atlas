@@ -250,7 +250,7 @@ watch(searchTerm, (value) => {
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8a93b8;
+  color: var(--color-meta);
 }
 
 .search-result {
@@ -261,7 +261,7 @@ watch(searchTerm, (value) => {
   padding: 0.75rem;
   border-radius: 10px;
 
-  color: #8ddbe6;
+  color: var(--color-accent-soft);
   text-decoration: none;
 }
 
@@ -270,7 +270,7 @@ watch(searchTerm, (value) => {
 }
 
 .search-result strong {
-  color: #3DE8C8;
+  color: var(--color-aurora);
   font-size: 0.9rem;
 }
 

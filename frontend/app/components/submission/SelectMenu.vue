@@ -87,13 +87,13 @@ function removeItem(value: string) {
 
 .trigger__placeholder {
   font-size: 0.875rem;
-  color: #4a6070;
+  color: var(--color-meta);
 }
 
 .trigger__chevron {
   width: 1rem;
   height: 1rem;
-  color: #4a6070;
+  color: var(--color-meta);
   flex-shrink: 0;
 }
 
@@ -105,9 +105,9 @@ function removeItem(value: string) {
   height: 20px;
   border-radius: 10px;
   background: rgba(136, 153, 255, 0.12);
-  border: 1px solid #8899ff;
+  border: 1px solid var(--color-starlight);
   font-size: 11px;
-  color: #8899ff;
+  color: var(--color-starlight);
   font-family: 'Space Grotesk', sans-serif;
   white-space: nowrap;
   user-select: none;

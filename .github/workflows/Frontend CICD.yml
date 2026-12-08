@@ -86,6 +86,11 @@ jobs:
       - name: Check text contrast
         run: npm run check:contrast
 
+      # Components take colours from the tokens in main.css, never raw hex,
+      # so the theme can change in one place and the contrast check sees them.
+      - name: Check for raw colours
+        run: npm run check:colours
+
       - name: Run frontend tests
         run: npm run test
 

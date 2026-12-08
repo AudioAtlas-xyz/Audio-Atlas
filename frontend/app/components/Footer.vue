@@ -61,6 +61,6 @@
 }
 
 .footer-links a:hover {
-  color: #8ddbe6;
+  color: var(--color-accent-soft);
 }
 </style>

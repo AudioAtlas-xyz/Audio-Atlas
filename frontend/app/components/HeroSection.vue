@@ -41,7 +41,7 @@ const props = defineProps<{
           <UBadge
             color="neutral"
             variant="outline"
-            class="rounded-full border-[#7a84a8] px-2 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-space-50"
+            class="rounded-full border-meta px-2 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-space-50"
           >
             {{ badge.label }}
           </UBadge>

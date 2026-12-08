@@ -55,6 +55,24 @@
   --color-label: #a2a9c2;
   --color-meta: #7d86ab;
 
+  /* Role tokens. Every colour in a component should come from this file:
+     `scripts/check-raw-colours.mjs` fails CI on a raw hex in a .vue file.
+     These carry today's values; the redesign changes values here, not in
+     components.
+       --color-ink          primary text on dark surfaces
+       --color-white        emphasised text (active states)
+       --color-accent-soft  secondary accent text and borders
+       --color-danger       errors, destructive actions
+       --color-on-aurora    text placed on an --color-aurora background
+       --color-shell        the page behind everything */
+  --color-ink: #eef2ff;
+  --color-white: #ffffff;
+  --color-accent-soft: #8ddbe6;
+  --color-danger: #ff6b6b;
+  --color-danger-strong: #c94b5b;
+  --color-on-aurora: #02211c;
+  --color-shell: #02070a;
+
   --radius-sm: 3px;
   --radius-md: 6px;
 }
@@ -82,7 +100,7 @@
       margin: 0;
       padding: 0;
       overflow-x: hidden;
-      background: #02070a;
+      background: var(--color-shell);
     }
 
     /* Set by `default.vue` while a full-bleed route (the globe) is active, and

@@ -77,7 +77,7 @@ useContentPageSeo(() => ({
         <h1 class="font-display text-5xl tracking-[-0.04em] text-space-50 sm:text-[52px]">
           {{ grouping }}
         </h1>
-        <p class="mt-3 text-sm text-[#7f8aa8]">
+        <p class="mt-3 text-sm text-meta">
           <template v-if="!pending">
             {{ genres.length }} {{ genres.length === 1 ? 'genre' : 'genres' }} documented from {{ grouping }}
           </template>

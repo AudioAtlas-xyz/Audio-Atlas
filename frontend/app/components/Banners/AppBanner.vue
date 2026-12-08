@@ -34,7 +34,7 @@ defineProps<{
   background: rgba(68, 240, 196, 0.1);
   border: 1px solid rgba(68, 240, 196, 0.3);
 
-  color: #44f0c4;
+  color: var(--color-aurora);
   font-size: 0.85rem;
   font-weight: 600;
 

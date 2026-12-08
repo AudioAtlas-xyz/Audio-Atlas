@@ -207,7 +207,7 @@ onBeforeUnmount(() => {
   border-radius: 10px;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #3DE8C8;
+  color: var(--color-aurora);
   text-decoration: none;
   text-shadow: 0 0 10px rgba(61, 232, 200, 0.3);
   transition: background 0.2s ease, opacity 0.2s ease;
@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
 
   .nav-links :deep(a) {
     font-size: 0.9rem;
-    color: #8ddbe6;
+    color: var(--color-accent-soft);
     text-decoration: none;
     transition: opacity 0.2s ease;
   }
@@ -250,13 +250,13 @@ onBeforeUnmount(() => {
   }
 
   .nav-links :deep(a.nav-admin) {
-    color: #8ddbe6;
+    color: var(--color-accent-soft);
     text-shadow: 0 0 8px rgba(61, 232, 200, 0.25);
   }
 
   .nav-contribute {
     font-size: 0.9rem;
-    color: #3de8c8;
+    color: var(--color-aurora);
     font-weight: 600;
     text-decoration: none;
     background: rgba(61, 232, 200, 0.08);
@@ -280,7 +280,7 @@ onBeforeUnmount(() => {
 
   .user-name {
     cursor: pointer;
-    color: #8ddbe6;
+    color: var(--color-accent-soft);
     font-size: 0.9rem;
     white-space: nowrap;
   }
@@ -317,7 +317,7 @@ onBeforeUnmount(() => {
     background: none;
     border: none;
     border-radius: 8px;
-    color: #8ddbe6;
+    color: var(--color-accent-soft);
     cursor: pointer;
     transition: background 0.15s ease;
     flex-shrink: 0;
@@ -342,7 +342,7 @@ onBeforeUnmount(() => {
   right: 0;
   bottom: 0;
   z-index: 49;
-  background: #07080f;
+  background: var(--color-bg);
   border-top: 1px solid rgba(141, 219, 230, 0.12);
   padding: 1.25rem 1.25rem 2rem;
   display: flex;
@@ -370,7 +370,7 @@ onBeforeUnmount(() => {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #4a6070;
+  color: var(--color-meta);
 }
 
 .drawer-close-btn {
@@ -382,7 +382,7 @@ onBeforeUnmount(() => {
   background: rgba(141, 219, 230, 0.08);
   border: 1px solid rgba(141, 219, 230, 0.18);
   border-radius: 8px;
-  color: #8ddbe6;
+  color: var(--color-accent-soft);
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -395,7 +395,7 @@ onBeforeUnmount(() => {
 .drawer-close-btn__icon {
   width: 1.1rem;
   height: 1.1rem;
-  color: #8ddbe6;
+  color: var(--color-accent-soft);
 }
 
 .drawer-search :deep(.search-wrapper) {
@@ -415,7 +415,7 @@ onBeforeUnmount(() => {
   padding: 0.85rem 1rem;
   border-radius: 12px;
   font-size: 1rem;
-  color: #8ddbe6;
+  color: var(--color-accent-soft);
   text-decoration: none;
   background: none;
   border: none;
@@ -428,20 +428,20 @@ onBeforeUnmount(() => {
 .drawer-link:hover,
 .drawer-link:active {
   background: rgba(141, 219, 230, 0.08);
-  color: #dffaff;
+  color: var(--color-ink);
 }
 
 .drawer-link--admin {
-  color: #3de8c8;
+  color: var(--color-aurora);
 }
 
 .drawer-link--account {
-  color: #8ddbe6;
+  color: var(--color-accent-soft);
   font-weight: 500;
 }
 
 .drawer-link--logout {
-  color: #8a93b8;
+  color: var(--color-meta);
 }
 
 .drawer-link__icon {
@@ -470,7 +470,7 @@ onBeforeUnmount(() => {
   text-align: center;
   font-size: 1rem;
   font-weight: 600;
-  color: #3de8c8;
+  color: var(--color-aurora);
   background: rgba(61, 232, 200, 0.08);
   border: 1px solid rgba(61, 232, 200, 0.2);
   text-decoration: none;
