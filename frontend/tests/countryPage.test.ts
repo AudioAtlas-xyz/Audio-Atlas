@@ -34,11 +34,31 @@ vi.mock('~/composables/useContentPageSeo', () => ({
 }))
 const lastSeo = () => seoInputs.at(-1)!()
 
+const playCalls = vi.hoisted(() => [] as Array<[Array<{ id: string }>, string | null, string | null]>)
+vi.mock('~/composables/useNowPlaying', () => ({
+  useNowPlaying: () => ({
+    play: (genres: Array<{ id: string }>, genreId: string | null, from: string | null) => {
+      playCalls.push([genres, genreId, from])
+    }
+  })
+}))
+
 const HeroStub = defineComponent({
   name: 'CountryHeroSection',
   props: ['locationBadges', 'countryName', 'description', 'breadCrumbItems'],
-  setup(props) {
-    return () => h('pre', { 'data-test': 'hero-props' }, JSON.stringify(props))
+  setup(props, { slots }) {
+    return () => h('div', [
+      h('pre', { 'data-test': 'hero-props' }, JSON.stringify(props)),
+      slots.default?.()
+    ])
+  }
+})
+
+const ButtonStub = defineComponent({
+  name: 'UButton',
+  emits: ['click'],
+  setup(_, { slots, emit }) {
+    return () => h('button', { 'data-test': 'button', 'onClick': () => emit('click') }, slots.default?.())
   }
 })
 
@@ -88,6 +108,7 @@ async function renderPage() {
           }
         },
         UAlert: AlertStub,
+        UButton: ButtonStub,
         USkeleton: SkeletonStub,
         CountryHeroSection: HeroStub,
         CountryGenreList: GenreListStub,
@@ -137,6 +158,7 @@ let mockApi: any
 beforeEach(() => {
   __resetNuxtMocks()
   seoInputs.length = 0
+  playCalls.length = 0
   // Create a fresh mock for each test
   mockApi = vi.fn()
   __setMockApiFunction(mockApi)
@@ -212,6 +234,37 @@ describe('country page', () => {
     await flushPromises()
 
     expect(__getNavigations()).toEqual(['/country/brasil'])
+  })
+
+  it('plays the country\'s genres that have an example song', async () => {
+    mockApi.mockResolvedValue(createCountry({
+      genres: [
+        { id: 'genre-1', name: 'Samba', exampleSongYoutubeId: 'aaaaaaaaaaa' },
+        { id: 'genre-2', name: 'Choro', exampleSongYoutubeId: null },
+        { id: 'genre-3', name: 'Forro', exampleSongYoutubeId: 'bbbbbbbbbbb' }
+      ]
+    }))
+    visit('brazil')
+
+    const wrapper = await renderPage()
+    const listen = wrapper.findAll('[data-test="button"]').find(b => b.text().includes('Listen to Brazil'))
+    expect(listen).toBeDefined()
+    await listen!.trigger('click')
+
+    expect(playCalls).toHaveLength(1)
+    const [genres, genreId, from] = playCalls[0]!
+    expect(genres.map(g => g.id)).toEqual(['genre-1', 'genre-3'])
+    expect(genreId).toBeNull()
+    expect(from).toBe('Brazil')
+  })
+
+  it('hides Listen when no genre has an example song', async () => {
+    mockApi.mockResolvedValue(createCountry())
+    visit('brazil')
+
+    const wrapper = await renderPage()
+
+    expect(wrapper.findAll('[data-test="button"]').some(b => b.text().includes('Listen'))).toBe(false)
   })
 
   it('handles API error', async () => {

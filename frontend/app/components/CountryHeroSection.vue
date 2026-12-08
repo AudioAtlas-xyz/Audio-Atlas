@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useAuth } from '~/composables/useAuth'
-import LoginModal from "~/components/UserFlow/LoginModal.vue";
+import LoginModal from '~/components/UserFlow/LoginModal.vue'
 
 const { breadCrumbItems, locationBadges, countryName, description } = defineProps<{
-  locationBadges: Array<{ label: string; to?: string }>
+  locationBadges: Array<{ label: string, to?: string }>
   countryName: string
   description: string
   breadCrumbItems: Array<{ label: string, to: string, active?: boolean }>
@@ -18,7 +18,6 @@ const isLoggedIn = computed(() => !!user.value)
 // Should LoginModal be shown?
 const showLogin = ref(false)
 
-
 const handleButtonClick = () => {
   if (isLoggedIn.value) {
     navigateTo('/submission-form')
@@ -30,23 +29,21 @@ const handleButtonClick = () => {
 const closeModal = () => {
   showLogin.value = false
 }
-
 </script>
 
 <template>
   <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
     <div class="space-y-5">
-
       <HeroSection
-            :badges="locationBadges"
-            :name="countryName"
-            :bread-crumb-items="breadCrumbItems"
+        :badges="locationBadges"
+        :name="countryName"
+        :bread-crumb-items="breadCrumbItems"
       />
 
-        <p class="max-w-[680px] text-sm leading-8 text-space-50">
-          {{ description }}
-        </p>
-
+      <p class="max-w-[680px] text-sm leading-8 text-space-50">
+        {{ description }}
+      </p>
+      <slot />
     </div>
 
     <div class="space-y-3 lg:pt-[72px]">
@@ -63,10 +60,13 @@ const closeModal = () => {
         Know a {{ countryName }} genre we&apos;ve missed?
       </p>
 
-      <div v-if="showLogin" class="overlay">
+      <div
+        v-if="showLogin"
+        class="overlay"
+      >
         <LoginModal
-        @close="closeModal"
-        ></LoginModal>
+          @close="closeModal"
+        />
       </div>
     </div>
   </div>
