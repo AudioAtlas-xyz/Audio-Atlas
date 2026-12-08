@@ -95,6 +95,18 @@ if (allowedOrigins.Length == 0)
         "Check that the production settings file is deployed with the correct Linux casing.");
 }
 
+// Pull-request preview sites (Azure Static Web Apps staging environments,
+// https://<app>-<pr number>.<region>.azurestaticapps.net) call this API too,
+// so a proposed design can be reviewed against real data before it merges.
+// Only this repository's deploy token can publish to those host names.
+var previewOriginPattern = builder.Configuration["Cors:PreviewOriginPattern"];
+var previewOrigin = string.IsNullOrWhiteSpace(previewOriginPattern)
+    ? null
+    : new System.Text.RegularExpressions.Regex(
+        previewOriginPattern,
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant,
+        TimeSpan.FromMilliseconds(50));
+
 // Server-side cache for the public, read-only data every globe visit loads
 // (country list, genre counts, country panels). One database query per entry
 // per five minutes instead of one per visitor, so a traffic spike (a launch,
@@ -111,7 +123,9 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowFrontend", policy =>
     {
         policy
-            .WithOrigins(allowedOrigins!)
+            .SetIsOriginAllowed(origin =>
+                allowedOrigins.Contains(origin.TrimEnd('/'), StringComparer.OrdinalIgnoreCase)
+                || (previewOrigin?.IsMatch(origin) ?? false))
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();
