@@ -23,7 +23,7 @@ defineEmits<{ (e: 'submit-another'): void }>()
         <UButton
           block
           class="justify-center"
-          style="background: transparent; border: 1px solid rgba(141, 219, 230, 0.25); color: var(--color-accent-soft);"
+          style="background: transparent; border: 1px solid color-mix(in srgb, var(--color-accent-soft) 25%, transparent); color: var(--color-accent-soft);"
         >
           Continue exploring
         </UButton>
@@ -54,14 +54,14 @@ defineEmits<{ (e: 'submit-another'): void }>()
   align-items: center;
   gap: 1.25rem;
   text-align: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .iconWrap {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background-color: rgba(61, 232, 200, 0.08);
+  background-color: color-mix(in srgb, var(--color-aurora) 8%, transparent);
   border: 1px solid var(--color-aurora);
   display: flex;
   align-items: center;

@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url'
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..')
 const SCAN_DIR = join(root, 'app')
 const EXEMPT = new Set(['app/components/Globe.vue'])
-const RGBA_CEILING = 108
+const RGBA_CEILING = 32
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {

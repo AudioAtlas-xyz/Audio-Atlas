@@ -236,7 +236,7 @@ const errorMessage = computed(() => {
                   />
                   <NuxtLink
                     :to="genrePath(genre)"
-                    class="block transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-soft hover:shadow-[0_0_15px_rgba(141,219,230,0.15)]"
+                    class="block transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-soft hover:shadow-[0_0_15px_color-mix(in srgb, var(--color-accent-soft) 15%, transparent)]"
                   >
                     <!-- Hover keeps light text: teal on the dim-teal hover background
                          is 3.95:1, below AA. space-50 on the same background is 5.71:1. -->

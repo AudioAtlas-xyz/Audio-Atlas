@@ -289,8 +289,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(2, 6, 18, 0.55);
-  backdrop-filter: blur(12px);
+  background: var(--color-surface);
 }
 
 .modal {
@@ -301,11 +300,11 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   background:
     radial-gradient(
       1200px 400px at 50% -200px,
-      rgba(61, 232, 200, 0.06),
+      color-mix(in srgb, var(--color-aurora) 6%, transparent),
       transparent
     ),
     var(--color-bg);
-  border: 1px solid rgba(141, 219, 230, 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 8%, transparent);
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.6),
     inset 0 0 0 1px rgba(255, 255, 255, 0.02);
@@ -343,7 +342,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 
 .divider {
   height: 1px;
-  background: rgba(141, 219, 230, 0.08);
+  background: color-mix(in srgb, var(--color-accent-soft) 8%, transparent);
 }
 
 .input {
@@ -351,14 +350,14 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   border-radius: 12px;
   padding: 0 0.9rem;
   background: rgba(255, 255, 255, 0.015);
-  border: 1px solid rgba(141, 219, 230, 0.15);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 15%, transparent);
   color: var(--color-ink);
 }
 
 .input:focus {
   outline: none;
-  border-color: rgba(61, 232, 200, 0.5);
-  box-shadow: 0 0 0 1px rgba(61, 232, 200, 0.25);
+  border-color: color-mix(in srgb, var(--color-aurora) 50%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-aurora) 25%, transparent);
 }
 
 .hint {
@@ -381,7 +380,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   padding: 0.75rem 1rem;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(141, 219, 230, 0.06);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 6%, transparent);
 }
 
 .connected {

@@ -62,7 +62,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   text-align: left;
   font-size: 0.875rem;
   color: var(--color-ink);
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
 }
 
 .divcontent {
@@ -105,7 +105,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   min-width: 0;
   font-size: 0.6rem;
   color: var(--color-notice);
-  font-family: 'Space Mono';
+  font-family: var(--font-mono);
 }
 .divsensTitle {
   align-self: stretch;
@@ -125,7 +125,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   align-items: flex-start;
   font-size: 0.8rem;
   color: var(--color-meta);
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
 }
 .noticeText {
   position: relative;
@@ -151,7 +151,7 @@ const { isSensitive, sensitivityDescription, pageDescription, similarGenres, par
   padding: 0rem 0rem 0.5rem;
   font-size: 0.7rem;
   color: var(--color-meta);
-  font-family: 'Space Mono';
+  font-family: var(--font-mono);
 }
 .sectionTitle {
   position: relative;

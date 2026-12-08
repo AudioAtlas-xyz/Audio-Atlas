@@ -568,7 +568,7 @@ const submissionData = reactive ({
   text-align: left;
   font-size: 0.75rem;
   color: var(--color-meta);
-  font-family: Space_Grotesk;
+  font-family: var(--font-sans);
   margin: 2rem auto 4rem auto;
 }
 .identity {
@@ -576,7 +576,7 @@ const submissionData = reactive ({
   position: relative;
   font-size: 1.25rem;
   font-weight: 500;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
   color: var(--color-ink);
   text-align: left;
   display: inline-block;
@@ -588,7 +588,7 @@ const submissionData = reactive ({
   position: relative;
   font-size: 9px;
   letter-spacing: 0.2em;
-  font-family: 'Space Mono';
+  font-family: var(--font-mono);
   color: var(--color-meta);
   text-align: left;
   display: inline-block;
@@ -639,7 +639,7 @@ h1 {
   height: 15px;
   position: relative;
   font-size: 12px;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
   color: var(--color-aurora);
   text-align: left;
   display: inline-block;
@@ -656,7 +656,7 @@ h1 {
 .reviewSubject {
   font-size: 12px;
   letter-spacing: 0.2em;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   color: var(--color-starlight);
   text-transform: uppercase;
 }
@@ -665,7 +665,7 @@ h1 {
   width: auto;
   height: 14px;
   font-size: 13px;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
   color: var(--color-white);
 }
 
@@ -677,7 +677,7 @@ h1 {
   font-size: 13px;
   line-height: 175%;
   font-weight: 300;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
   color: var(--color-meta);
   text-align: left;
   display: block;
@@ -694,7 +694,7 @@ h1 {
   font-size: 11px;
   line-height: 175%;
   font-weight: 300;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
   color: var(--color-meta);
   text-align: left;
   display: inline-block;
@@ -714,7 +714,7 @@ box-sizing: border-box;
 text-align: left;
 font-size: 11px;
 color: var(--color-meta);
-font-family: 'Space Grotesk';
+font-family: var(--font-sans);
 padding: 12px 16px 12px 20px;
 }
 
@@ -742,14 +742,14 @@ align-items: center;
 justify-content: center;
 position: relative;
 border-radius: 12px;
-background-color: rgba(136, 153, 255, 0.12);
+background-color: color-mix(in srgb, var(--color-starlight) 12%, transparent);
 border: 1px solid var(--color-starlight);
 box-sizing: border-box;
 overflow: hidden;
 text-align: left;
 font-size: 11px;
 color: var(--color-starlight);
-font-family: 'Space Grotesk';
+font-family: var(--font-sans);
 }
 
 .wrapper {

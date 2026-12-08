@@ -17,7 +17,7 @@
   gap: 4px;
   font-size: 26px;
   color: var(--color-ink);
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
 }
 
 .submitAGenre {

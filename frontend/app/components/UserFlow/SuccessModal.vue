@@ -89,8 +89,6 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 
   display: flex;
   justify-content: center;
@@ -108,7 +106,7 @@ onUnmounted(() => {
 
   border-radius: 18px;
   background: var(--color-bg);
-  border: 1px solid rgba(120, 150, 255, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-starlight) 18%, transparent);
 
   text-align: center;
   color: var(--color-ink);
@@ -150,7 +148,7 @@ onUnmounted(() => {
   font-size: 1.4rem;
   font-weight: bold;
 
-  box-shadow: 0 0 12px rgba(68, 240, 196, 0.4);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-aurora) 40%, transparent);
 
   animation: popIn 0.25s ease;
 }

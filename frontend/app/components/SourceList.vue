@@ -98,6 +98,6 @@ const sourceRows = computed(() =>
   text-align: left;
   font-size: 9px;
   color: var(--color-meta);
-  font-family: 'Space Mono';
+  font-family: var(--font-mono);
 }
 </style>

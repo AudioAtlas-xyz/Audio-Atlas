@@ -136,10 +136,39 @@ const setInteractionEnabled = (enabled) => {
 
 const povKey = pov => `${pov.lat}|${pov.lng}|${pov.altitude}`
 
-const shouldUpgradeTexture = () => {
-  if (navigator.connection?.saveData) return false
-  const longestSide = Math.max(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1)
-  return window.matchMedia?.('(min-width: 1024px)')?.matches === true && longestSide >= 1800
+/**
+ * The globe takes its colours from the theme tokens in main.css, read at
+ * mount, so a theme change reaches it too. three.js needs literal colours,
+ * which is why they are resolved here rather than passed as var(--…).
+ */
+const themeColour = (name, fallback) => {
+  const value = getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim()
+  return value || fallback
+}
+
+const hexToRgb = (hex) => {
+  const h = hex.replace('#', '')
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h.slice(0, 6)
+  return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16))
+}
+
+/** Blend two hex colours; t = 0 gives `from`, 1 gives `to`. */
+const mix = (from, to, t) => {
+  const a = hexToRgb(from)
+  const b = hexToRgb(to)
+  return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join('')
+}
+
+const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' })[c])
+
+/** Six steps from "no genres documented" to "20 or more". */
+const genreStep = (count) => {
+  if (count <= 0) return 0
+  if (count <= 2) return 1
+  if (count <= 5) return 2
+  if (count <= 10) return 3
+  if (count <= 20) return 4
+  return 5
 }
 
 const RETRY_DELAYS_MS = [2000, 4000, 8000]
@@ -184,9 +213,6 @@ onMounted(async () => {
 
   const { countries, tinyCountries, genreCounts } = data
 
-  const countryColors = new Map()
-  const baseHue = 135
-  const range = 55
   const polygonAltitude = 0.006
   const hoverPolygonAltitude = 0.016
 
@@ -204,18 +230,25 @@ onMounted(async () => {
     return iso && iso !== 'ATA' && iso !== 'ATF' && iso !== '-99'
   })
 
-  features.forEach((feat) => {
-    const iso = getCountryIso(feat)
-    const hue = baseHue + Math.random() * range
+  // Countries are shaded by how many genres are documented for them: the
+  // more music, the closer to the accent colour. Colour carries meaning, so a
+  // visitor can see where the music is at a glance.
+  const ocean = themeColour('surface-3', '#272522')
+  const land = themeColour('border-light', '#3b3733')
+  const accent = themeColour('aurora', '#ff5b3a')
+  const outline = themeColour('bg', '#121110')
+  const ink = themeColour('ink', '#eeeae3')
+  const steps = [0, 0.16, 0.32, 0.5, 0.72, 1].map(t => mix(land, accent, t))
 
-    countryColors.set(
-      iso,
-      {
-        base: `hsla(${hue}, 72%, 49%, 0.58)`,
-        hover: `hsla(${hue}, 92%, 64%, 0.84)`
-      }
-    )
-  })
+  const capColour = feat => steps[genreStep(getCountryGenreCount(feat))]
+  const hoverColour = feat => mix(capColour(feat), ink, 0.35)
+
+  const tooltip = (name, count) => {
+    const detail = count > 0
+      ? `${count} ${count === 1 ? 'genre' : 'genres'} · click to listen`
+      : 'No genres yet · click to add one'
+    return `<div class="globe-tip"><strong>${escapeHtml(name)}</strong><span>${detail}</span></div>`
+  }
 
   // Where the globe should end up, and where it should arrive from. Without an
   // introEase these are the same, so the globe simply starts settled.
@@ -228,37 +261,29 @@ onMounted(async () => {
   }
 
   globeInstance = Globe()(globeDiv.value)
-    .globeImageUrl('/earth-1k.webp')
-    .backgroundImageUrl('/night-sky.png')
-    .showAtmosphere(true)
-    .atmosphereColor('#78d8ff')
-    .atmosphereAltitude(0.24)
+    .backgroundColor('rgba(0,0,0,0)')
+    .showAtmosphere(false)
     .lineHoverPrecision(0)
     .polygonsData(features)
     .polygonAltitude(polygonAltitude)
     .polygonCapCurvatureResolution(4)
-    .polygonCapColor(feat => countryColors.get(getCountryIso(feat))?.base ?? 'rgba(34, 197, 94, 0.58)')
-    .polygonSideColor(() => 'rgba(11, 95, 54, 0.08)')
-    .polygonStrokeColor(() => 'rgba(216, 255, 234, 0.55)')
-    .polygonLabel(feature => `
-      <b>${getCountryName(feature)} (${getCountryIso(feature)}):</b><br/>
-          Genres: <i>${getCountryGenreCount(feature)}</i>
-    `)
+    .polygonCapColor(capColour)
+    .polygonSideColor(() => outline)
+    .polygonStrokeColor(() => outline)
+    .polygonLabel(feature => tooltip(getCountryName(feature), getCountryGenreCount(feature)))
     .pointsData(tinyCountries)
     .pointLat(d => d.lat)
     .pointLng(d => d.lng)
     .pointAltitude(0.007)
     .pointRadius(0.26)
     .pointResolution(8)
-    .pointColor(() => 'rgba(120, 216, 255, 0.42)')
-    .pointLabel(d => `<b>${d.name} (${d.iso_a3})</b>`)
+    .pointColor(d => steps[genreStep(countryGenreCount.get(d.iso_a3) ?? 0)])
+    .pointLabel(d => tooltip(d.name, countryGenreCount.get(d.iso_a3) ?? 0))
     .onPolygonHover((hoverD) => {
       globeInstance
         .polygonAltitude(d => (d === hoverD ? hoverPolygonAltitude : polygonAltitude))
         .polygonCapColor(d =>
-          d === hoverD
-            ? countryColors.get(getCountryIso(d))?.hover ?? 'rgba(255, 229, 120, 0.84)'
-            : countryColors.get(getCountryIso(d))?.base ?? 'rgba(34, 197, 94, 0.58)'
+          d === hoverD ? hoverColour(d) : capColour(d)
         )
     })
     .onPolygonClick((feature) => {
@@ -284,30 +309,14 @@ onMounted(async () => {
     runIntroEase(mountPov, settlePov)
   }
 
+  // A matte ocean: no photo texture, no shine, no glow.
   const globeMaterial = globeInstance.globeMaterial()
-  globeMaterial.color = new THREE.Color('#b7f3ff')
-  globeMaterial.emissive = new THREE.Color('#061f2a')
-  globeMaterial.emissiveIntensity = 0.18
-  globeMaterial.specular = new THREE.Color('#7fd4ff')
-  globeMaterial.shininess = 8
+  globeMaterial.color = new THREE.Color(ocean)
+  globeMaterial.emissive = new THREE.Color(ocean)
+  globeMaterial.emissiveIntensity = 0.35
+  globeMaterial.specular = new THREE.Color('#000000')
+  globeMaterial.shininess = 0
   globeMaterial.needsUpdate = true
-
-  // Upgrade to 4k texture in the background once the globe is painted
-  // The 4K texture (~576 KB) only shows a difference on a large, dense
-  // screen. Phones, small windows and data-saver users keep the 1K one, and
-  // the upgrade waits until the browser is idle so it never competes with the
-  // page's own loading.
-  if (shouldUpgradeTexture()) {
-    const upgrade = () => {
-      const img = new Image()
-      img.onload = () => {
-        globeInstance?.globeImageUrl('/earth-4k.webp')
-      }
-      img.src = '/earth-4k.webp'
-    }
-    if ('requestIdleCallback' in window) window.requestIdleCallback(upgrade, { timeout: 4000 })
-    else setTimeout(upgrade, 1500)
-  }
 
   // Track initial size
   lastWidth = globeDiv.value.clientWidth

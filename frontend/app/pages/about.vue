@@ -128,7 +128,7 @@ useSeoMeta({
   padding: 2.5rem;
 
   background: var(--color-bg);
-  border: 1px solid rgba(120, 150, 255, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-starlight) 18%, transparent);
   border-radius: 24px;
 
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);

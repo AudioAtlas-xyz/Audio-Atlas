@@ -179,8 +179,8 @@ export default defineNuxtConfig({
 
   googleFonts: {
     families: {
-      'Space Grotesk': [300, 400, 500, 600],
-      'Space Mono': [400, 700]
+      'Geist': [400, 500, 600],
+      'Newsreader': [400, 500]
     }
   },
 

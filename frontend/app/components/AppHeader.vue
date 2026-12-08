@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
           </span>
           <GlassButton @click="() => logout()">Logout</GlassButton>
         </template>
-        <GlassButton v-else variant="primary" @click="emit('login')">
+        <GlassButton v-else @click="emit('login')">
           Sign in
         </GlassButton>
       </div>
@@ -199,17 +199,17 @@ onBeforeUnmount(() => {
   width: 100%;
   max-width: 90rem;
   height: 3.5rem;
-  border-bottom: 1px solid rgba(141, 219, 230, 0.15);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .brand {
   padding: 0.4rem 0.8rem;
   border-radius: 10px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-aurora);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--color-ink);
   text-decoration: none;
-  text-shadow: 0 0 10px rgba(61, 232, 200, 0.3);
   transition: background 0.2s ease, opacity 0.2s ease;
   white-space: nowrap;
 }
@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
 
   .nav-links :deep(a) {
     font-size: 0.9rem;
-    color: var(--color-accent-soft);
+    color: var(--color-ink);
     text-decoration: none;
     transition: opacity 0.2s ease;
   }
@@ -251,24 +251,28 @@ onBeforeUnmount(() => {
 
   .nav-links :deep(a.nav-admin) {
     color: var(--color-accent-soft);
-    text-shadow: 0 0 8px rgba(61, 232, 200, 0.25);
   }
 
   .nav-contribute {
     font-size: 0.9rem;
-    color: var(--color-aurora);
-    font-weight: 600;
+    color: var(--color-on-aurora);
+    font-weight: 500;
     text-decoration: none;
-    background: rgba(61, 232, 200, 0.08);
-    border: 1px solid rgba(61, 232, 200, 0.3);
-    border-radius: 8px;
+    background: var(--color-aurora);
+    border: 1px solid var(--color-aurora);
+    border-radius: var(--radius-md);
     padding: 0.35rem 0.85rem;
     cursor: pointer;
     transition: background 0.2s ease;
   }
 
+  /* Beats the plain nav-link colour above, which also matches this <a>. */
+  .nav-links :deep(a.nav-contribute) {
+    color: var(--color-on-aurora);
+  }
+
   .nav-contribute:hover {
-    background: rgba(61, 232, 200, 0.15);
+    background: var(--color-aurora-400);
   }
 
   .right {
@@ -343,7 +347,7 @@ onBeforeUnmount(() => {
   bottom: 0;
   z-index: 49;
   background: var(--color-bg);
-  border-top: 1px solid rgba(141, 219, 230, 0.12);
+  border-top: 1px solid color-mix(in srgb, var(--color-accent-soft) 12%, transparent);
   padding: 1.25rem 1.25rem 2rem;
   display: flex;
   flex-direction: column;
@@ -379,8 +383,8 @@ onBeforeUnmount(() => {
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
-  background: rgba(141, 219, 230, 0.08);
-  border: 1px solid rgba(141, 219, 230, 0.18);
+  background: color-mix(in srgb, var(--color-accent-soft) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 18%, transparent);
   border-radius: 8px;
   color: var(--color-accent-soft);
   cursor: pointer;
@@ -389,7 +393,7 @@ onBeforeUnmount(() => {
 
 .drawer-close-btn:hover,
 .drawer-close-btn:active {
-  background: rgba(141, 219, 230, 0.16);
+  background: color-mix(in srgb, var(--color-accent-soft) 16%, transparent);
 }
 
 .drawer-close-btn__icon {
@@ -427,7 +431,7 @@ onBeforeUnmount(() => {
 
 .drawer-link:hover,
 .drawer-link:active {
-  background: rgba(141, 219, 230, 0.08);
+  background: color-mix(in srgb, var(--color-accent-soft) 8%, transparent);
   color: var(--color-ink);
 }
 
@@ -452,7 +456,7 @@ onBeforeUnmount(() => {
 
 .drawer-divider {
   height: 1px;
-  background: rgba(141, 219, 230, 0.08);
+  background: color-mix(in srgb, var(--color-accent-soft) 8%, transparent);
 }
 
 .drawer-account {
@@ -471,8 +475,8 @@ onBeforeUnmount(() => {
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-aurora);
-  background: rgba(61, 232, 200, 0.08);
-  border: 1px solid rgba(61, 232, 200, 0.2);
+  background: color-mix(in srgb, var(--color-aurora) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-aurora) 20%, transparent);
   text-decoration: none;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -480,7 +484,7 @@ onBeforeUnmount(() => {
 
 .drawer-contribute:hover,
 .drawer-contribute:active {
-  background: rgba(61, 232, 200, 0.14);
+  background: color-mix(in srgb, var(--color-aurora) 14%, transparent);
 }
 
 .drawer-signin {

@@ -60,7 +60,7 @@ const getLineColor = (stateNumber: number) => {
     isolation: isolate;
     text-align: center;
     font-size: 12px;
-    font-family: 'Space Grotesk';
+    font-family: var(--font-sans);
 }
     .step {
         width: 100px;

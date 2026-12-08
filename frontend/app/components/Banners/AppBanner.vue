@@ -31,15 +31,13 @@ defineProps<{
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
 
-  background: rgba(68, 240, 196, 0.1);
-  border: 1px solid rgba(68, 240, 196, 0.3);
+  background: color-mix(in srgb, var(--color-aurora) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-aurora) 30%, transparent);
 
   color: var(--color-aurora);
   font-size: 0.85rem;
   font-weight: 600;
 
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 
   z-index: 1000;
   pointer-events: none;

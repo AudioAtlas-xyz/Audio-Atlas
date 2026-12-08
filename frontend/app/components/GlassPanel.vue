@@ -39,8 +39,6 @@ const props = withDefaults(defineProps<{
 
   border-radius: 0.7rem;
 
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
 
   transition:
     transform 0.15s ease,
@@ -54,7 +52,7 @@ const props = withDefaults(defineProps<{
 /* Default (your current style) */
 .glass-panel.default {
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(8, 24, 28, 0.55);
+  background: var(--color-surface);
 
   box-shadow:
     0 4px 24px rgba(0, 0, 0, 0.35),
@@ -64,7 +62,7 @@ const props = withDefaults(defineProps<{
 /* Subtle (good for nav/header) */
 .glass-panel.subtle {
   border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(8, 24, 28, 0.35);
+  background: var(--color-surface);
 
   box-shadow:
     0 2px 12px rgba(0, 0, 0, 0.25);
@@ -72,8 +70,8 @@ const props = withDefaults(defineProps<{
 
 /* Strong (modals / focus areas) */
 .glass-panel.strong {
-  border: 1px solid rgba(141, 219, 230, 0.15);
-  background: rgba(8, 24, 28, 0.75);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 15%, transparent);
+  background: var(--color-surface);
 
   box-shadow:
     0 12px 40px rgba(0, 0, 0, 0.6),

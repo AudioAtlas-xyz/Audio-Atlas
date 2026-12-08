@@ -118,9 +118,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   justify-content: center;
   align-items: center;
 
-  background: rgba(2, 6, 18, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--color-surface);
 
   animation: fadeIn 0.18s ease;
 }
@@ -134,12 +132,12 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   background:
     radial-gradient(
       1200px 400px at 50% -200px,
-      rgba(201, 75, 91, 0.08),
+      color-mix(in srgb, var(--color-danger-strong) 8%, transparent),
       transparent
     ),
     var(--color-bg);
 
-  border: 1px solid rgba(201, 75, 91, 0.25);
+  border: 1px solid color-mix(in srgb, var(--color-danger-strong) 25%, transparent);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
 
   color: var(--color-ink);
@@ -185,7 +183,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   font-size: 1.6rem;
   font-weight: bold;
 
-  box-shadow: 0 0 12px rgba(255, 107, 107, 0.35);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-danger) 35%, transparent);
 }
 
 h2 {
@@ -224,7 +222,7 @@ h2 {
   padding: 0.55rem 0.85rem;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(201, 75, 91, 0.3);
+  border: 1px solid color-mix(in srgb, var(--color-danger-strong) 30%, transparent);
   color: var(--color-ink);
   font-size: 0.9rem;
   box-sizing: border-box;
@@ -232,8 +230,8 @@ h2 {
 
 .phrase-input:focus {
   outline: none;
-  border-color: rgba(201, 75, 91, 0.7);
-  box-shadow: 0 0 0 1px rgba(201, 75, 91, 0.3);
+  border-color: color-mix(in srgb, var(--color-danger-strong) 70%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-danger-strong) 30%, transparent);
 }
 
 .phrase-input:disabled {
@@ -261,7 +259,7 @@ h2 {
 
 .cancel {
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(141, 219, 230, 0.2);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 20%, transparent);
   color: var(--color-ink);
 }
 

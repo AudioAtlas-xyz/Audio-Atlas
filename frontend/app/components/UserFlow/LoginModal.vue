@@ -77,8 +77,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   justify-content: center;
   align-items: center;
 
-  background: rgba(2, 6, 18, 0.6);
-  backdrop-filter: blur(12px);
+  background: var(--color-surface);
 }
 
 .modal {
@@ -89,12 +88,12 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   background:
     radial-gradient(
       1200px 400px at 50% -200px,
-      rgba(61, 232, 200, 0.06),
+      color-mix(in srgb, var(--color-aurora) 6%, transparent),
       transparent
     ),
     var(--color-bg);
 
-  border: 1px solid rgba(141, 219, 230, 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 8%, transparent);
 
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.6),
@@ -161,7 +160,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 /* GitHub */
 .oauth-button.github {
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(141, 219, 230, 0.2);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 20%, transparent);
   color: var(--color-ink);
 }
 

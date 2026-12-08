@@ -83,7 +83,7 @@ const form = useTemplateRef('form' )
   text-align: left;
   font-size: 0.75rem;
   color: var(--color-meta);
-  font-family: Space_Grotesk;
+  font-family: var(--font-sans);
   margin: 2rem auto 0 auto;
 }
 h1 {
@@ -94,7 +94,7 @@ h1 {
   position: relative;
   font-size: 1.25rem;
   font-weight: 500;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
   color: var(--color-ink);
   text-align: left;
   display: inline-block;
@@ -112,7 +112,7 @@ height: 16px;
 position: relative;
 font-size: 12px;
 line-height: 16px;
-font-family: 'Space Grotesk';
+font-family: var(--font-sans);
 color: var(--color-meta);
 text-align: left;
 display: inline-block;
@@ -127,7 +127,7 @@ justify-content: flex-start;
 text-align: left;
 font-size: 10.1px;
 color: var(--color-aurora);
-font-family: 'Space Mono';
+font-family: var(--font-mono);
 }
 
 .addanothersourcelink {
@@ -135,7 +135,7 @@ position: relative;
 font-size: 10.1px;
 letter-spacing: 0.61px;
 line-height: 16.13px;
-font-family: 'Space Mono';
+font-family: var(--font-mono);
 color: var(--color-aurora);
 text-align: left;
 }

@@ -23,9 +23,8 @@
   right: 0;
   z-index: 10;
   height: 2.25rem;
-  background: rgba(2, 7, 10, 0.8);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(141, 219, 230, 0.08);
+  background: var(--color-surface);
+  border-top: 1px solid color-mix(in srgb, var(--color-accent-soft) 8%, transparent);
 }
 
 .footer-inner {
@@ -42,7 +41,7 @@
    visible since the footer sits directly over the globe on the landing page.
    --color-meta is 4.6:1 against the same background. */
 .footer-license {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   color: var(--color-meta);
 }

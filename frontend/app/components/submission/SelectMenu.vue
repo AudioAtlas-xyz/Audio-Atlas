@@ -104,11 +104,11 @@ function removeItem(value: string) {
   padding: 0 4px 0 8px;
   height: 20px;
   border-radius: 10px;
-  background: rgba(136, 153, 255, 0.12);
+  background: color-mix(in srgb, var(--color-starlight) 12%, transparent);
   border: 1px solid var(--color-starlight);
   font-size: 11px;
   color: var(--color-starlight);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   white-space: nowrap;
   user-select: none;
 }
@@ -120,14 +120,14 @@ function removeItem(value: string) {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: rgba(136, 153, 255, 0.2);
+  background: color-mix(in srgb, var(--color-starlight) 20%, transparent);
   cursor: pointer;
   flex-shrink: 0;
   transition: background 0.15s ease;
 }
 
 .chip__x:hover {
-  background: rgba(136, 153, 255, 0.45);
+  background: color-mix(in srgb, var(--color-starlight) 45%, transparent);
 }
 
 .chip__x-icon {
