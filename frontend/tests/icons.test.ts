@@ -10,15 +10,21 @@ import { NUXT_UI_ICONS } from '../app/utils/nuxtUiIcons'
 // so this test is the only place a typo or a missing set shows up.
 
 const require = createRequire(import.meta.url)
+type IconSetJson = { icons: Record<string, unknown>, aliases?: Record<string, unknown> }
+// The installed sets, each loaded by a fixed name. A prefix not listed here
+// is a set the app does not install, and its icons fail the test.
+const INSTALLED: Record<string, () => IconSetJson> = {
+  'lucide': () => require('@iconify-json/lucide/icons.json'),
+  'heroicons': () => require('@iconify-json/heroicons/icons.json'),
+  'simple-icons': () => require('@iconify-json/simple-icons/icons.json')
+}
 const sets = new Map<string, Set<string>>()
 function iconSet(prefix: string): Set<string> | undefined {
+  const load = Object.hasOwn(INSTALLED, prefix) ? INSTALLED[prefix] : undefined
+  if (!load) return undefined
   if (!sets.has(prefix)) {
-    try {
-      const json = require(`@iconify-json/${prefix}/icons.json`) as { icons: Record<string, unknown>, aliases?: Record<string, unknown> }
-      sets.set(prefix, new Set([...Object.keys(json.icons), ...Object.keys(json.aliases ?? {})]))
-    } catch {
-      return undefined
-    }
+    const json = load()
+    sets.set(prefix, new Set([...Object.keys(json.icons), ...Object.keys(json.aliases ?? {})]))
   }
   return sets.get(prefix)
 }
@@ -33,7 +39,7 @@ function sourceFiles(dir: string): string[] {
 
 // i-lucide-x, i-heroicons-x-mark-20-solid, and the collection:name form.
 const ICON = /['"`](i-(lucide|heroicons|simple-icons)-[a-z0-9-]+|(?:lucide|heroicons|simple-icons|ic|mdi):[a-z0-9-]+)['"`]/g
-const KNOWN = ['lucide', 'heroicons', 'simple-icons']
+const KNOWN = Object.keys(INSTALLED)
 
 function parse(name: string): { prefix: string, icon: string } {
   if (name.includes(':')) {
