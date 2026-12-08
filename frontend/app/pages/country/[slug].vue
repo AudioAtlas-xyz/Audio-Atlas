@@ -235,30 +235,27 @@ useContentPageSeo(() => {
         </p>
       </div>
 
-      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+      <!-- The genre list takes the full width so its two columns have room
+           for a summary; contributors follow it. -->
+      <div class="flex flex-col gap-8">
         <!-- GENRES -->
         <div>
           <div
             v-if="pending && !country"
-            class="grid gap-5 md:grid-cols-2"
+            class="grid grid-cols-1 gap-x-7 gap-y-3 md:grid-cols-2"
           >
             <USkeleton
-              v-for="i in 4"
+              v-for="i in 8"
               :key="i"
-              class="h-48 rounded-md bg-surface-2"
+              class="h-14 rounded-md bg-surface-2"
             />
           </div>
 
-          <div
+          <CountryGenreList
             v-else-if="genres.length"
-            class="grid gap-5 md:grid-cols-2"
-          >
-            <CountryGenreCard
-              v-for="genre in genres"
-              :key="genre.id"
-              :genre="genre"
-            />
-          </div>
+            :genres="genres"
+            :country-name="country?.name ?? ''"
+          />
 
           <UAlert
             v-else
@@ -275,6 +272,7 @@ useContentPageSeo(() => {
         <CountryContributorsCard
           v-if="contributors.length"
           :contributors="contributors"
+          class="w-full max-w-sm"
         />
       </div>
     </section>
