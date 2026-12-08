@@ -136,6 +136,12 @@ const setInteractionEnabled = (enabled) => {
 
 const povKey = pov => `${pov.lat}|${pov.lng}|${pov.altitude}`
 
+const shouldUpgradeTexture = () => {
+  if (navigator.connection?.saveData) return false
+  const longestSide = Math.max(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1)
+  return window.matchMedia?.('(min-width: 1024px)')?.matches === true && longestSide >= 1800
+}
+
 const RETRY_DELAYS_MS = [2000, 4000, 8000]
 
 async function fetchGlobeData() {
@@ -287,11 +293,21 @@ onMounted(async () => {
   globeMaterial.needsUpdate = true
 
   // Upgrade to 4k texture in the background once the globe is painted
-  const img = new Image()
-  img.onload = () => {
-    globeInstance?.globeImageUrl('/earth-4k.webp')
+  // The 4K texture (~576 KB) only shows a difference on a large, dense
+  // screen. Phones, small windows and data-saver users keep the 1K one, and
+  // the upgrade waits until the browser is idle so it never competes with the
+  // page's own loading.
+  if (shouldUpgradeTexture()) {
+    const upgrade = () => {
+      const img = new Image()
+      img.onload = () => {
+        globeInstance?.globeImageUrl('/earth-4k.webp')
+      }
+      img.src = '/earth-4k.webp'
+    }
+    if ('requestIdleCallback' in window) window.requestIdleCallback(upgrade, { timeout: 4000 })
+    else setTimeout(upgrade, 1500)
   }
-  img.src = '/earth-4k.webp'
 
   // Track initial size
   lastWidth = globeDiv.value.clientWidth
