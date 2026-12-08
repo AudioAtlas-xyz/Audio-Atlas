@@ -57,6 +57,7 @@ onBeforeUnmount(() => {
       <!-- Desktop nav -->
       <nav class="nav-links">
         <NuxtLink to="/">Explore</NuxtLink>
+        <BrowseMenu />
         <NuxtLink v-if="isAdmin" to="/admin" class="nav-admin">Admin</NuxtLink>
         <NuxtLink v-if="user" to="/submission-form" class="nav-contribute">Contribute</NuxtLink>
         <button v-else class="nav-contribute" @click="emit('login')">Contribute</button>
@@ -122,6 +123,11 @@ onBeforeUnmount(() => {
             Admin
           </NuxtLink>
         </nav>
+
+        <BrowseMenu
+          variant="list"
+          @navigate="menuOpen = false"
+        />
 
         <div class="drawer-divider" />
 

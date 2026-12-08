@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAsyncData, useApi } from '#imports'
-import type { Grouping } from '~/types/grouping'
+import { useGroupings } from '~/composables/useGroupings'
+import { groupingPath } from '~/utils/geography'
 
 /**
  * Sideways and upward navigation for browse pages.
@@ -14,15 +14,8 @@ import type { Grouping } from '~/types/grouping'
  */
 const props = defineProps<{ grouping: string }>()
 
-const { api } = useApi()
-
-// Shared key: the taxonomy is identical for every browse page, so Nuxt reuses
-// the payload rather than refetching as the user moves between groupings.
-const { data: groupings } = await useAsyncData<Grouping[]>(
-  'country-groupings',
-  () => api<Grouping[]>('/countries/groupings'),
-  { default: () => [] }
-)
+// Shared with the header menu and the page's breadcrumb: one request.
+const { data: groupings } = await useGroupings()
 
 /** The continent this page belongs to, whether it *is* one or sits inside one. */
 const continent = computed(() =>
@@ -47,7 +40,7 @@ const regions = computed(() => {
 /** Unknown groupings (a stale link, say) render nothing rather than an empty bar. */
 const show = computed(() => !!continent.value && (regions.value.length > 0 || !isContinent.value))
 
-const regionHref = (name: string) => `/browse/${encodeURIComponent(name)}`
+const regionHref = groupingPath
 </script>
 
 <template>

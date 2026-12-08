@@ -4,6 +4,8 @@ import { ref, watch, onMounted, onUnmounted, computed } from 'vue'
 import type { Genre } from '~/types/genre'
 import type { Country } from '~/types/country'
 import { useApi } from '@/composables/useApi'
+import { useGroupings } from '~/composables/useGroupings'
+import { REGION_ALIASES, groupingPath } from '~/utils/geography'
 
 const { api } = useApi()
 
@@ -82,29 +84,54 @@ const countryMatches = computed<Country[]>(() => {
     .slice(0, 5)
 })
 
-type GroupingResult = { label: string; type: 'continent' | 'region' }
+type GroupingResult = { label: string, type: 'Continent' | 'Region', genreCount: number | null, alias?: string }
 
-// Deduplicate continents and regions from the already-loaded countries list,
-// filter against the search term, and cap results so the dropdown stays short.
+// The continent and region taxonomy, shared with the header's Browse menu.
+const { data: groupings } = useGroupings()
+
+/**
+ * Continents and regions matching the search, best match first: a name that
+ * starts with the search beats one that only contains it. Other names people
+ * use ("West Africa", "Middle East") find the region the catalogue names
+ * differently, and say which name matched.
+ */
 const groupingMatches = computed<GroupingResult[]>(() => {
   const q = searchTerm.value.trim().toLowerCase()
   if (q.length < 2) return []
 
-  const seen = new Set<string>()
-  const results: GroupingResult[] = []
-
-  for (const c of allCountries.value) {
-    for (const [value, type] of [
-      [c.continent, 'continent'],
-      [c.region, 'region'],
-    ] as [string, 'continent' | 'region'][]) {
-      if (!value || seen.has(value)) continue
-      seen.add(value)
-      if (value.toLowerCase().includes(q)) results.push({ label: value, type })
+  const all: GroupingResult[] = []
+  for (const g of groupings.value) {
+    all.push({ label: g.continent, type: 'Continent', genreCount: g.genreCount })
+    for (const r of g.regions) {
+      if (r.region !== g.continent) all.push({ label: r.region, type: 'Region', genreCount: r.genreCount })
+    }
+  }
+  // Taxonomy unavailable: fall back to the names on the country list.
+  if (!all.length) {
+    const seen = new Set<string>()
+    for (const c of allCountries.value) {
+      for (const [value, type] of [[c.continent, 'Continent'], [c.region, 'Region']] as const) {
+        if (!value || seen.has(value)) continue
+        seen.add(value)
+        all.push({ label: value, type, genreCount: null })
+      }
     }
   }
 
-  return results.slice(0, 5)
+  const scored: Array<{ result: GroupingResult, score: number }> = []
+  for (const g of all) {
+    const name = g.label.toLowerCase()
+    const alias = (REGION_ALIASES[g.label] ?? []).find(a => a.toLowerCase().includes(q))
+    if (name.startsWith(q)) scored.push({ result: g, score: 0 })
+    else if (name.includes(q)) scored.push({ result: g, score: 1 })
+    else if (alias) scored.push({ result: { ...g, alias }, score: 2 })
+  }
+
+  const rank = (r: GroupingResult) => (r.type === 'Continent' ? 0 : 1)
+  return scored
+    .sort((a, b) => a.score - b.score || rank(a.result) - rank(b.result))
+    .slice(0, 5)
+    .map(x => x.result)
 })
 
 const hasResults = computed(
@@ -165,7 +192,7 @@ watch(searchTerm, (value) => {
   <div ref="wrapperRef" class="search-wrapper">
     <UInput
       v-model="searchTerm"
-      placeholder="Search genres and countries"
+      placeholder="Search genres and places"
       icon="i-lucide-search"
       class="search-input"
       aria-keyshortcuts="/"
@@ -183,6 +210,25 @@ watch(searchTerm, (value) => {
       v-if="hasResults"
       class="search-dropdown"
     >
+      <!-- CONTINENTS & REGIONS -->
+      <template v-if="groupingMatches.length">
+        <p class="search-section-label">
+          Continents &amp; regions
+        </p>
+        <NuxtLink
+          v-for="g in groupingMatches"
+          :key="`grouping-${g.label}`"
+          :to="groupingPath(g.label)"
+          class="search-result"
+          @click="closeDropdown"
+        >
+          <strong>{{ g.label }}</strong>
+          <span>
+            {{ g.type }}<template v-if="g.alias"> · also called {{ g.alias }}</template><template v-if="g.genreCount !== null"> · {{ g.genreCount }} {{ g.genreCount === 1 ? 'genre' : 'genres' }}</template>
+          </span>
+        </NuxtLink>
+      </template>
+
       <!-- COUNTRIES -->
       <template v-if="countryMatches.length">
         <p class="search-section-label">Countries</p>
@@ -197,21 +243,6 @@ watch(searchTerm, (value) => {
           <span v-if="country.region || country.continent">
             {{ [country.region, country.continent].filter(Boolean).join(' · ') }}
           </span>
-        </NuxtLink>
-      </template>
-
-      <!-- REGIONS & CONTINENTS -->
-      <template v-if="groupingMatches.length">
-        <p class="search-section-label">Regions &amp; Continents</p>
-        <NuxtLink
-          v-for="g in groupingMatches"
-          :key="`grouping-${g.label}`"
-          :to="`/browse/${encodeURIComponent(g.label)}`"
-          class="search-result"
-          @click="closeDropdown"
-        >
-          <strong>{{ g.label }}</strong>
-          <span>{{ g.type }}</span>
         </NuxtLink>
       </template>
 

@@ -21,6 +21,9 @@ let resizeObserver = null
 let lastPovKey = ''
 let lastWidth = 0
 let lastHeight = 0
+let highlightSet = null
+// Re-applies colours after the highlight changes; set once the globe exists.
+let restyle = null
 
 const props = defineProps({
   introComplete: {
@@ -59,12 +62,31 @@ const props = defineProps({
   introEase: {
     type: Object,
     default: null
+  },
+  /**
+   * ISO A3 codes to pick out, such as a continent's countries. Every other
+   * country is dimmed. Null shows the whole globe as usual.
+   */
+  highlight: {
+    type: Array,
+    default: null
+  },
+  /**
+   * A point of view to fly to. Pass a new object each time: the same
+   * continent picked twice flies there again even after the visitor has
+   * turned the globe away from it.
+   */
+  focus: {
+    type: Object,
+    default: null
   }
 })
 
 const emit = defineEmits(['country-click'])
 
 const INTRO_EASE_MS = 900
+const OFFSET_EASE_MS = 450
+let offsetFrame = null
 
 // Teardown for the intro-ease listeners; null when no ease is pending.
 let endIntroEase = null
@@ -240,7 +262,11 @@ onMounted(async () => {
   const ink = themeColour('ink', '#eeeae3')
   const steps = [0, 0.16, 0.32, 0.5, 0.72, 1].map(t => mix(land, accent, t))
 
-  const capColour = feat => steps[genreStep(getCountryGenreCount(feat))]
+  // Outside the highlighted set, colours sink most of the way into the ocean.
+  const isDimmed = iso => highlightSet !== null && !highlightSet.has(iso)
+  const shade = (colour, iso) => (isDimmed(iso) ? mix(colour, ocean, 0.7) : colour)
+
+  const capColour = feat => shade(steps[genreStep(getCountryGenreCount(feat))], getCountryIso(feat))
   const hoverColour = feat => mix(capColour(feat), ink, 0.35)
 
   const tooltip = (name, count) => {
@@ -252,7 +278,8 @@ onMounted(async () => {
 
   // Where the globe should end up, and where it should arrive from. Without an
   // introEase these are the same, so the globe simply starts settled.
-  const settlePov = props.pointOfView ?? props.initialPointOfView
+  // A continent already picked (a shared link) is where the globe settles.
+  const settlePov = props.focus ?? props.pointOfView ?? props.initialPointOfView
   const mountPov = props.introEase ?? settlePov
   lastPovKey = povKey(settlePov)
 
@@ -277,7 +304,7 @@ onMounted(async () => {
     .pointAltitude(0.007)
     .pointRadius(0.26)
     .pointResolution(8)
-    .pointColor(d => steps[genreStep(countryGenreCount.get(d.iso_a3) ?? 0)])
+    .pointColor(d => shade(steps[genreStep(countryGenreCount.get(d.iso_a3) ?? 0)], d.iso_a3))
     .pointLabel(d => tooltip(d.name, countryGenreCount.get(d.iso_a3) ?? 0))
     .onPolygonHover((hoverD) => {
       globeInstance
@@ -304,6 +331,12 @@ onMounted(async () => {
     .globeOffset(props.globeOffset)
 
   setInteractionEnabled(props.introComplete)
+
+  restyle = () => {
+    globeInstance
+      ?.polygonCapColor(capColour)
+      .pointColor(d => shade(steps[genreStep(countryGenreCount.get(d.iso_a3) ?? 0)], d.iso_a3))
+  }
 
   if (props.introEase) {
     runIntroEase(mountPov, settlePov)
@@ -343,9 +376,30 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   endIntroEase?.()
+  if (offsetFrame) cancelAnimationFrame(offsetFrame)
+  restyle = null
   resizeObserver?.disconnect()
   globeInstance?.pauseAnimation?.()
 })
+
+watch(
+  () => props.highlight,
+  (highlight) => {
+    highlightSet = highlight ? new Set(highlight) : null
+    restyle?.()
+  },
+  { immediate: true }
+)
+
+watch(
+  () => props.focus,
+  (focus) => {
+    if (!focus || !globeInstance) return
+    endIntroEase?.()
+    globeInstance.pointOfView(focus, prefersReducedMotion() ? 0 : 1000)
+    lastPovKey = povKey(focus)
+  }
+)
 
 watch(
   () => props.introComplete,
@@ -357,7 +411,23 @@ watch(
 watch(
   () => props.globeOffset,
   (globeOffset) => {
-    globeInstance?.globeOffset?.(globeOffset)
+    if (!globeInstance) return
+    // Slides rather than jumps, as the globe makes room for a panel.
+    const from = globeInstance.globeOffset?.() ?? [0, 0]
+    const to = [globeOffset[0] ?? 0, globeOffset[1] ?? 0]
+    if (offsetFrame) cancelAnimationFrame(offsetFrame)
+    if (prefersReducedMotion()) {
+      globeInstance.globeOffset(to)
+      return
+    }
+    const start = performance.now()
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / OFFSET_EASE_MS)
+      const e = 1 - (1 - t) ** 3
+      globeInstance?.globeOffset([from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e])
+      offsetFrame = t < 1 ? requestAnimationFrame(step) : null
+    }
+    offsetFrame = requestAnimationFrame(step)
   },
   { deep: true }
 )

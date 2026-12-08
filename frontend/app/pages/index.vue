@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, onBeforeUnmount, onMounted, watch } from 'vue'
+import type { LocationQuery } from 'vue-router'
 import Globe from '@/components/Globe.vue'
 import CountryPanel from '@/components/CountryPanel.vue'
+import ContinentPanel from '@/components/ContinentPanel.vue'
+import { CONTINENTS, CONTINENT_VIEWS, groupingPath } from '~/utils/geography'
 
 useSeoMeta({
   title: 'Audio Atlas — A living map of the world\'s music',
@@ -18,12 +21,13 @@ useSeoMeta({
 useHead({ titleTemplate: '%s' })
 
 /**
- * Continents, linked from the no-JS fallback. These links are what lets the
- * prerender crawler (and crawlers that do not run JavaScript) reach every
- * browse page; each continent page then links its regions and genres. Names
- * must match the API's continent values exactly.
+ * Continents, linked from the chips over the globe and from the no-JS
+ * fallback. The chips are real links to the continent pages, which is what
+ * lets the prerender crawler (and crawlers that do not run JavaScript) reach
+ * every browse page; with JavaScript a click opens the continent beside the
+ * globe instead.
  */
-const continents = ['Africa', 'Asia', 'Europe', 'North America', 'Oceania', 'South America']
+const continents = CONTINENTS
 
 // Renders edge to edge with no in-flow footer, so the globe is usable without
 // scrolling. `default.vue` reads this to drop its page padding and lock scroll.
@@ -63,14 +67,109 @@ const handleCountryClick = (country: { isoA3: string } | string) => {
   // Clicking a country is the thing the hints teach, so it also dismisses them.
   if (showOnboarding.value) startExploring()
 
-  router.push({ query: { ...route.query, country: iso } })
+  // A country outside the open continent leaves that continent behind, so
+  // closing the country does not bring back an unrelated continent.
+  const code = iso.toUpperCase()
+  const query: LocationQuery = { ...route.query, country: code }
+  const inContinent = countryList.value.some(c =>
+    c.isoCode?.toUpperCase() === code && c.continent === selectedContinent.value)
+  if (!inContinent) delete query.continent
+
+  router.push({ query })
 }
 
+// Closing a country opened from a continent goes back to that continent.
 const closeCountryPanel = () => {
   const query = { ...route.query }
   delete query.country
 
   router.push({ query })
+}
+
+/**
+ * Continent panel, also driven by the URL (?continent=Africa) so it can be
+ * shared. Only the known continent names are accepted.
+ */
+const selectedContinent = computed<string | null>(() => {
+  const raw = route.query.continent
+  const value = Array.isArray(raw) ? raw[0] : raw
+  return typeof value === 'string' && (CONTINENTS as readonly string[]).includes(value) ? value : null
+})
+
+const openContinent = (name: string) => {
+  if (showOnboarding.value) startExploring()
+  const query: LocationQuery = { ...route.query, continent: name }
+  delete query.country
+  // Picking the continent already open flies back to it.
+  if (selectedContinent.value === name && !route.query.country) flyTo(name)
+  router.push({ query })
+}
+
+const closeContinentPanel = () => {
+  const query = { ...route.query }
+  delete query.continent
+  router.push({ query })
+}
+
+const openCountryFromContinent = (iso: string) => {
+  router.push({ query: { ...route.query, country: iso } })
+}
+
+/** Countries with their ISO code and continent, for highlighting. Browser only. */
+const { api } = useApi()
+const { data: countryList } = useLazyAsyncData(
+  'globe-country-list',
+  () => api<Array<{ id: string, name: string, isoCode?: string, continent?: string }>>('/countries/all'),
+  { server: false, default: () => [] }
+)
+
+const highlight = computed<string[] | null>(() => {
+  const c = selectedContinent.value
+  if (!c || !countryList.value.length) return null
+  return countryList.value
+    .filter(x => x.continent === c && x.isoCode)
+    .map(x => x.isoCode!.toUpperCase())
+})
+
+// A fresh object each time, so the globe flies even to the same continent.
+const globeFocus = ref<{ lat: number, lng: number, altitude: number } | null>(null)
+const flyTo = (name: string) => {
+  const view = CONTINENT_VIEWS[name]
+  if (view) globeFocus.value = { ...view }
+}
+watch(selectedContinent, (name) => {
+  if (name) flyTo(name)
+}, { immediate: true })
+
+/**
+ * While a panel is open, the globe moves into the space beside it (beside the
+ * side panel, above the phone sheet) so the picked continent or country is not
+ * hidden behind it. Offsets are in pixels from the centre of the screen.
+ */
+const viewport = ref({ width: 0, height: 0 })
+const syncViewport = () => {
+  viewport.value = { width: window.innerWidth, height: window.innerHeight }
+}
+onMounted(() => {
+  syncViewport()
+  window.addEventListener('resize', syncViewport)
+})
+onBeforeUnmount(() => window.removeEventListener('resize', syncViewport))
+
+const globeOffset = computed<[number, number]>(() => {
+  const { width, height } = viewport.value
+  if (!width || !(selectedCountryId.value || selectedContinent.value)) return [0, 0]
+  // Phone: the sheet covers up to 62% of the height (see the panels).
+  if (width <= 640) return [0, -Math.round(height * 0.28)]
+  // The side panel is at most 28rem wide.
+  return [-Math.round(Math.min(448, width) / 2), 0]
+})
+
+const onContinentChip = (event: MouseEvent, name: string) => {
+  // Let modified clicks open the continent page in a new tab as usual.
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+  event.preventDefault()
+  openContinent(name)
 }
 
 /**
@@ -112,7 +211,9 @@ function startExploring() {
           :initial-point-of-view="settledPov"
           :point-of-view="settledPov"
           :intro-ease="arrivalPov"
-          :globe-offset="[0, 0]"
+          :globe-offset="globeOffset"
+          :highlight="highlight ?? undefined"
+          :focus="globeFocus ?? undefined"
           @country-click="handleCountryClick"
         />
 
@@ -127,7 +228,7 @@ function startExploring() {
               <NuxtLink
                 v-for="name in continents"
                 :key="name"
-                :to="`/browse/${encodeURIComponent(name)}`"
+                :to="groupingPath(name)"
               >
                 {{ name }}
               </NuxtLink>
@@ -136,6 +237,24 @@ function startExploring() {
         </template>
       </ClientOnly>
     </div>
+
+    <!-- Continents: a quick way into each continent from the globe. -->
+    <nav
+      class="continent-chips"
+      aria-label="Explore by continent"
+    >
+      <NuxtLink
+        v-for="name in continents"
+        :key="name"
+        :to="groupingPath(name)"
+        class="continent-chip"
+        :class="{ 'continent-chip--active': selectedContinent === name }"
+        :aria-current="selectedContinent === name ? 'true' : undefined"
+        @click="onContinentChip($event, name)"
+      >
+        {{ name }}
+      </NuxtLink>
+    </nav>
 
     <!-- Re-open the explainer; the card is otherwise first-visit only. -->
     <button
@@ -157,6 +276,15 @@ function startExploring() {
       :country-id="selectedCountryId"
       :open="Boolean(selectedCountryId)"
       @close="closeCountryPanel"
+    />
+
+    <!-- Continent panel; a country opened from it takes its place until closed. -->
+    <ContinentPanel
+      v-else-if="selectedContinent"
+      :continent="selectedContinent"
+      :countries="countryList"
+      @close="closeContinentPanel"
+      @select-country="openCountryFromContinent"
     />
 
     <!-- Onboarding hints — client-side only, shown once per browser -->
@@ -211,6 +339,62 @@ function startExploring() {
 .globe-fallback__links a {
   color: var(--color-aurora);
   text-decoration: underline;
+}
+
+.continent-chips {
+  position: fixed;
+  z-index: 4;
+  top: 4.25rem;
+  left: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: calc(100vw - 3rem);
+}
+
+.continent-chip {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  color: var(--color-label);
+  font-size: 0.8rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.continent-chip:hover {
+  border-color: var(--color-aurora);
+  color: var(--color-ink);
+}
+
+.continent-chip--active {
+  border-color: var(--color-aurora);
+  background: var(--color-aurora);
+  color: var(--color-on-aurora);
+}
+
+.continent-chip--active:hover {
+  color: var(--color-on-aurora);
+}
+
+/* Phones: one row that scrolls sideways under the header. */
+@media (max-width: 640px) {
+  .continent-chips {
+    top: 3.85rem;
+    left: 0;
+    right: 0;
+    flex-wrap: nowrap;
+    max-width: none;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .continent-chips::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .how-it-works {

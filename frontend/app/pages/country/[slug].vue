@@ -4,6 +4,7 @@ import { useRoute, useAsyncData, useApi, createError, navigateTo } from '#import
 import { useContentPageSeo } from '~/composables/useContentPageSeo'
 import { useSlugResolver } from '~/composables/useSlugResolver'
 import { countryPath } from '~/utils/genreSlug'
+import { geographyTrail } from '~/utils/geography'
 import { listNames, toMetaDescription } from '~/utils/seo'
 import type { Country } from '~/types/country'
 
@@ -63,19 +64,18 @@ const contributors = computed(() => country.value?.contributors ?? [])
 const genreCount = computed(() => genres.value.length)
 
 /**
- * Breadcrumbs
+ * Breadcrumbs: Explore > continent > region > country, each one a link.
  */
-const breadcrumbItems = computed(() =>
-  [
-    { label: 'Explore', to: '/' },
-    country.value?.region
-      ? { label: country.value.region, to: `/browse/${encodeURIComponent(country.value.region)}` }
-      : null,
-    country.value?.name
-      ? { label: country.value.name, to: countryPath(country.value), active: true }
-      : null
-  ].filter(Boolean) as Array<{ label: string, to: string, active?: boolean }>
-)
+const trail = computed(() => country.value ? geographyTrail([country.value], countryPath) : [])
+
+const breadcrumbItems = computed(() => {
+  const items: Array<{ label: string, to: string, active?: boolean }> = [{ label: 'Explore', to: '/' }, ...trail.value]
+  const last = items.at(-1)
+  if (last && items.length > 1) last.active = true
+  // A country with no continent on record still ends with its own name.
+  if (country.value && !trail.value.length) items.push({ label: country.value.name, to: countryPath(country.value), active: true })
+  return items
+})
 
 /**
  * Location badges
@@ -122,7 +122,7 @@ useContentPageSeo(() => {
     pageType: 'CollectionPage',
     breadcrumbs: c
       ? [
-          ...(c.region ? [{ name: c.region, path: `/browse/${encodeURIComponent(c.region)}` }] : []),
+          ...trail.value.slice(0, -1).map(t => ({ name: t.label, path: t.to })),
           { name: c.name, path }
         ]
       : [],
