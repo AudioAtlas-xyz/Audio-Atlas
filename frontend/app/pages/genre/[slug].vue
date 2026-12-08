@@ -4,6 +4,7 @@ import { useRoute, useAsyncData, useApi, createError, navigateTo } from '#import
 import { useContentPageSeo } from '~/composables/useContentPageSeo'
 import { useSlugResolver } from '~/composables/useSlugResolver'
 import { countryPath, genrePath } from '~/utils/genreSlug'
+import { geographyTrail } from '~/utils/geography'
 import { SITE_URL, hasIndexableDescription, listNames, sameAsLinks, toMetaDescription } from '~/utils/seo'
 import type { Genre } from '~/types/genre'
 import SourceList from '~/components/SourceList.vue'
@@ -90,11 +91,16 @@ const countryBadges = computed(() =>
 )
 
 /**
- * Breadcrumbs
+ * Breadcrumbs: Explore > continent > region > country > genre, as far as the
+ * genre's countries share them. A genre from one country gets the full trail;
+ * one from several West African countries stops at the region.
  */
+const trail = computed(() => geographyTrail(countries.value, countryPath))
+
 const breadcrumbItems = computed(() =>
   [
     { label: 'Explore', to: '/' },
+    ...trail.value,
     genre.value?.name
       ? { label: genre.value.name, to: genrePath(genre.value), active: true }
       : null
@@ -127,7 +133,7 @@ useContentPageSeo(() => {
     // The URL itself names the genre, so the canonical is always safe to emit.
     entityLoaded: true,
     pageType: 'ItemPage',
-    breadcrumbs: g ? [{ name: g.name, path }] : [],
+    breadcrumbs: g ? [...trail.value.map(t => ({ name: t.label, path: t.to })), { name: g.name, path }] : [],
     about: g
       ? {
           '@type': 'DefinedTerm',

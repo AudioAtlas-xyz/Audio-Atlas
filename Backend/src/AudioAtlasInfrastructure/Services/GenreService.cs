@@ -51,6 +51,9 @@ public class GenreService : IGenreService
             {
                 Id = g.Id,
                 Name = g.Name,
+                // Lets the globe's continent panel play the continent's music
+                // without a request per genre.
+                ExampleSongYoutubeId = g.ExampleSongYoutubeId,
                 Countries = g.Countries.Select(c => new CountryDTO
                 {
                     Id = c.Id,

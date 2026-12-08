@@ -160,6 +160,12 @@ describe('country page', () => {
 
     const heroProps = JSON.parse(wrapper.get('[data-test="hero-props"]').text())
     expect(heroProps.countryName).toBe('Brazil')
+    expect(heroProps.breadCrumbItems).toEqual([
+      { label: 'Explore', to: '/' },
+      { label: 'South America', to: '/browse/South%20America' },
+      { label: 'Americas', to: '/browse/Americas' },
+      { label: 'Brazil', to: '/country/brazil', active: true }
+    ])
     expect(wrapper.findAll('[data-test="genre-card"]').length).toBe(1)
     expect(lastSeo()).toMatchObject({
       title: 'Music of Brazil: genres and traditions',
@@ -168,6 +174,7 @@ describe('country page', () => {
       entityLoaded: true,
       about: { '@type': 'Country', 'name': 'Brazil' },
       breadcrumbs: [
+        { name: 'South America', path: '/browse/South%20America' },
         { name: 'Americas', path: '/browse/Americas' },
         { name: 'Brazil', path: '/country/brazil' }
       ]

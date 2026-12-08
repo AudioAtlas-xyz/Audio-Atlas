@@ -5,6 +5,8 @@ import { useRoute, useAsyncData, useApi } from '#imports'
 import { useContentPageSeo } from '~/composables/useContentPageSeo'
 import { listNames, toMetaDescription } from '~/utils/seo'
 import type { Genre } from '~/types/genre'
+import { useGroupings } from '~/composables/useGroupings'
+import { groupingPath } from '~/utils/geography'
 
 const route = useRoute()
 const { api } = useApi()
@@ -42,6 +44,20 @@ const countries = computed(() => {
     .sort((a, b) => a.name.localeCompare(b.name))
 })
 
+/**
+ * Breadcrumbs: Explore > continent > region. A region page names its
+ * continent, which the taxonomy supplies.
+ */
+const { data: groupings } = await useGroupings()
+const parentContinent = computed(() =>
+  groupings.value.find(g => g.continent !== grouping.value && g.regions.some(r => r.region === grouping.value))?.continent
+)
+const breadcrumbItems = computed(() => [
+  { label: 'Explore', to: '/' },
+  ...(parentContinent.value ? [{ label: parentContinent.value, to: groupingPath(parentContinent.value) }] : []),
+  { label: grouping.value, to: groupingPath(grouping.value), active: true }
+])
+
 // A failed fetch during prerender bakes an error into the static page. Retry on
 // the client so visitors still get the list, and keep the broken copy out of
 // search results.
@@ -63,7 +79,10 @@ useContentPageSeo(() => ({
   entityLoaded: !!grouping.value,
   pageType: 'CollectionPage',
   breadcrumbs: grouping.value
-    ? [{ name: grouping.value, path: `/browse/${encodeURIComponent(grouping.value)}` }]
+    ? [
+        ...(parentContinent.value ? [{ name: parentContinent.value, path: groupingPath(parentContinent.value) }] : []),
+        { name: grouping.value, path: groupingPath(grouping.value) }
+      ]
     : []
 }))
 </script>
@@ -74,6 +93,17 @@ useContentPageSeo(() => ({
     <!-- HERO -->
     <section class="border-b border-border bg-bg">
       <div class="mx-auto max-w-[1200px] px-6 py-8 sm:px-10 lg:py-10">
+        <UBreadcrumb
+          class="mb-6"
+          :items="breadcrumbItems"
+          :ui="{ separator: 'i-heroicons-chevron-right-20-solid' }"
+        >
+          <template #item-label="{ item, active }">
+            <span :class="active ? 'text-aurora font-semibold' : 'text-muted'">
+              {{ item.label }}
+            </span>
+          </template>
+        </UBreadcrumb>
         <h1 class="font-display text-5xl tracking-[-0.04em] text-space-50 sm:text-[52px]">
           {{ grouping }}
         </h1>
