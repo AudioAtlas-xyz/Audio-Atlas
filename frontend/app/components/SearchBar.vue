@@ -29,15 +29,34 @@ function handleOutsideClick(e: MouseEvent) {
   closeDropdown()
 }
 
+/**
+ * "/" focuses search from anywhere, unless the visitor is typing. The header
+ * renders this component twice (desktop bar and phone menu), so only the
+ * visible one responds.
+ */
+function handleSlash(e: KeyboardEvent) {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
+  const target = e.target as HTMLElement | null
+  if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
+  const wrapper = wrapperRef.value
+  if (!wrapper || wrapper.offsetParent === null) return
+  const input = wrapper.querySelector('input')
+  if (!input) return
+  e.preventDefault()
+  input.focus()
+}
+
 onMounted(() => {
   if (typeof window !== 'undefined') {
     window.addEventListener('mousedown', handleOutsideClick)
+    window.addEventListener('keydown', handleSlash)
   }
 })
 
 onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener('mousedown', handleOutsideClick)
+    window.removeEventListener('keydown', handleSlash)
   }
 })
 
@@ -146,10 +165,18 @@ watch(searchTerm, (value) => {
   <div ref="wrapperRef" class="search-wrapper">
     <UInput
       v-model="searchTerm"
-      placeholder="Search for genres/countries"
+      placeholder="Search genres and countries"
       icon="i-lucide-search"
       class="search-input"
-    />
+      aria-keyshortcuts="/"
+    >
+      <template #trailing>
+        <kbd
+          class="search-kbd"
+          aria-hidden="true"
+        >/</kbd>
+      </template>
+    </UInput>
 
     <!-- RESULTS -->
     <div
@@ -277,5 +304,12 @@ watch(searchTerm, (value) => {
   color: color-mix(in srgb, var(--color-accent-soft) 75%, transparent);
   font-size: 0.8rem;
   line-height: 1.3;
+}
+.search-kbd {
+  padding: 0 0.4rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  font: 500 0.75rem/1.4 var(--font-sans);
+  color: var(--color-meta);
 }
 </style>
