@@ -127,13 +127,10 @@ const errorMessage = computed(() => {
   >
     <template #body>
       <div class="min-h-full bg-bg text-space-50">
-        <div
+        <SheetHandle
           v-if="isPhone"
-          class="flex justify-center pt-2"
-          aria-hidden="true"
-        >
-          <span class="h-1 w-10 rounded-full bg-space-700" />
-        </div>
+          @close="emit('close')"
+        />
       <!--  <div class="flex items-center justify-between border-b border-border bg-surface px-6 py-4">-->
 
         <!--</div>-->
@@ -161,6 +158,7 @@ const errorMessage = computed(() => {
                   {{ data.name }}
                 </NuxtLink>
                 <UButton
+                  v-if="!isPhone"
                   icon="i-lucide-x"
                   variant="ghost"
                   color="primary"
