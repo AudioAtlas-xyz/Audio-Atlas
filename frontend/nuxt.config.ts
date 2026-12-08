@@ -1,5 +1,6 @@
 import { buildGenreSlugIndex } from './app/utils/genreSlug'
 import { NUXT_UI_ICONS } from './app/utils/nuxtUiIcons'
+import { SOCIAL_IMAGE } from './app/utils/socialImage'
 
 const productionBackendBaseUrl = 'https://api-audioatlas.azurewebsites.net'
 const localBackendBaseUrl = 'http://localhost:5000'
@@ -56,6 +57,18 @@ export default defineNuxtConfig({
 
   app: {
     head: {
+      // Every page's link preview uses the same picture unless a page sets
+      // its own. Genre and country pages used to have none at all.
+      meta: [
+        { property: 'og:image', content: SOCIAL_IMAGE.url },
+        { property: 'og:image:width', content: String(SOCIAL_IMAGE.width) },
+        { property: 'og:image:height', content: String(SOCIAL_IMAGE.height) },
+        { property: 'og:image:type', content: SOCIAL_IMAGE.type },
+        { property: 'og:image:alt', content: SOCIAL_IMAGE.alt },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: SOCIAL_IMAGE.url },
+        { name: 'twitter:image:alt', content: SOCIAL_IMAGE.alt }
+      ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },

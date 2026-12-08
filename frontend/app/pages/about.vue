@@ -4,10 +4,7 @@ useSeoMeta({
   description: 'Audio Atlas is a community-built, curator-reviewed map of the world\'s music genres, licensed under CC BY-NC-SA 4.0 to support cultural preservation.',
   ogTitle: 'About | Audio Atlas',
   ogDescription: 'Audio Atlas is a community-built, curator-reviewed map of the world\'s music genres, licensed under CC BY-NC-SA 4.0 to support cultural preservation.',
-  ogType: 'website',
-  ogImage: 'https://audioatlas.xyz/og-image.png',
-  twitterCard: 'summary_large_image',
-  twitterImage: 'https://audioatlas.xyz/og-image.png'
+  ogType: 'website'
 })
 </script>
 
