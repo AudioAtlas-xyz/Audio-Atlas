@@ -237,7 +237,7 @@ const submissionData = reactive ({
         <div :class="$style.buttonAlone">
           <UButton type="submit" style="background-color: var(--color-aurora)">
             Next: About
-            <UIcon name="i-heroicons-arrow-right-20-solid" />
+            <UIcon name="i-lucide-arrow-right" />
           </UButton>
         </div>
       </UForm>
@@ -280,7 +280,7 @@ const submissionData = reactive ({
             </UFormField>
 
             <UFormField>
-            <UCheckbox v-model="submissionData.IsSensitive" icon="ic:round-music-note" label="This genre may involve sacred or ceremonial traditions" name="IsSensitive" :ui="{base: 'rounded-full', indicator: 'rounded-full'}"/>
+            <UCheckbox v-model="submissionData.IsSensitive" label="This genre may involve sacred or ceremonial traditions" name="IsSensitive" :ui="{base: 'rounded-full', indicator: 'rounded-full'}"/>
               <h1> Check this if the genre has cultural or religious significance that should be noted for respectful representation. </h1>
             </UFormField>
 
@@ -291,13 +291,13 @@ const submissionData = reactive ({
           </div>
           <div :class="$style.buttonRow" style="color: var(--color-aurora)">
             <UButton @click="prevStep" style="background-color: var(--color-starlight)">
-              <UIcon name="i-heroicons-arrow-left-20-solid" />
+              <UIcon name="i-lucide-arrow-left" />
               Back
             </UButton>
 
             <UButton type="submit" style="background-color: var(--color-aurora)">
               Next: Connections
-              <UIcon name="i-heroicons-arrow-right-20-solid" />
+              <UIcon name="i-lucide-arrow-right" />
             </UButton>
           </div>
         </UForm>
@@ -356,7 +356,7 @@ const submissionData = reactive ({
 
           <div :class="$style.buttonRow">
             <UButton @click="prevStep" style="background-color: var(--color-starlight)">
-              <UIcon name="i-heroicons-arrow-left-20-solid" />
+              <UIcon name="i-lucide-arrow-left" />
               Back
             </UButton>
 
@@ -537,7 +537,7 @@ const submissionData = reactive ({
 
          <div :class="$style.buttonRow2" style="color: var(--color-aurora)">
             <UButton @click="prevStep" style="background-color: var(--color-starlight)">
-              <UIcon name="i-heroicons-arrow-left-20-solid" />
+              <UIcon name="i-lucide-arrow-left" />
               Back
             </UButton>
 
