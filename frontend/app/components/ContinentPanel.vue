@@ -115,13 +115,10 @@ onBeforeUnmount(() => {
   >
     <template #body>
       <div class="min-h-full bg-bg pb-20 text-space-50">
-        <div
+        <SheetHandle
           v-if="isPhone"
-          class="flex justify-center pt-2"
-          aria-hidden="true"
-        >
-          <span class="h-1 w-10 rounded-full bg-space-700" />
-        </div>
+          @close="emit('close')"
+        />
 
         <div class="space-y-6 p-6">
           <section class="space-y-3">
@@ -138,7 +135,8 @@ onBeforeUnmount(() => {
                 </NuxtLink>
               </div>
               <UButton
-                icon="i-heroicons-x-mark"
+                v-if="!isPhone"
+                icon="i-lucide-x"
                 variant="ghost"
                 color="primary"
                 :aria-label="`Close ${continent} panel`"
