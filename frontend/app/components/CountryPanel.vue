@@ -161,7 +161,7 @@ const errorMessage = computed(() => {
                   {{ data.name }}
                 </NuxtLink>
                 <UButton
-                  icon="i-heroicons-x-mark"
+                  icon="i-lucide-x"
                   variant="ghost"
                   color="primary"
                   aria-label="Close country panel"

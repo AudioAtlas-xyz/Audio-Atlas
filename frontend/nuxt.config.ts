@@ -1,4 +1,5 @@
 import { buildGenreSlugIndex } from './app/utils/genreSlug'
+import { NUXT_UI_ICONS } from './app/utils/nuxtUiIcons'
 
 const productionBackendBaseUrl = 'https://api-audioatlas.azurewebsites.net'
 const localBackendBaseUrl = 'http://localhost:5000'
@@ -77,6 +78,23 @@ export default defineNuxtConfig({
   ui: {
     experimental: {
       componentDetection: true
+    }
+  },
+
+  // Icons. The site is a static build with no server, so the icon module's
+  // default (fetch an icon from /api/_nuxt_icon the first time it is shown)
+  // got a 404 and drew nothing: every icon that appears only after a click
+  // (the menu's close button, the country panel, the player bar, the admin
+  // tools) was an empty square. Every icon the app names is bundled into the
+  // client instead, and nothing is fetched at run time. tests/icons.spec.ts
+  // fails if the app names an icon that no installed icon set has.
+  icon: {
+    provider: 'none',
+    fallbackToApi: false,
+    clientBundle: {
+      scan: true,
+      icons: NUXT_UI_ICONS,
+      sizeLimitKb: 128
     }
   },
 

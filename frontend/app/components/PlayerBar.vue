@@ -56,7 +56,7 @@ useHead({ bodyAttrs: { class: computed(() => (current.value ? 'has-player' : '')
           @click="next"
         />
         <UButton
-          icon="i-heroicons-x-mark"
+          icon="i-lucide-x"
           variant="ghost"
           color="neutral"
           size="sm"
