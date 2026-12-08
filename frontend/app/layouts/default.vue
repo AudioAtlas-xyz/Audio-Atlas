@@ -205,6 +205,10 @@ onMounted(async () => {
     <!-- Already position:fixed, so it overlays rather than adding page height —
          licence attribution stays visible on the globe without causing scroll. -->
     <Footer />
+
+    <!-- One player for the whole site; it survives route changes because the
+         layout does. Renders nothing until something is playing. -->
+    <PlayerBar />
   </div>
 </template>
 

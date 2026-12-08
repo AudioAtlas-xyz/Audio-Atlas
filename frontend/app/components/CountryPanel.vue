@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { countryPath, genrePath } from '~/utils/genreSlug'
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Country } from '~/types/country'
 import { useApi } from '@/composables/useApi'
 
@@ -58,46 +58,49 @@ watch(
  * changes so a song never keeps playing under another country's name.
  */
 const playable = computed(() => (data.value?.genres ?? []).filter(g => g.exampleSongYoutubeId))
-const playOrder = ref<string[]>([])
-const nowPlayingId = ref<string | null>(null)
-const playerSlot = ref<HTMLElement | null>(null)
 
-const nowPlaying = computed(() =>
-  playable.value.find(g => g.id === nowPlayingId.value) ?? null
-)
-
-const shuffle = (ids: string[]) => {
-  // Sort by a random key: no index arithmetic, and plenty for a handful of genres.
-  return ids
-    .map(id => ({ id, key: Math.random() }))
-    .sort((x, y) => x.key - y.key)
-    .map(x => x.id)
-}
+// Playback is site-wide (PlayerBar in the layout): it carries on when this
+// panel closes or another country is picked.
+const nowPlaying = useNowPlaying()
+const nowPlayingId = nowPlaying.currentId
 
 const play = (genreId?: string) => {
-  if (!playOrder.value.length) {
-    playOrder.value = shuffle(playable.value.map(g => g.id))
-  }
-  nowPlayingId.value = genreId ?? playOrder.value[0] ?? null
-  // Play buttons further down the list would otherwise start a player the
-  // visitor cannot see.
-  void nextTick(() => playerSlot.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
+  nowPlaying.play(playable.value, genreId ?? null, data.value?.name ?? null)
 }
 
-const playNext = () => {
-  const order = playOrder.value
-  if (!order.length) return
-  const i = order.indexOf(nowPlayingId.value ?? '')
-  nowPlayingId.value = order[(i + 1) % order.length] ?? null
-}
+watch(() => props.open, (open) => {
+  nowPlaying.panelOpen.value = open
+}, { immediate: true })
+onBeforeUnmount(() => {
+  nowPlaying.panelOpen.value = false
+})
 
-const stopPlaying = () => {
-  nowPlayingId.value = null
+/**
+ * The globe stays visible and live beside the panel (a sheet over the lower
+ * part of the screen on phones): no overlay, no focus trap, and clicking the
+ * globe picks another country instead of closing the panel. The site-wide
+ * player stays usable too. Escape and the close button still close it.
+ */
+const isPhone = ref(false)
+let phoneQuery: MediaQueryList | null = null
+const syncPhone = () => {
+  isPhone.value = phoneQuery?.matches === true
 }
+onMounted(() => {
+  phoneQuery = window.matchMedia('(max-width: 640px)')
+  syncPhone()
+  phoneQuery.addEventListener('change', syncPhone)
+})
+onBeforeUnmount(() => phoneQuery?.removeEventListener('change', syncPhone))
 
-watch(() => props.countryId, () => {
-  nowPlayingId.value = null
-  playOrder.value = []
+const onKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && props.open) emit('close')
+}
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
 })
 
 const errorMessage = computed(() => {
@@ -110,15 +113,27 @@ const errorMessage = computed(() => {
   <USlideover
     :open="open"
     :close="false"
+    :side="isPhone ? 'bottom' : 'right'"
+    :overlay="false"
+    :modal="false"
+    :dismissible="false"
     :ui="{
-      overlay: 'z-[120]',
-      content: 'z-[121] border-l border-border bg-bg text-space-50 shadow-2xl shadow-black/40',
+      content: isPhone
+        ? 'z-[121] max-h-[62dvh] rounded-t-2xl border-t border-border bg-bg text-space-50 shadow-2xl shadow-black/50'
+        : 'z-[121] border-l border-border bg-bg text-space-50 shadow-2xl shadow-black/40',
       body: 'p-0 bg-bg text-space-50'
     }"
     @update:open="(value) => !value && emit('close')"
   >
     <template #body>
       <div class="min-h-full bg-bg text-space-50">
+        <div
+          v-if="isPhone"
+          class="flex justify-center pt-2"
+          aria-hidden="true"
+        >
+          <span class="h-1 w-10 rounded-full bg-space-700" />
+        </div>
       <!--  <div class="flex items-center justify-between border-b border-border bg-surface px-6 py-4">-->
 
         <!--</div>-->
@@ -145,7 +160,13 @@ const errorMessage = computed(() => {
                 <NuxtLink :to="countryPageHref" class="text-3xl font-bold text-space-50 transition hover:text-aurora">
                   {{ data.name }}
                 </NuxtLink>
-                <UButton icon="i-heroicons-x-mark" variant="ghost" color="primary" @click="emit('close')" />
+                <UButton
+                  icon="i-heroicons-x-mark"
+                  variant="ghost"
+                  color="primary"
+                  aria-label="Close country panel"
+                  @click="emit('close')"
+                />
               </div>
               <div v-if="data.region || data.continent" class="flex flex-wrap gap-2">
                 <NuxtLink
@@ -171,23 +192,11 @@ const errorMessage = computed(() => {
                 {{ data.description || 'No description has been added for this country yet.' }}
               </p>
 
-              <div
-                v-if="playable.length"
-                ref="playerSlot"
-                class="scroll-mt-6"
-              >
-                <QuickPlayer
-                  v-if="nowPlaying"
-                  :genre="nowPlaying"
-                  :can-skip="playable.length > 1"
-                  @next="playNext"
-                  @close="stopPlaying"
-                />
+              <div v-if="playable.length">
                 <UButton
-                  v-else
                   icon="i-lucide-play"
-                  color="secondary"
-                  class="bg-aurora text-bg"
+                  color="primary"
+                  class="text-on-aurora"
                   @click="play()"
                 >
                   Listen to {{ data.name }}
@@ -236,7 +245,7 @@ const errorMessage = computed(() => {
                   />
                   <NuxtLink
                     :to="genrePath(genre)"
-                    class="block transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-soft hover:shadow-[0_0_15px_color-mix(in srgb, var(--color-accent-soft) 15%, transparent)]"
+                    class="block transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-soft"
                   >
                     <!-- Hover keeps light text: teal on the dim-teal hover background
                          is 3.95:1, below AA. space-50 on the same background is 5.71:1. -->
