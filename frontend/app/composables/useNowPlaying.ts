@@ -22,6 +22,7 @@ export const useNowPlaying = () => {
 
   const current = computed(() => queue.value.find(g => g.id === currentId.value) ?? null)
 
+  // A playlist order, not anything security-sensitive: Math.random is fine.
   const shuffle = <T>(items: T[]) => items
     .map(item => ({ item, key: Math.random() }))
     .sort((a, b) => a.key - b.key)
@@ -34,7 +35,8 @@ export const useNowPlaying = () => {
   const play = (genres: PlayableGenre[], genreId: string | null, from: string | null) => {
     const playable = genres.filter(g => g.exampleSongYoutubeId)
     if (!playable.length) return
-    const first = playable.find(g => g.id === genreId) ?? shuffle(playable)[0]!
+    const first = playable.find(g => g.id === genreId) ?? shuffle(playable)[0]
+    if (!first) return
     queue.value = [first, ...shuffle(playable.filter(g => g.id !== first.id))]
     currentId.value = first.id
     source.value = from
@@ -44,7 +46,8 @@ export const useNowPlaying = () => {
     const list = queue.value
     if (list.length < 2) return
     const i = list.findIndex(g => g.id === currentId.value)
-    currentId.value = list[(i + 1) % list.length]!.id
+    const following = list[(i + 1) % list.length]
+    if (following) currentId.value = following.id
   }
 
   const stop = () => {

@@ -96,8 +96,12 @@ onBeforeUnmount(() => phoneQuery?.removeEventListener('change', syncPhone))
 const onKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape' && props.open) emit('close')
 }
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+})
 
 const errorMessage = computed(() => {
   if (!error.value) return ''
