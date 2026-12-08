@@ -287,7 +287,17 @@ onMounted(async () => {
     emit('country-click', country)
   }
 
+  // Size the canvas to its container now. globe.gl's own default size is the
+  // window size at the moment its module first loaded, so a globe created
+  // later (coming back to the home page after the window was resized or moved
+  // to a bigger screen) would otherwise keep the old, smaller size, and the
+  // resize observer below sees no change to correct.
+  lastWidth = globeDiv.value.clientWidth || window.innerWidth
+  lastHeight = globeDiv.value.clientHeight || window.innerHeight
+
   globeInstance = Globe()(globeDiv.value)
+    .width(lastWidth)
+    .height(lastHeight)
     .backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(false)
     .lineHoverPrecision(0)
@@ -350,10 +360,6 @@ onMounted(async () => {
   globeMaterial.specular = new THREE.Color('#000000')
   globeMaterial.shininess = 0
   globeMaterial.needsUpdate = true
-
-  // Track initial size
-  lastWidth = globeDiv.value.clientWidth
-  lastHeight = globeDiv.value.clientHeight
 
   // Only resize when dimensions actually changed to avoid infinite loops.
   // ResizeObserver fires when we call .width()/.height(), so without
