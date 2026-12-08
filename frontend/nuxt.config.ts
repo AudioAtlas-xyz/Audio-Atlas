@@ -71,6 +71,15 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Nuxt UI otherwise generates the styles of every one of its components
+  // (about 200 KB of CSS before compression). With detection on, only the
+  // components the app actually uses are included.
+  ui: {
+    experimental: {
+      componentDetection: true
+    }
+  },
+
   site: {
     url: 'https://audioatlas.xyz',
     name: 'Audio Atlas',

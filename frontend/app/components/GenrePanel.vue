@@ -39,7 +39,7 @@ const { relatedCount, contributorCount, instrumentCount } = defineProps<{
   position: relative;
   text-align: left;
   font-size: 2.975rem;
-  color: #e4e8f5;
+  color: var(--color-ink);
   font-family: 'Space Grotesk';
 }
 
@@ -49,7 +49,7 @@ const { relatedCount, contributorCount, instrumentCount } = defineProps<{
   right: 27.3rem;
   left: 0rem;
   border-radius: 4px;
-  border: 1px solid #1c2038;
+  border: 1px solid var(--color-border);
   box-sizing: border-box;
   height: 5rem;
   overflow: hidden;
@@ -63,8 +63,8 @@ const { relatedCount, contributorCount, instrumentCount } = defineProps<{
 .prosecard {
   height: 6.25rem;
   width: 12rem;
-  background-color: #0d0f1a;
-  border: 1px solid #1c2038;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -91,6 +91,6 @@ const { relatedCount, contributorCount, instrumentCount } = defineProps<{
   font-size: 0.75rem;
   line-height: 1.25rem;
   font-family: Space_Grotesk;
-  color: #7a84a8;
+  color: var(--color-meta);
 }
 </style>

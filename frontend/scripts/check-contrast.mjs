@@ -183,13 +183,47 @@ function bgsAt(spans, src, index) {
   return backgroundsForVariant(span.body, variantPrefixAt(src, index))
 }
 
+/**
+ * `on-<name>` tokens are text colours made for one background, the
+ * `--color-<name>` token (`--color-on-aurora` sits on `--color-aurora`).
+ * They are checked against that background only, wherever they are used.
+ */
+function pairedBackground(name) {
+  if (!name.startsWith('on-')) return null
+  const bg = name.slice(3)
+  const value = tokens.get(bg)
+  return value ? [{ name: bg, value }] : null
+}
+
+/**
+ * A CSS rule that sets its own token background next to its text colour
+ * (`.cta { background: var(--color-aurora); color: var(--color-bg) }`) is
+ * checked against that background, as class pairings are above.
+ */
+function ruleBackground(src, index) {
+  const open = src.lastIndexOf('{', index)
+  const close = src.indexOf('}', index)
+  if (open === -1 || close === -1 || src.lastIndexOf('}', index) > open) return null
+  const rule = src.slice(open, close)
+  const m = rule.match(/(?<![\w-])background(?:-color)?\s*:\s*var\(--color-([\w-]+)\)/)
+  const value = m && tokens.get(m[1])
+  return value ? [{ name: m[1], value }] : null
+}
+
+/** `color: var(--color-x)` in a <style> block or a style binding. */
+const cssColorVarPattern = /(?<![\w-])color\s*:\s*var\(--color-([\w-]+)\)/g
+
 for (const file of walk(SCAN_DIR)) {
   const src = readFileSync(file, 'utf8')
   const spans = spansFor(src)
   for (const m of src.matchAll(arbitraryPattern)) record(m[1], file, null, bgsAt(spans, src, m.index))
   for (const m of src.matchAll(tokenPattern)) {
     const value = tokens.get(m[1])
-    if (value) record(value, file, m[1], bgsAt(spans, src, m.index))
+    if (value) record(value, file, m[1], pairedBackground(m[1]) ?? bgsAt(spans, src, m.index))
+  }
+  for (const m of src.matchAll(cssColorVarPattern)) {
+    const value = tokens.get(m[1])
+    if (value) record(value, file, m[1], pairedBackground(m[1]) ?? ruleBackground(src, m.index) ?? surfaces)
   }
 }
 

@@ -296,9 +296,9 @@ const finish = async () => {
   min-height: 280px;
   padding: 2rem;
   border-radius: 18px;
-  background: #050816;
+  background: var(--color-bg);
   border: 1px solid rgba(120, 150, 255, 0.18);
-  color: #eef2ff;
+  color: var(--color-ink);
 }
 
 .close {
@@ -307,7 +307,7 @@ const finish = async () => {
   right: 1rem;
   background: none;
   border: none;
-  color: #fff;
+  color: var(--color-white);
   cursor: pointer;
 }
 
@@ -317,7 +317,7 @@ const finish = async () => {
   border-radius: 8px;
   border: 1px solid rgba(117, 137, 230, 0.45);
   background: transparent;
-  color: #eef2ff;
+  color: var(--color-ink);
 }
 
 .status-wrapper {
@@ -333,18 +333,18 @@ const finish = async () => {
 }
 
 .status.success {
-  color: #44f0c4;
+  color: var(--color-aurora);
 }
 
 .status.error {
-  color: #ff6b6b;
+  color: var(--color-danger);
 }
 
 .spinner {
   width: 12px;
   height: 12px;
   border: 2px solid rgba(255,255,255,0.2);
-  border-top: 2px solid #44f0c4;
+  border-top: 2px solid var(--color-aurora);
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
 }
@@ -365,19 +365,19 @@ const finish = async () => {
 }
 
 .checkbox-row input {
-  accent-color: #44f0c4;
+  accent-color: var(--color-aurora);
   cursor: pointer;
 }
 
 .hint {
   font-size: 0.7rem;
-  color: #aaa;
+  color: var(--color-label);
   margin-top: 0.5rem;
 }
 
 .error-message {
   font-size: 0.78rem;
-  color: #ff6b6b;
+  color: var(--color-danger);
   margin-top: 0.75rem;
 }
 
@@ -388,7 +388,7 @@ const finish = async () => {
 }
 
 .link-green {
-  color: #44f0c4;
+  color: var(--color-aurora);
   text-decoration: none;
   font-weight: 500;
   cursor: pointer;

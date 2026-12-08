@@ -16,7 +16,7 @@
   text-align: left;
   gap: 4px;
   font-size: 26px;
-  color: #e4e8f5;
+  color: var(--color-ink);
   font-family: 'Space Grotesk';
 }
 
@@ -30,7 +30,7 @@
   font-size: 13px;
   line-height: 175%;
   font-weight: 300;
-  color: #7a84a8;
+  color: var(--color-meta);
   display: inline-block;
 }
 

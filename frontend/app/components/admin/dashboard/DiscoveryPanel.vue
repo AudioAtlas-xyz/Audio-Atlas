@@ -15,13 +15,13 @@ defineProps<{
 
     <div class="grid gap-5 lg:grid-cols-2">
       <!-- Zero-result searches — demand worklist, prominent -->
-      <div class="rounded-md border border-[#5a1a5c] bg-[#0d080e] p-5 space-y-4">
+      <div class="rounded-md border border-disputed-border bg-disputed-bg p-5 space-y-4">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#e060d8]">Zero-result searches</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-disputed">Zero-result searches</p>
             <p class="mt-1 text-[11px] text-meta">Demand worklist — these feed the content roadmap</p>
           </div>
-          <UIcon name="i-lucide-search-x" class="mt-0.5 h-4 w-4 shrink-0 text-[#e060d8]" aria-hidden="true" />
+          <UIcon name="i-lucide-search-x" class="mt-0.5 h-4 w-4 shrink-0 text-disputed" aria-hidden="true" />
         </div>
 
         <template v-if="data.zeroResultSearches.length">
@@ -37,7 +37,7 @@ defineProps<{
               <span class="w-5 shrink-0 font-mono text-[11px] text-meta">{{ i + 1 }}</span>
               <span class="flex-1 text-sm text-space-50">{{ term.term }}</span>
               <span
-                class="font-mono text-xs text-[#e060d8]"
+                class="font-mono text-xs text-disputed"
                 :aria-label="`searched ${term.frequency} times`"
               >×{{ term.frequency.toLocaleString() }}</span>
             </li>

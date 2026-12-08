@@ -137,12 +137,12 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
       rgba(201, 75, 91, 0.08),
       transparent
     ),
-    #050816;
+    var(--color-bg);
 
   border: 1px solid rgba(201, 75, 91, 0.25);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
 
-  color: #eef2ff;
+  color: var(--color-ink);
   text-align: center;
 
   display: flex;
@@ -159,7 +159,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 
   background: none;
   border: none;
-  color: #7aaeb8;
+  color: var(--color-accent-soft);
   font-size: 1.2rem;
   cursor: pointer;
 }
@@ -174,14 +174,14 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
   height: 48px;
   margin: 0 auto;
 
-  border: 2px solid #ff6b6b;
+  border: 2px solid var(--color-danger);
   border-radius: 50%;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  color: #ff6b6b;
+  color: var(--color-danger);
   font-size: 1.6rem;
   font-weight: bold;
 
@@ -196,7 +196,7 @@ h2 {
 
 .body {
   margin: 0;
-  color: #9aa3b8;
+  color: var(--color-label);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -212,11 +212,11 @@ h2 {
 .phrase-label {
   margin: 0;
   font-size: 0.85rem;
-  color: #9aa3b8;
+  color: var(--color-label);
 }
 
 .phrase-label strong {
-  color: #dffaff;
+  color: var(--color-ink);
 }
 
 .phrase-input {
@@ -225,7 +225,7 @@ h2 {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(201, 75, 91, 0.3);
-  color: #dffaff;
+  color: var(--color-ink);
   font-size: 0.9rem;
   box-sizing: border-box;
 }
@@ -262,7 +262,7 @@ h2 {
 .cancel {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(141, 219, 230, 0.2);
-  color: #dffaff;
+  color: var(--color-ink);
 }
 
 .cancel:hover:not(:disabled) {
@@ -270,9 +270,9 @@ h2 {
 }
 
 .continue {
-  background: #c94b5b;
+  background: var(--color-danger-strong);
   border: none;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .continue:hover:not(:disabled) {

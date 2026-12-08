@@ -361,7 +361,7 @@ const breadcrumbItems = [
                 </p>
                 <span
                   v-if="data.pipeline.sensitivityHolds > 0"
-                  class="mb-0.5 font-mono text-xs text-[#e060d8]"
+                  class="mb-0.5 font-mono text-xs text-disputed"
                   :aria-label="`${data.pipeline.sensitivityHolds} sensitivity holds`"
                 >
                   +{{ data.pipeline.sensitivityHolds }} holds

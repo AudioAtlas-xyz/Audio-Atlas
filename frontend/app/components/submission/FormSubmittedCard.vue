@@ -23,7 +23,7 @@ defineEmits<{ (e: 'submit-another'): void }>()
         <UButton
           block
           class="justify-center"
-          style="background: transparent; border: 1px solid rgba(141, 219, 230, 0.25); color: #8ddbe6;"
+          style="background: transparent; border: 1px solid rgba(141, 219, 230, 0.25); color: var(--color-accent-soft);"
         >
           Continue exploring
         </UButton>
@@ -31,7 +31,7 @@ defineEmits<{ (e: 'submit-another'): void }>()
       <UButton
         block
         class="justify-center"
-        style="background-color: #3DE8C8; color: #02070a; font-weight: 600;"
+        style="background-color: var(--color-aurora); color: var(--color-on-aurora); font-weight: 600;"
         @click="$emit('submit-another')"
       >
         Submit another genre
@@ -46,8 +46,8 @@ defineEmits<{ (e: 'submit-another'): void }>()
   margin: 8rem auto 4rem;
   padding: 2.5rem 2rem;
   border-radius: 6px;
-  background-color: #0d0f1a;
-  border: 1px solid #1c2038;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@ defineEmits<{ (e: 'submit-another'): void }>()
   height: 52px;
   border-radius: 50%;
   background-color: rgba(61, 232, 200, 0.08);
-  border: 1px solid #3de8c8;
+  border: 1px solid var(--color-aurora);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -71,7 +71,7 @@ defineEmits<{ (e: 'submit-another'): void }>()
 
 .check {
   font-size: 24px;
-  color: #3de8c8;
+  color: var(--color-aurora);
   line-height: 1;
 }
 
@@ -79,7 +79,7 @@ defineEmits<{ (e: 'submit-another'): void }>()
   margin: 0;
   font-size: 18px;
   font-weight: 500;
-  color: #e4e8f5;
+  color: var(--color-ink);
   line-height: 1.4;
 }
 
@@ -88,7 +88,7 @@ defineEmits<{ (e: 'submit-another'): void }>()
   font-size: 13px;
   font-weight: 300;
   line-height: 1.75;
-  color: #7a84a8;
+  color: var(--color-meta);
 }
 
 .actions {

@@ -9,6 +9,7 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:colours": "node scripts/check-raw-colours.mjs",
     "typecheck": "nuxt typecheck",
     "test": "vitest run"
   },

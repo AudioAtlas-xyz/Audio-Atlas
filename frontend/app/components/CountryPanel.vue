@@ -167,7 +167,7 @@ const errorMessage = computed(() => {
                   </UBadge>
                 </NuxtLink>
               </div>
-              <p class="text-sm leading-6 text-[#b9c6df]">
+              <p class="text-sm leading-6 text-label">
                 {{ data.description || 'No description has been added for this country yet.' }}
               </p>
 
@@ -202,7 +202,7 @@ const errorMessage = computed(() => {
                 <h4 class="text-lg font-semibold text-space-50">
                   Genres
                 </h4>
-                <span class="text-xs text-[#7f8aa8]">
+                <span class="text-xs text-meta">
                   {{ data.genres?.length ?? 0 }} total
                 </span>
               </div>
@@ -236,7 +236,7 @@ const errorMessage = computed(() => {
                   />
                   <NuxtLink
                     :to="genrePath(genre)"
-                    class="block transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8ddbe6] hover:shadow-[0_0_15px_rgba(141,219,230,0.15)]"
+                    class="block transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-soft hover:shadow-[0_0_15px_rgba(141,219,230,0.15)]"
                   >
                     <!-- Hover keeps light text: teal on the dim-teal hover background
                          is 3.95:1, below AA. space-50 on the same background is 5.71:1. -->
@@ -247,7 +247,7 @@ const errorMessage = computed(() => {
                         </h5>
                         <p
                           v-if="genre.description"
-                          class="text-sm leading-6 text-[#b9c6df]"
+                          class="text-sm leading-6 text-label"
                         >
                           {{ genre.description }}
                         </p>

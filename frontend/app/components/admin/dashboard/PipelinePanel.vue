@@ -157,12 +157,12 @@ const oldestAgeFormatted = computed(() => {
     <!-- Sensitivity holds callout -->
     <div
       v-if="data.sensitivityHolds > 0"
-      class="flex items-start gap-3 rounded-md border border-[#5c2070] bg-[#110810] p-4"
+      class="flex items-start gap-3 rounded-md border border-nebula-dim bg-disputed-bg p-4"
       role="alert"
     >
-      <UIcon name="i-lucide-shield-alert" class="mt-0.5 h-4 w-4 shrink-0 text-[#e060d8]" aria-hidden="true" />
+      <UIcon name="i-lucide-shield-alert" class="mt-0.5 h-4 w-4 shrink-0 text-disputed" aria-hidden="true" />
       <div>
-        <p class="text-sm font-medium text-[#e060d8]">
+        <p class="text-sm font-medium text-disputed">
           {{ data.sensitivityHolds }} sensitivity {{ data.sensitivityHolds === 1 ? 'hold' : 'holds' }}
         </p>
         <p class="mt-0.5 text-xs text-meta">

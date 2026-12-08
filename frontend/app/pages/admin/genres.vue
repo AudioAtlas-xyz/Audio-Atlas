@@ -454,10 +454,10 @@ const breadcrumbItems = [
                   </td>
                   <td class="px-4 py-3 text-[12px] text-meta">
                     {{ row.countryNames.slice(0, 3).join(', ') }}{{ row.countryNames.length > 3 ? ` +${row.countryNames.length - 3}` : '' }}
-                    <span v-if="row.countryNames.length === 0" class="text-[#ff6b6b]">none</span>
+                    <span v-if="row.countryNames.length === 0" class="text-danger">none</span>
                   </td>
                   <td class="px-4 py-3 text-[12px]">
-                    <span :class="row.hasDescription ? 'text-[#3de8c8]' : 'text-[#ff6b6b]'">
+                    <span :class="row.hasDescription ? 'text-aurora' : 'text-danger'">
                       {{ row.hasDescription ? '✓' : '✗' }}
                     </span>
                   </td>
@@ -465,8 +465,8 @@ const breadcrumbItems = [
                     <span
                       class="rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]"
                       :class="row.isArchived
-                        ? 'border-[#7a84a8] text-meta'
-                        : 'border-[#3de8c8] text-[#3de8c8]'"
+                        ? 'border-meta text-meta'
+                        : 'border-aurora text-aurora'"
                     >
                       {{ row.isArchived ? 'archived' : 'active' }}
                     </span>
@@ -478,7 +478,7 @@ const breadcrumbItems = [
 
                 <!-- Expand panel -->
                 <tr v-if="expandedId === row.id" :key="`${row.id}-panel`">
-                  <td colspan="5" class="border-t border-border bg-[#0a0c18] p-0">
+                  <td colspan="5" class="border-t border-border bg-bg p-0">
 
                     <!-- Loading -->
                     <div v-if="detailLoading" class="flex items-center gap-3 px-6 py-6 text-sm text-meta">
@@ -488,7 +488,7 @@ const breadcrumbItems = [
 
                     <!-- Detail error -->
                     <div v-else-if="detailError" class="px-6 py-6">
-                      <p class="text-sm text-[#ff6b6b]">{{ detailError }}</p>
+                      <p class="text-sm text-danger">{{ detailError }}</p>
                     </div>
 
                     <!-- Edit form -->
@@ -691,13 +691,13 @@ const breadcrumbItems = [
 
                       <!-- Save feedback -->
                       <div v-if="saveError" class="mt-4">
-                        <p class="text-sm text-[#ff6b6b]">{{ saveError }}</p>
+                        <p class="text-sm text-danger">{{ saveError }}</p>
                       </div>
                       <div v-if="saveSuccess" class="mt-4">
-                        <p class="text-sm text-[#3de8c8]">Saved.</p>
+                        <p class="text-sm text-aurora">Saved.</p>
                       </div>
                       <div v-if="actionError" class="mt-4">
-                        <p class="text-sm text-[#ff6b6b]">{{ actionError }}</p>
+                        <p class="text-sm text-danger">{{ actionError }}</p>
                       </div>
 
                       <!-- Action bar -->
@@ -760,7 +760,7 @@ const breadcrumbItems = [
                               </UButton>
                             </template>
                             <template v-else>
-                              <span class="text-xs text-[#ff6b6b]">Permanently delete?</span>
+                              <span class="text-xs text-danger">Permanently delete?</span>
                               <UButton
                                 color="error"
                                 :loading="actionLoading"

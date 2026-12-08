@@ -59,7 +59,7 @@ const form = useTemplateRef('form' )
       <div :class="$style.extraText">Genres with a similar sound, feel, or cultural context.</div>
 
       <UFormField label="SOURCES">
-        <UInput placeholder="https://..." style="color: #7a84a8" class="w-full"/>
+        <UInput placeholder="https://..." style="color: var(--color-meta)" class="w-full"/>
       </UFormField>
       <div :class="$style.extraText">Wikipedia, academic papers, news articles, documentaries - anything that supports your submission. </div>
 
@@ -76,18 +76,18 @@ const form = useTemplateRef('form' )
   width: 50%;
   height: 37.5rem;
   border-radius: 6px;
-  background-color: #0d0f1a;
-  border: 1px solid #1c2038;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-sizing: border-box;
   overflow: hidden;
   text-align: left;
   font-size: 0.75rem;
-  color: #7a84a8;
+  color: var(--color-meta);
   font-family: Space_Grotesk;
   margin: 2rem auto 0 auto;
 }
 h1 {
-  color: #7a84a8;
+  color: var(--color-meta);
 }
 .connections {
   width: 4.813rem;
@@ -95,7 +95,7 @@ h1 {
   font-size: 1.25rem;
   font-weight: 500;
   font-family: 'Space Grotesk';
-  color: #e4e8f5;
+  color: var(--color-ink);
   text-align: left;
   display: inline-block;
 }
@@ -113,7 +113,7 @@ position: relative;
 font-size: 12px;
 line-height: 16px;
 font-family: 'Space Grotesk';
-color: #252c48;
+color: var(--color-meta);
 text-align: left;
 display: inline-block;
 }
@@ -126,7 +126,7 @@ align-items: center;
 justify-content: flex-start;
 text-align: left;
 font-size: 10.1px;
-color: #3de8c8;
+color: var(--color-aurora);
 font-family: 'Space Mono';
 }
 
@@ -136,7 +136,7 @@ font-size: 10.1px;
 letter-spacing: 0.61px;
 line-height: 16.13px;
 font-family: 'Space Mono';
-color: #3de8c8;
+color: var(--color-aurora);
 text-align: left;
 }
 </style>

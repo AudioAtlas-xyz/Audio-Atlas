@@ -107,11 +107,11 @@ onUnmounted(() => {
   padding: 2rem;
 
   border-radius: 18px;
-  background: #050816;
+  background: var(--color-bg);
   border: 1px solid rgba(120, 150, 255, 0.18);
 
   text-align: center;
-  color: #eef2ff;
+  color: var(--color-ink);
 
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 
@@ -126,7 +126,7 @@ onUnmounted(() => {
 
   background: transparent;
   border: none;
-  color: #eef2ff;
+  color: var(--color-ink);
 
   font-size: 1.2rem;
   cursor: pointer;
@@ -138,10 +138,10 @@ onUnmounted(() => {
   height: 54px;
   margin: 0 auto 1rem;
 
-  border: 2px solid #44f0c4;
+  border: 2px solid var(--color-aurora);
   border-radius: 50%;
 
-  color: #44f0c4;
+  color: var(--color-aurora);
 
   display: flex;
   align-items: center;
@@ -164,7 +164,7 @@ h2 {
 /* Subtitle */
 p {
   margin: 0;
-  color: #6b7395;
+  color: var(--color-meta);
 }
 
 /* Animations */

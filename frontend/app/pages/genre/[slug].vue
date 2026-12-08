@@ -242,7 +242,7 @@ const suggestHref = computed(() =>
               <UButton
                 block
                 class="justify-center gap-2 font-semibold"
-                style="background-color: #3de8c8; color: #02070a; border: none;"
+                style="background-color: var(--color-aurora); color: var(--color-on-aurora); border: none;"
               >
                 <UIcon
                   name="i-lucide-pencil"
