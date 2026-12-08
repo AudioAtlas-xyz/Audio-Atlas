@@ -42,11 +42,11 @@ const HeroStub = defineComponent({
   }
 })
 
-const GenreCardStub = defineComponent({
-  name: 'CountryGenreCard',
-  props: ['genre'],
-  setup(props: any) {
-    return () => h('div', { 'data-test': 'genre-card' }, props.genre?.name ?? '')
+const GenreListStub = defineComponent({
+  name: 'CountryGenreList',
+  props: { genres: { type: Array as () => Array<{ name: string }>, default: () => [] }, countryName: { type: String, default: '' } },
+  setup(props) {
+    return () => h('div', {}, props.genres.map(g => h('div', { 'data-test': 'genre-card' }, g.name)))
   }
 })
 
@@ -90,7 +90,7 @@ async function renderPage() {
         UAlert: AlertStub,
         USkeleton: SkeletonStub,
         CountryHeroSection: HeroStub,
-        CountryGenreCard: GenreCardStub,
+        CountryGenreList: GenreListStub,
         CountryContributorsCard: ContributorsCardStub
       }
     }
