@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useAsyncData, useApi, createError, navigateTo } from '#imports'
 import { useContentPageSeo } from '~/composables/useContentPageSeo'
+import { useNowPlaying } from '~/composables/useNowPlaying'
 import { useSlugResolver } from '~/composables/useSlugResolver'
 import { countryPath } from '~/utils/genreSlug'
 import { geographyTrail } from '~/utils/geography'
@@ -62,6 +63,18 @@ const notFound = computed(() => !pending.value && !error.value && !country.value
 const genres = computed(() => country.value?.genres ?? [])
 const contributors = computed(() => country.value?.contributors ?? [])
 const genreCount = computed(() => genres.value.length)
+
+/**
+ * One-click listening, the same as the globe's country panel: "Listen" starts
+ * a random genre that has an example song and queues the rest in shuffled
+ * order. Playback is site-wide (PlayerBar in the layout), so it carries on
+ * when the visitor opens a genre page or goes back to the globe.
+ */
+const playable = computed(() => genres.value.filter(g => g.exampleSongYoutubeId))
+const nowPlaying = useNowPlaying()
+const listen = () => {
+  nowPlaying.play(playable.value, null, country.value?.name ?? null)
+}
 
 /**
  * Breadcrumbs: Explore > continent > region > country, each one a link.
@@ -163,7 +176,18 @@ useContentPageSeo(() => {
           :country-name="country.name"
           :description="pageDescription"
           :bread-crumb-items="breadcrumbItems"
-        />
+        >
+          <div v-if="playable.length">
+            <UButton
+              icon="i-lucide-play"
+              color="primary"
+              class="text-on-aurora"
+              @click="listen"
+            >
+              Listen to {{ country.name }}
+            </UButton>
+          </div>
+        </CountryHeroSection>
 
         <!-- ERROR -->
         <UAlert
