@@ -11,10 +11,7 @@ useSeoMeta({
   description: 'Spin an interactive globe to explore music genres by country. Discover the origins, connections and cultural context of hundreds of genres worldwide.',
   ogTitle: 'Audio Atlas — A living map of the world\'s music',
   ogDescription: 'Spin an interactive globe to explore music genres by country. Discover the origins, connections and cultural context of hundreds of genres worldwide.',
-  ogType: 'website',
-  ogImage: 'https://audioatlas.xyz/og-image.png',
-  twitterCard: 'summary_large_image',
-  twitterImage: 'https://audioatlas.xyz/og-image.png'
+  ogType: 'website'
 })
 
 // The title already leads with the brand, so skip the " | Audio Atlas" suffix.

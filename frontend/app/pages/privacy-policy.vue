@@ -4,10 +4,7 @@ useSeoMeta({
   description: 'Read the Audio Atlas privacy policy — how we collect, use and protect your data when you use the site or sign in with Google or GitHub.',
   ogTitle: 'Privacy Policy | Audio Atlas',
   ogDescription: 'Read the Audio Atlas privacy policy — how we collect, use and protect your data when you use the site or sign in with Google or GitHub.',
-  ogType: 'website',
-  ogImage: 'https://audioatlas.xyz/og-image.png',
-  twitterCard: 'summary_large_image',
-  twitterImage: 'https://audioatlas.xyz/og-image.png'
+  ogType: 'website'
 })
 </script>
 
