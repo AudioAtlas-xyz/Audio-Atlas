@@ -187,9 +187,7 @@ function startExploring() {
   overflow: hidden;
   pointer-events: auto;
 
-  background:
-    radial-gradient(circle at 50% 12%, rgba(98, 194, 210, 0.2), transparent 34rem),
-    linear-gradient(180deg, var(--color-shell) 0%, var(--color-sacred-bg) 100%);
+  background: var(--color-bg);
 }
 
 .globe-fallback {
@@ -224,18 +222,17 @@ function startExploring() {
   gap: 0.4rem;
   align-items: center;
   padding: 0.4rem 0.75rem;
-  border: 1px solid rgba(141, 219, 230, 0.28);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 28%, transparent);
   border-radius: 999px;
-  background: rgba(2, 7, 10, 0.62);
+  background: var(--color-surface);
   color: var(--color-label);
   font-size: 0.75rem;
   cursor: pointer;
-  backdrop-filter: blur(6px);
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .how-it-works:hover {
-  border-color: rgba(141, 219, 230, 0.6);
+  border-color: color-mix(in srgb, var(--color-accent-soft) 60%, transparent);
   color: var(--color-ink);
 }
 

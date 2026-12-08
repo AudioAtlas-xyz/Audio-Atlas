@@ -77,10 +77,9 @@ const emit = defineEmits<{ (e: 'dismiss'): void }>()
   bottom: 6rem;
   width: min(22rem, calc(100vw - 2rem));
   padding: 1.25rem 1.25rem 1.1rem;
-  border: 1px solid rgba(141, 219, 230, 0.22);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 22%, transparent);
   border-radius: 14px;
-  background: rgba(13, 15, 26, 0.88);
-  backdrop-filter: blur(8px);
+  background: var(--color-surface);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
   animation: card-in 0.5s ease 1.2s both;
 }
@@ -118,10 +117,11 @@ const emit = defineEmits<{ (e: 'dismiss'): void }>()
 
 .title {
   margin: 0 1.5rem 0.2rem 0;
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
   line-height: 1.2;
-  color: var(--color-aurora);
+  color: var(--color-ink);
 }
 
 .tagline {

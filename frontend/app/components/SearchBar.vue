@@ -239,14 +239,13 @@ watch(searchTerm, (value) => {
 
   padding: 0.5rem;
   border-radius: 14px;
-  border: 1px solid rgba(141, 219, 230, 0.18);
-  background: rgba(4, 18, 22, 0.96);
-  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 18%, transparent);
+  background: var(--color-surface);
 }
 
 .search-section-label {
   margin: 0.25rem 0.5rem;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -275,7 +274,7 @@ watch(searchTerm, (value) => {
 }
 
 .search-result span {
-  color: rgba(221, 245, 248, 0.75);
+  color: color-mix(in srgb, var(--color-accent-soft) 75%, transparent);
   font-size: 0.8rem;
   line-height: 1.3;
 }

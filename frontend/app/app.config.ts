@@ -1,29 +1,34 @@
 export default defineAppConfig({
   ui: {
-    primary: 'aurora', // maps to aurora teal (#3de8c8)
-    gray: 'space', // custom gray scale (defined in app/assets/css/main.css)
+    // Nuxt UI 4 reads these from ui.colors (the old ui.primary / ui.gray keys
+    // were ignored, so its components rendered in the library's green).
+    // Both scales are defined in full, 50 to 950, in app/assets/css/main.css.
+    colors: {
+      primary: 'aurora',
+      neutral: 'space'
+    },
 
     button: {
       slots: {
-        base: 'font-body tracking-wide rounded-sm', // --r-sm = 3px
+        base: 'font-body font-medium rounded-md'
       },
     },
 
     input: {
       slots: {
-        base: 'font-body font-light rounded-sm',
+        base: 'font-body rounded-md',
       },
     },
 
     badge: {
       slots: {
-        base: 'rounded-none', // AudioAtlas tags are square
+        base: 'rounded-full'
       },
     },
 
     card: {
       slots: {
-        root: 'rounded-md overflow-hidden bg-surface-2 ring-1 ring-border', // --r-md = 6px
+        root: 'rounded-md overflow-hidden bg-surface-2 ring-1 ring-border', 
       },
     },
 
@@ -35,7 +40,7 @@ export default defineAppConfig({
 
     breadcrumb: {
       slots: {
-        link: 'font-mono text-[0.62rem] tracking-wider',
+        link: 'text-xs',
       },
     },
   },

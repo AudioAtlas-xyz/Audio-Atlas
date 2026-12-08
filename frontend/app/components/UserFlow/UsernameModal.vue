@@ -284,7 +284,6 @@ const finish = async () => {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -297,7 +296,7 @@ const finish = async () => {
   padding: 2rem;
   border-radius: 18px;
   background: var(--color-bg);
-  border: 1px solid rgba(120, 150, 255, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-starlight) 18%, transparent);
   color: var(--color-ink);
 }
 
@@ -315,7 +314,7 @@ const finish = async () => {
   width: 100%;
   padding: 0.85rem;
   border-radius: 8px;
-  border: 1px solid rgba(117, 137, 230, 0.45);
+  border: 1px solid color-mix(in srgb, var(--color-starlight) 45%, transparent);
   background: transparent;
   color: var(--color-ink);
 }

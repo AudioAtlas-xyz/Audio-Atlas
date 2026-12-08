@@ -2,58 +2,71 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --font-sans: "Space Grotesk", sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Space Grotesk", sans-serif;
-  --font-mono: "Space Mono", monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist", ui-sans-serif, system-ui, sans-serif;
 
-  --color-bg: #07080f;
-  --color-surface: #0d0f1a;
-  --color-surface-2: #131624;
-  --color-surface-3: #1a1e30;
+  --color-bg: #121110;
+  --color-surface: #181715;
+  --color-surface-2: #1f1d1b;
+  --color-surface-3: #272522;
 
-  --color-aurora: #3de8c8;
-  --color-aurora-dim: #1a6e5e;
-  --color-nebula: #c855f0;
-  --color-nebula-dim: #5c2070;
-  --color-starlight: #8899ff;
-  --color-rust: #e05872;
+  --color-aurora: #ff5b3a;
+  --color-aurora-dim: #6e2a1c;
+  /* Accent scale for Nuxt UI (ui.colors.primary needs all 11 shades). */
+  --color-aurora-50: #fff2ee;
+  --color-aurora-100: #ffe1d9;
+  --color-aurora-200: #ffc2b2;
+  --color-aurora-300: #ff9f87;
+  --color-aurora-400: #ff7a5c;
+  --color-aurora-500: #ff5b3a;
+  --color-aurora-600: #e8401f;
+  --color-aurora-700: #c02f15;
+  --color-aurora-800: #962715;
+  --color-aurora-900: #742215;
+  --color-aurora-950: #400e06;
 
-  --color-border: #1c2038;
-  --color-border-light: #252c48;
+  --color-nebula: #d27fe8;
+  --color-nebula-dim: #55304f;
+  --color-starlight: #a7b2f0;
+  --color-rust: #ef6a5a;
 
-  --color-sacred: #40e8a0;
-  --color-sacred-bg: #081510;
-  --color-sacred-border: #1a5c38;
-  --color-notice: #60b8ff;
-  --color-notice-bg: #080f1a;
-  --color-notice-border: #1a3a6e;
-  --color-disputed: #e060d8;
-  --color-disputed-bg: #110810;
-  --color-disputed-border: #5a1a5c;
+  --color-border: #2e2b27;
+  --color-border-light: #3b3733;
 
-  --color-space-50: #f5f7ff;
-  --color-space-100: #e7ecff;
-  --color-space-200: #cfd8ff;
-  --color-space-300: #aab9ff;
-  --color-space-400: #7f93ff;
-  --color-space-500: #5d70f7;
-  --color-space-600: #4455d6;
-  --color-space-700: #3440a8;
-  --color-space-800: #262f73;
-  --color-space-900: #1a214a;
-  --color-space-950: #10152b;
+  --color-sacred: #62d49a;
+  --color-sacred-bg: #121a15;
+  --color-sacred-border: #2c4d39;
+  --color-notice: #7fb8f0;
+  --color-notice-bg: #131820;
+  --color-notice-border: #2b3f57;
+  --color-disputed: #e58ad8;
+  --color-disputed-bg: #1c1419;
+  --color-disputed-border: #553049;
+
+  --color-space-50: #f7f5f2;
+  --color-space-100: #ece9e4;
+  --color-space-200: #d8d3cb;
+  --color-space-300: #bcb5aa;
+  --color-space-400: #9c9488;
+  --color-space-500: #7d766b;
+  --color-space-600: #625c53;
+  --color-space-700: #4a4540;
+  --color-space-800: #33302c;
+  --color-space-900: #22201d;
+  --color-space-950: #161513;
 
   /* Secondary text. Both tiers clear WCAG AA (4.5:1) against every surface in
-     this theme, including the lightest (--color-surface-3 #1a1e30). They exist
+     this theme, including the lightest (--color-surface-3 #272522). They exist
      because six different hardcoded hexes had drifted into this role across the
      app, four of them failing AA badly — #373d5a was 1.55:1 at 11px. Hues are
      preserved from what they replace, so the look is unchanged apart from
      legibility. Use these rather than inventing another muted grey.
        --color-label  7.0:1  headers, field labels, empty states
        --color-meta   4.6:1  card meta, timestamps, counts */
-  --color-label: #a2a9c2;
-  --color-meta: #7d86ab;
+  --color-label: #bdb6ab;
+  --color-meta: #9a9286;
 
   /* Role tokens. Every colour in a component should come from this file:
      `scripts/check-raw-colours.mjs` fails CI on a raw hex in a .vue file.
@@ -65,16 +78,16 @@
        --color-danger       errors, destructive actions
        --color-on-aurora    text placed on an --color-aurora background
        --color-shell        the page behind everything */
-  --color-ink: #eef2ff;
-  --color-white: #ffffff;
-  --color-accent-soft: #8ddbe6;
-  --color-danger: #ff6b6b;
-  --color-danger-strong: #c94b5b;
-  --color-on-aurora: #02211c;
-  --color-shell: #02070a;
+  --color-ink: #eeeae3;
+  --color-white: #faf7f2;
+  --color-accent-soft: #ff9f87;
+  --color-danger: #ff7a6b;
+  --color-danger-strong: #c8432f;
+  --color-on-aurora: #1a0d08;
+  --color-shell: #0e0d0c;
 
-  --radius-sm: 3px;
-  --radius-md: 6px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
 }
 
 :root {
@@ -106,7 +119,33 @@
     /* Set by `default.vue` while a full-bleed route (the globe) is active, and
        removed automatically on navigation. Prevents the landing page from
        scrolling without leaking a manual style toggle onto other routes. */
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
     body.is-full-bleed {
       overflow: hidden;
     }
+}
+/* Globe hover label. globe.gl places it in its own .scene-tooltip element,
+   outside any component, so its style lives here with the tokens. */
+.scene-tooltip:has(.globe-tip) {
+  padding: 0 !important;
+  background: none !important;
+}
+.globe-tip {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font: 400 13px/1.35 var(--font-sans);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+}
+.globe-tip strong {
+  font-weight: 600;
+  font-size: 14px;
 }

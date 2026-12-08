@@ -46,14 +46,13 @@ const handleClick = (e: MouseEvent) => {
 <style scoped>
 .glass-btn {
   padding: 0.4rem 0.9rem;
-  border: 1px solid rgba(141, 219, 230, 0.25);
-  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
 
-  background: rgba(141, 219, 230, 0.08);
-  color: var(--color-accent-soft);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
 
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 500;
 
   cursor: pointer;
   white-space: nowrap;
@@ -71,13 +70,13 @@ const handleClick = (e: MouseEvent) => {
 }
 
 .glass-btn:hover {
-  background: rgba(141, 219, 230, 0.16);
-  border-color: rgba(141, 219, 230, 0.4);
-  color: var(--color-accent-soft);
+  background: var(--color-surface-3);
+  border-color: var(--color-space-600);
+  color: var(--color-white);
 }
 
 .glass-btn:active {
-  background: rgba(141, 219, 230, 0.22);
+  background: var(--color-surface-3);
 }
 
 .glass-btn.primary {
@@ -87,12 +86,7 @@ const handleClick = (e: MouseEvent) => {
 }
 
 .glass-btn.primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
-}
-
-.glass-btn.primary:active {
-  transform: translateY(0);
+  background-color: var(--color-aurora-400);
 }
 
 .glass-btn.disabled,

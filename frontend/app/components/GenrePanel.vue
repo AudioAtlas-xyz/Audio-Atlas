@@ -40,7 +40,7 @@ const { relatedCount, contributorCount, instrumentCount } = defineProps<{
   text-align: left;
   font-size: 2.975rem;
   color: var(--color-ink);
-  font-family: 'Space Grotesk';
+  font-family: var(--font-sans);
 }
 
 .genrestats {
@@ -58,7 +58,7 @@ const { relatedCount, contributorCount, instrumentCount } = defineProps<{
   justify-content: center;
   flex-shrink: 0;
   font-size: 1.875rem;
-  font-family: DM_Sans;
+  font-family: var(--font-sans);
 }
 .prosecard {
   height: 6.25rem;
@@ -90,7 +90,7 @@ const { relatedCount, contributorCount, instrumentCount } = defineProps<{
   position: relative;
   font-size: 0.75rem;
   line-height: 1.25rem;
-  font-family: Space_Grotesk;
+  font-family: var(--font-sans);
   color: var(--color-meta);
 }
 </style>

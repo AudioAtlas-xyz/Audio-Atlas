@@ -156,7 +156,7 @@ useSeoMeta({
   margin: 0 auto;
   padding: 2.5rem;
   background: var(--color-bg);
-  border: 1px solid rgba(120, 150, 255, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-starlight) 18%, transparent);
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
@@ -178,7 +178,7 @@ blockquote {
   margin: 0 0 2rem;
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--color-aurora);
-  background: rgba(68, 240, 196, 0.08);
+  background: color-mix(in srgb, var(--color-aurora) 8%, transparent);
   color: var(--color-ink);
 }
 
@@ -226,12 +226,12 @@ table {
 
 th,
 td {
-  border: 1px solid rgba(120, 150, 255, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-starlight) 18%, transparent);
   padding: 0.75rem;
   text-align: left;
 }
 
 th {
-  background: rgba(120, 150, 255, 0.08);
+  background: color-mix(in srgb, var(--color-starlight) 8%, transparent);
 }
 </style>
