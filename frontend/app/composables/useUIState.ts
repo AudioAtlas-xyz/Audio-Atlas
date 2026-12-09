@@ -13,6 +13,12 @@ export const useUIState = () => {
     showAccount.value = false
   }
 
+  // Sign-in modal. Lives in the layout; any page can ask for it.
+  const showLogin = useState<boolean>('ui_login', () => false)
+  const openLogin = () => {
+    showLogin.value = true
+  }
+
   // onboarding state
   const pendingRegistrationId = useState<string | null>('ui_pending_id', () => null)
   const suggestedUsername = useState<string | null>('ui_suggested_username', () => null)
@@ -48,6 +54,9 @@ export const useUIState = () => {
     showAccount,
     openAccount,
     closeAccount,
+
+    showLogin,
+    openLogin,
 
     pendingRegistrationId,
     suggestedUsername,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, onBeforeUnmount } from 'vue'
+import { computed, ref, watch, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import GlassPanel from '@/components/GlassPanel.vue'
 import GlassButton from '@/components/GlassButton.vue'
@@ -8,6 +8,10 @@ import { useAuth } from '@/composables/useAuth'
 import { useUIState } from '@/composables/useUIState'
 
 const { user, logout, isAdmin } = useAuth()
+const { count: savedCount } = useSaved()
+const savedLabel = computed(() =>
+  savedCount.value ? `Saved, ${savedCount.value} genre${savedCount.value === 1 ? '' : 's'}` : 'Saved'
+)
 const {
   showAccount,
   openAccount,
@@ -66,6 +70,21 @@ onBeforeUnmount(() => {
       <!-- Desktop right -->
       <div class="right">
         <SearchBar />
+        <NuxtLink
+          to="/saved"
+          class="saved-link"
+          :aria-label="savedLabel"
+        >
+          <UIcon
+            :name="savedCount ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
+            class="saved-link__icon"
+          />
+          <span>Saved</span>
+          <span
+            v-if="savedCount"
+            class="saved-link__count"
+          >{{ savedCount }}</span>
+        </NuxtLink>
         <template v-if="user">
           <span class="user-name" @click="openAccount">
             {{ user.username || user.email }}
@@ -77,7 +96,22 @@ onBeforeUnmount(() => {
         </GlassButton>
       </div>
 
-      <!-- Mobile: hamburger / close -->
+      <!-- Mobile: Saved, then hamburger / close -->
+      <NuxtLink
+        to="/saved"
+        class="mobile-saved"
+        :aria-label="savedLabel"
+        @click="menuOpen = false"
+      >
+        <UIcon
+          :name="savedCount ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
+          class="mobile-menu-btn__icon"
+        />
+        <span
+          v-if="savedCount"
+          class="saved-link__count"
+        >{{ savedCount }}</span>
+      </NuxtLink>
       <button
         class="mobile-menu-btn"
         :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
@@ -108,6 +142,10 @@ onBeforeUnmount(() => {
           <NuxtLink to="/" class="drawer-link" @click="menuOpen = false">
             <UIcon name="i-lucide-globe" class="drawer-link__icon" />
             Explore
+          </NuxtLink>
+          <NuxtLink to="/saved" class="drawer-link" @click="menuOpen = false">
+            <UIcon name="i-lucide-bookmark" class="drawer-link__icon" />
+            Saved<template v-if="savedCount"> · {{ savedCount }}</template>
           </NuxtLink>
           <NuxtLink
             v-if="isAdmin"
@@ -291,17 +329,70 @@ onBeforeUnmount(() => {
     white-space: nowrap;
   }
 
-  .mobile-menu-btn {
+  .mobile-menu-btn,
+  .mobile-saved {
     display: none;
   }
+
+  .saved-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.2s ease;
+  }
+
+  .saved-link:hover,
+  .saved-link.router-link-active {
+    border-color: var(--color-aurora);
+  }
+
+  .saved-link__icon {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--color-aurora);
+  }
+}
+
+.saved-link__count {
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--color-aurora);
+  color: var(--color-on-aurora);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
 }
 
 /* ── Mobile layout ─────────────────────────────────────────── */
 
 @media (max-width: 767px) {
   .nav-panel {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.25rem;
     padding: 0 1.25rem;
+  }
+
+  .mobile-saved {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--color-aurora);
+    text-decoration: none;
   }
 
   .left {

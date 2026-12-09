@@ -25,9 +25,13 @@ const props = defineProps<{
 
     <!-- TITLE + BADGES -->
     <div class="space-y-4">
-      <h1 class="font-display text-5xl tracking-[-0.04em] text-space-50 sm:text-[52px]">
-        {{ props.name || '—' }}
-      </h1>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <h1 class="font-display text-5xl tracking-[-0.04em] text-space-50 sm:text-[52px]">
+          {{ props.name || '—' }}
+        </h1>
+        <!-- Actions beside the title, such as Save on a genre page. -->
+        <slot name="actions" />
+      </div>
       <div
         v-if="props.badges?.length"
         class="flex flex-wrap items-center gap-2"

@@ -158,6 +158,13 @@ public class Genre
     /// </summary>
     public ApplicationUser? ArchivedBy { get; set; }
 
+    /// <summary>
+    /// UTC time the genre was added to the atlas. Null for genres that existed
+    /// before this column was introduced (December 2026). Drives "new since your
+    /// last visit" on the Saved page.
+    /// </summary>
+    public DateTime? CreatedAt { get; set; } = DateTime.UtcNow;
+
     // ── Edit audit ────────────────────────────────────────────────────────────
 
     /// <summary>

@@ -191,7 +191,14 @@ const suggestHref = computed(() =>
             :bread-crumb-items="breadcrumbItems"
             :badges="countryBadges"
             :name="name || ''"
-          />
+          >
+            <template #actions>
+              <SaveGenreButton
+                variant="full"
+                :genre="{ id: genre.id, name: genre.name }"
+              />
+            </template>
+          </HeroSection>
 
           <!-- ERROR -->
           <UAlert

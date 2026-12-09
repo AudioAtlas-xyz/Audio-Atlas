@@ -147,7 +147,9 @@ export default defineNuxtConfig({
     // Sign-in-gated forms: nothing for a search result to show.
     '/submission-form': { robots: false },
     '/submission-form3': { robots: false },
-    '/submission-suggest': { robots: false }
+    '/submission-suggest': { robots: false },
+    // Personal and private: a static shell filled in the browser, never indexed.
+    '/saved': { prerender: true, robots: false }
   },
 
   compatibilityDate: '2025-01-15',

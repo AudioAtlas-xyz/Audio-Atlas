@@ -66,6 +66,7 @@ builder.Services.AddScoped<IGenreService, GenreService>();
 builder.Services.AddScoped<IInstrumentRepository, InstrumentRepository>();
 builder.Services.AddScoped<IUserDeletionService, UserDeletionService>();
 builder.Services.AddScoped<ISubmissionService, SubmissionService>();
+builder.Services.AddScoped<ISavedGenreService, SavedGenreService>();
 builder.Services.AddScoped<ISearchQueryRepository, SearchQueryRepository>();
 builder.Services.AddScoped<ICatalogueQueryService, CatalogueQueryService>();
 builder.Services.AddScoped<IPipelineQueryService, PipelineQueryService>();

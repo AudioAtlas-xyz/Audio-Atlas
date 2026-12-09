@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import AppHeader from '@/components/AppHeader.vue'
 import LoginModal from '~/components/UserFlow/LoginModal.vue'
 import UsernameModal from '~/components/UserFlow/UsernameModal.vue'
@@ -56,8 +56,20 @@ const {
   triggerAppBanner
 } = useUIState()
 
-// Login modal is layout-local: only opened by clicking "Sign in" in AppHeader.
-const showLoginModal = ref(false)
+// Saved genres follow whoever is signed in. Signing in moves any saves made in
+// this browser into the account (see useSaved); signing out shows this
+// browser's own saves again.
+const saved = useSaved()
+onMounted(() => window.addEventListener('storage', saved.onStorage))
+onBeforeUnmount(() => window.removeEventListener('storage', saved.onStorage))
+watch(() => user.value?.userId ?? null, (id, previous) => {
+  // The first sync runs in onMounted below, once fetchUser has settled.
+  if (id !== previous) void saved.sync(id)
+})
+
+// Login modal is layout-local. "Sign in" in AppHeader opens it, and so can a
+// page through useUIState().openLogin (the Saved page does).
+const { showLogin: showLoginModal } = useUIState()
 
 // Account-created success popup — shown after UsernameModal finishes onboarding.
 const showCreatedModal = ref(false)
@@ -124,6 +136,7 @@ onMounted(async () => {
   }
 
   await fetchUser()
+  void saved.sync(user.value?.userId ?? null)
 
   if (hasOAuthParams) {
     // Production path — params came from the URL.
@@ -193,6 +206,11 @@ onMounted(async () => {
       message="Your account has been permanently removed."
       @close="handleDeletedClose"
     />
+
+    <!-- Saved: confirmation after a save, and the moment saves move into an
+         account after sign-in (the Saved page shows that one itself). -->
+    <SavedToast />
+    <SavedMovedNotice v-if="route.path !== '/saved'" />
 
     <!-- Page -->
     <main

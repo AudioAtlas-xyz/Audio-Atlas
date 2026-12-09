@@ -37,6 +37,9 @@ namespace AudioAtlas.Infrastructure.Migrations
                     b.Property<Guid?>("AuthorId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
                         .HasMaxLength(4000)
                         .HasColumnType("nvarchar(4000)");
@@ -591,9 +594,16 @@ namespace AudioAtlas.Infrastructure.Migrations
                     b.Property<Guid>("GenreId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime>("SavedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
                     b.HasKey("UserId", "GenreId");
 
                     b.HasIndex("GenreId");
+
+                    b.HasIndex("UserId", "SavedAt");
 
                     b.ToTable("FavoriteGenre");
                 });
