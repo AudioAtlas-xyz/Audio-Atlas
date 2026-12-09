@@ -299,7 +299,15 @@
     "tassou": "Tassou",
     "tcha-tcho": "Tcha Tcho",
     "yemeni-homayni": "Yemeni Homayni",
-    "electrotango": "Electrotango"
+    "electrotango": "Electrotango",
+    "cantopop": "Cantopop",
+    "c-pop-mandopop-cantopop": "C-Pop (Mandopop/Cantopop)",
+    "tallava": "Tallava",
+    "balkan-folk": "Balkan Folk",
+    "kulintang": "Kulintang",
+    "bandari": "Bandari",
+    "ashiq": "Ashiq",
+    "bakhshi": "Bakhshi"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -3093,6 +3101,336 @@
       "playlistLink": null,
       "authorId": "system",
       "summary": "Antiguan call-and-response song that spread news and gossip after emancipation."
+    },
+    {
+      "id": "finnish-tango",
+      "name": "Finnish Tango",
+      "startDate": "1914-01-01",
+      "description": "Finnish tango (suomalainen tango) grew out of the Argentine tango that travelling musicians brought to Finland in 1913, but it follows the steadier beat of ballroom tango, often with a habanera pattern and a switch to beguine in the chorus. Finns began writing their own tangos in earnest in the 1930s, swapping the bandoneon for the accordion. Sung almost always in a minor key, its lyrics draw on Finnish folklore and landscape, with autumn rain and dark evenings standing for lost hopes. By the 1940s tangos made up about half of the popular charts, the style peaked in the late 1950s and early 1960s, and the Tangomarkkinat festival in Seinäjoki has kept it alive every summer since 1985.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Minor-key Finnish take on tango, a mainstay of dance pavilions since the 1940s."
+    },
+    {
+      "id": "iskelma",
+      "name": "Iskelmä",
+      "startDate": "1930-01-01",
+      "description": "Iskelmä is the Finnish name for schlager, the sentimental, melody-led popular song that spread across Europe from the German-speaking world. The Finnish variety absorbed elements of Finnic, Nordic, Slavic and Eastern European folk song, and its lyrics lean toward melancholy and elegy rather than the cheerfulness of central European schlager. For much of the twentieth century it was the mainstream of Finnish popular music, sung at bandstand dances alongside Finnish tango.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Finnish schlager: melancholy, melody-led popular song tied to the dance-pavilion circuit."
+    },
+    {
+      "id": "humppa",
+      "name": "Humppa",
+      "startDate": "1950-01-01",
+      "description": "Humppa is a Finnish dance music related to jazz and the fast foxtrot, played two beats to the bar at around 110 to 130 beats per minute, with a strong, bouncing bass on the first beat. The name was coined in the 1950s by the radio presenter Antero Alpola, who borrowed it from the 'oompah' of German Oktoberfest bands. Humppa is also the name of several social dances done to the music, all built around a bounce that follows the bass, and in everyday Finnish the word can simply mean social dancing.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Fast two-beat Finnish dance music named after the oompah of the tuba."
+    },
+    {
+      "id": "runolaulu",
+      "name": "Runolaulu",
+      "startDate": null,
+      "description": "Runolaulu, or runo song, is the old sung oral poetry of the Baltic Finnic peoples, performed in the unrhymed, alliterative trochaic metre now known as the Kalevala metre. Its melodies are short and repeating, with a range that often matches the kantele, and in Karelia singers held hands and sang in call and response. The tradition survived longest in eastern Finland and Russian Karelia, where nineteenth-century collectors such as Elias Lönnrot recorded singers like Arhippa Perttunen and Larin Paraske; their songs became the Kalevala, published in 1835. Runo singing has since been revived as part of contemporary Finnish folk music.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Kalevala-metre sung poetry of Finland and Karelia, the source of the Kalevala."
+    },
+    {
+      "id": "joik",
+      "name": "Joik",
+      "startDate": null,
+      "description": "Joik (also yoik; luohti, vuolle or vuelie in the Sámi languages) is the traditional song of the Sámi people of Sápmi, across northern Norway, Sweden, Finland and Russia's Kola Peninsula. A joik is not sung about someone or something so much as it evokes them: a person, an animal or a place each has its own joik,. During Christianisation joiking was condemned as sinful, and assimilation policies kept it out of Sámi schools into the 1950s. Since Nils-Aslak Valkeapää's first commercial recordings in Finland in 1968, artists such as Mari Boine have carried joik into contemporary music, and it remains central to Sámi identity.",
+      "isSensitive": true,
+      "sensitiveDescription": "Joik is a living practice of the Sámi people, and many joiks are personal: they belong to, or evoke, a specific person, place or animal, and some older joiks carry spiritual meaning. Joiking was suppressed for generations as sinful. This entry documents the tradition from public sources; please approach recordings with respect for the people and places they evoke.",
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Traditional Sámi song in which each joik evokes a person, animal or place."
+    },
+    {
+      "id": "cypriot-folk-music",
+      "name": "Cypriot Folk Music",
+      "startDate": null,
+      "description": "Cypriot folk music is the traditional song and dance music shared, in large part, by Greek Cypriots and Turkish Cypriots. Close to the island music of the Aegean, it includes dances such as the syrtos, sousta, ballos, tatsia, antikristos, arabiye, karotseris and çifteli. Its music grew around weddings, the island's main social gatherings, and around feasts, bayrams and wrestling matches, where small bands of violin, lute and goblet drum played; the Turkish Cypriot ince saz ensemble added tambourine and cymbals. Many songs are known in both communities, in Greek and in Turkish, and the repertoire remains part of weddings and festivals on both sides of the island.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Wedding and festival song and dance music shared by Greek and Turkish Cypriots."
+    },
+    {
+      "id": "tsiattista",
+      "name": "Tsiattista",
+      "startDate": null,
+      "description": "Tsiattista (τσιαττιστά) is Cypriot improvised poetry sung as a friendly duel: two poets answer each other in extemporised rhyming couplets, most often in the fifteen-syllable verse of Greek folk song, trying to outdo one another in wit. Performed at weddings, fairs and festivals, it is often accompanied by violin and laouto. Tsiattista was added to UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2011.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Cypriot sung poetic duel in improvised rhyming couplets."
+    },
+    {
+      "id": "gregorian-chant",
+      "name": "Gregorian Chant",
+      "startDate": "800-01-01",
+      "description": "Gregorian chant is the central tradition of Western plainchant: unaccompanied, single-line sacred song in Latin, sung in the liturgy of the Roman Catholic Church. Although legend credits Pope Gregory I, scholars see most of the repertoire as a Carolingian synthesis of Old Roman and Gallican chant made in western and central Europe in the ninth and tenth centuries. It was written in neumes, the notation from which the modern staff developed. Revived in the nineteenth century by the monks of Solesmes, it remains part of papal liturgy in the Vatican, where the Sistine Chapel Choir sings it alongside Renaissance polyphony.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Unaccompanied Latin plainchant of the Roman Catholic liturgy."
+    },
+    {
+      "id": "sardana",
+      "name": "Sardana",
+      "startDate": "1850-01-01",
+      "description": "The sardana is the circle dance of Catalan culture and the music that accompanies it. Originally from the Empordà region, it spread across Catalonia in the late nineteenth and early twentieth centuries after Pep Ventura reshaped it, fixing its 6/8 rhythm and the eleven-piece cobla band of flabiol and tambori, tenora and other winds. Dancers join hands in open circles and count the short and long steps precisely. The sardana became a symbol of Catalan identity, and it is also danced in Andorra, whose folk music shares its Catalan character.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Catalan circle dance music played by the cobla band."
+    },
+    {
+      "id": "oberkrainer",
+      "name": "Oberkrainer",
+      "startDate": "1953-01-01",
+      "description": "Oberkrainer is a Slovenian style of folk-pop polka and waltz named after Upper Carniola (Gorenjska), the alpine region where it began. It was created by the Avsenik Brothers Ensemble, formed by Slavko and Vilko Avsenik in Begunje na Gorenjskem in 1953, whose classic line-up of accordion, clarinet, trumpet, guitar and bass, with two or three singers, became the model for countless bands. Their 1955 instrumental 'Na Golici' became one of the most played pieces of its kind, and the style is still hugely popular in Slovenia, Austria, Germany and Switzerland.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Slovenian alpine polka style created by the Avsenik brothers."
+    },
+    {
+      "id": "kokle-music",
+      "name": "Kokle Music",
+      "startDate": null,
+      "description": "Kokle music is the playing tradition of the kokles, the Latvian member of the Baltic psaltery family alongside the Lithuanian kanklės, Estonian kannel and Finnish kantele. The strings, traditionally six to nine, run without a bridge to a metal rod, giving a quiet but rich sound; the player strums with the right index finger while the left hand mutes the strings that should not sound. Kokles are known from the seventeenth century, the first tune was written down in 1891, and recordings followed in the 1930s. The instrument often accompanies the singing of dainas, Latvia's traditional song poetry, and kokles playing is part of the Latvian Culture Canon.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Latvian zither tradition, often accompanying daina singing."
+    },
+    {
+      "id": "gusle-epic-singing",
+      "name": "Gusle Epic Singing",
+      "startDate": null,
+      "description": "Gusle epic singing is the performance of long heroic poems to the gusle, a one-stringed bowed instrument held upright between the knees, across the Dinaric Balkans. The singer, a guslar in the South Slavic languages or lahutar in Albanian, where the instrument is called the lahuta, recites stories of heroes, battles and historical events in decasyllabic verse. The tradition is shared by Serbian, Montenegrin, Bosnian, Herzegovinian, Croatian and Albanian communities, including in Kosovo, each with its own epic cycles; in Montenegro the gusle was the main traditional instrument until the twentieth century. UNESCO inscribed the Serbian gusle in 2018 and the Albanian lahuta in 2025.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Balkan heroic epics sung to the one-stringed gusle or lahuta."
+    },
+    {
+      "id": "korean-minyo",
+      "name": "Korean Minyo",
+      "startDate": null,
+      "description": "Minyo is Korean folk song, sung across the peninsula in regional styles built on shared rhythmic cycles (jangdan) and loosely defined melodic modes. Its best-known song, 'Arirang', exists in some 3,600 variants of about 60 versions, all sharing a refrain, and is thought to be more than 600 years old. Since the division of Korea it has been sung in both North and South, where it serves as a symbol of the shared culture; UNESCO inscribed it twice, for South Korea in 2012 and North Korea in 2014. In North Korea, minyo also lives on in modern light-music arrangements by state ensembles.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Korean folk song, sung in both North and South; 'Arirang' is its best known."
+    },
+    {
+      "id": "dennery-segment",
+      "name": "Dennery Segment",
+      "startDate": "2000-01-01",
+      "description": "Dennery Segment is a fast, percussion-driven carnival music from the fishing village of Dennery in Saint Lucia. Around 2000 producer Jahim Etienne (Dub Master J) began building tracks from the island's traditional drums, shak-shaks and conch shells and from Kwéyòl lyrics; Angolan kuduro, popular on the island in the mid-2000s, earned it the nickname 'Lucian kuduro'. Producers such as Motto and the duo Subance and Mighty refined it in the 2010s, and Machel Montano's 2018 hit 'Showtime' carried it into Trinidad Carnival. It is now Saint Lucia's signature contribution to soca.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Fast Saint Lucian carnival music from Dennery, built on local drums and Kwéyòl lyrics."
+    },
+    {
+      "id": "wylers",
+      "name": "Wylers",
+      "startDate": "1990-01-01",
+      "description": "Wylers is the fast carnival music of Saint Kitts and Nevis, played by the islands' jam bands at Sugar Mas and Culturama. It grew out of the Christmas sports, big drum and masquerade traditions and the jam band scene, and took shape in the early 1990s when affordable synthesisers and drum machines put a metallic, synthesised sound and a heavy, constant kick drum within reach of local bands. Its name comes from the way it makes crowds 'go wild'. Related to soca but distinct from it, wylers condenses carnival music to its most energetic core, and its speed has itself been a subject of debate on the islands.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Fast, synth-driven jam band carnival music of Saint Kitts and Nevis."
+    },
+    {
+      "id": "greenlandic-drum-dance",
+      "name": "Greenlandic Drum Dance",
+      "startDate": null,
+      "description": "The drum dance is the oldest Inuit music of Greenland and, in the words of Greenlandic sources, its only fully indigenous music. A single dancer plays an oval frame drum, traditionally a wooden hoop covered in bladder or skin and struck on the rim, while singing songs of his own making with family members joining in. Drum dances served as personal expression, entertainment and social sanction: rivals could settle disputes through song duels in which the one who drew the most laughter won. The tradition survived best in East and Northeast Greenland, declined under missionary pressure, and is now part of a cultural revival.",
+      "isSensitive": true,
+      "sensitiveDescription": "Greenlandic drum dancing has roots in Inuit spiritual practice, and drums were once used by angakkuit (shamans). Many songs are personal compositions that belong to their singers and families. This entry documents the tradition respectfully from public sources.",
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Inuit frame-drum song and dance of Greenland, including song duels."
+    },
+    {
+      "id": "adai-adai",
+      "name": "Adai-adai",
+      "startDate": null,
+      "description": "Adai-adai is a work song and dance of the Bruneian Malay people that grew out of fishing life. Its songs were sung by fishermen as they rowed and hauled their nets, and the dance re-enacts the scene: men at sea and women waiting on the shore to help bring in the catch. Usually performed by four men and four women in bright costume, it is accompanied by tambourines and gambus, in a rhythm close to zapin, or simply by the knock of paddles against the boat. It is performed in Brunei and among Bruneian Malays in Sabah and Labuan, at gatherings and to welcome guests.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Bruneian Malay fishermen's work song and dance."
+    },
+    {
+      "id": "tebe",
+      "name": "Tebe",
+      "startDate": null,
+      "description": "Tebe is a sung circle dance of the island of Timor, performed in Timor-Leste, where it is also called tebe-tebe, and among the Belu and Malaka people of West Timor in Indonesia. Men and women link hands and sing poems and rhymes in unison, carrying praise, criticism or requests, while stamping out the rhythm with their feet; a session can last through the night. Once danced to welcome warriors home, it now marks weddings, church feasts and other celebrations, and is one of the four main genres of Timorese traditional performance with tebedai, dansa and cansaun.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Timorese sung circle dance stamped out by linked dancers."
+    },
+    {
+      "id": "mvet",
+      "name": "Mvet",
+      "startDate": null,
+      "description": "Mvet is both an instrument and an epic tradition of the Fang people of Equatorial Guinea, Gabon and Cameroon. The mvet is a stick zither with a calabash resonator, and the mvet singer uses it to accompany long performances that mix narration, song and drama: epics, battle songs, the mythology and history of the Fang, philosophy and knowledge of the world. According to legend it was created by the warrior Oyono Ada Ngone during the migration of the Fang, Beti and Bulu. Mastery is traditionally passed on within the bebom-mvet society, and the tradition remains central to Fang cultural life.",
+      "isSensitive": true,
+      "sensitiveDescription": "The mvet tradition is passed on through initiation into the bebom-mvet society, and parts of its knowledge and performance are reserved for initiates. This entry documents the tradition from public sources and does not reproduce restricted material.",
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Fang epic song tradition performed with the mvet stick zither."
+    },
+    {
+      "id": "balwo",
+      "name": "Balwo",
+      "startDate": "1945-01-01",
+      "description": "Balwo is a short Somali love song that became the starting point of modern Somali music. It is credited to Abdi Deeqsi 'Sinimo', a lorry driver from the Borama area, who is said to have improvised the first balwo in the mid-1940s when his truck broke down on the plain near Zeila; the word means misfortune. Its compact, lyrical form spread quickly among young people in Borama, Hargeisa, Djibouti and beyond, and Abdullahi Qarshe's introduction of the oud helped turn it into the heelo and the qaraami song of the 1950s. Its lyrics deal with love and longing.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Short Somali love song of the 1940s that launched modern Somali music."
+    },
+    {
+      "id": "cantonese-opera",
+      "name": "Cantonese Opera",
+      "startDate": null,
+      "description": "Cantonese opera (粵劇, Yueju in Mandarin and Yuet kek in Cantonese) is the Chinese opera of Guangdong, Hong Kong and Macau, sung in Cantonese. It combines singing, instrumental music and stylised acting with elaborate costume, accompanied by an ensemble of strings, winds and percussion. Its roots are traced to northern opera forms that reached Guangdong from the thirteenth century, and its repertoire includes classics such as The Flower Princess. It has long been a fixture of Hong Kong theatres and festivals, and in 2009 UNESCO inscribed it, nominated jointly for Guangdong, Hong Kong and Macao. It should not be confused with the Shaoxing opera of Zhejiang, which shares the Mandarin name Yueju (越剧).",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Cantonese-language Chinese opera of Guangdong, Hong Kong and Macau."
+    },
+    {
+      "id": "canzone-napoletana",
+      "name": "Canzone Napoletana",
+      "startDate": "1830-01-01",
+      "description": "Canzone napoletana, or Neapolitan song, is the large body of composed popular song in the Neapolitan language from Naples, usually love songs and serenades and often full of longing for the city itself. It became an institution in the 1830s through the yearly songwriting contest of the Festival of Piedigrotta, which gave the world songs such as 'Funiculì, Funiculà', 'Torna a Surriento' and 'O sole mio'. Enrico Caruso sang them as encores at the Metropolitan Opera in the early 1900s, making them standard repertoire for operatic tenors, and the tradition lives on in the Neapolitan singer-songwriters and pop of today.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Composed Neapolitan-language song of Naples, from Piedigrotta to 'O sole mio'."
+    },
+    {
+      "id": "irish-traditional-music",
+      "name": "Irish Traditional Music",
+      "startDate": null,
+      "description": "Irish traditional music is the instrumental and song tradition of Ireland, played across the island and its diaspora. Its dance tunes, chiefly reels, jigs, hornpipes and polkas, are learned by ear and shared in informal pub sessions on fiddle, flute, tin whistle, uilleann pipes, concertina, button accordion, harp and bodhrán, with each player ornamenting the melody in their own way. Poetic references to the fiddle reach back to the seventh century. After independence it became a symbol of national identity, and Comhaltas Ceoltóirí Éireann and the Fleadh Cheoil festival led a revival that continues through a thriving session culture today.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Ireland's living tradition of dance tunes and song, played by ear in sessions."
+    },
+    {
+      "id": "sean-nos-singing",
+      "name": "Sean-nós Singing",
+      "startDate": null,
+      "description": "Sean-nós ('old style') is unaccompanied traditional singing in the Irish language, marked by long melodic phrases and highly ornamented, melismatic lines that differ from other Irish folk singing. Ornamentation varies by region, from florid in Connacht to plainer in the south and starkly simple in the north, and its songs range from love songs and laments to lullabies, centred on conveying the emotion of the song. The term came into use in the 1940s at the Oireachtas festival of the Gaelic revival, and singers such as Joe Heaney of Connemara carried it to audiences abroad. It remains strongest in the Gaeltacht.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Unaccompanied, ornamented Irish-language song in the 'old style'."
+    },
+    {
+      "id": "schrammelmusik",
+      "name": "Schrammelmusik",
+      "startDate": "1878-01-01",
+      "description": "Schrammelmusik is the Viennese folk music named after the violinists and composers Johann and Josef Schrammel, who formed a trio with guitarist Anton Strohmayer in 1878 to play songs, marches and dances in the wine taverns (Heurigen) of Vienna. The classic line-up of two violins, a double-necked contraguitar and a high G clarinet, later often a button accordion, mixes the city's urbane and rustic traditions, and the Schrammels were soon playing in palaces as well as taverns. It is still played in Vienna's Heurigen today and closely tied to the Wienerlied.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Viennese tavern music for two violins, contraguitar and clarinet or accordion."
+    },
+    {
+      "id": "wienerlied",
+      "name": "Wienerlied",
+      "startDate": "1800-01-01",
+      "description": "The Wienerlied (Viennese song) is a song genre rooted in Vienna and sung almost exclusively in Viennese German. Its songs centre on life in the city. It drew on street songs, theatre couplets, art song, the popular entertainers known as Volkssänger, Bavarian, Slavic and Hungarian folk songs, and operetta. It reached its height in the late nineteenth century with the growth of popular entertainment in the Prater, the Singspiel halls and the Heurigen wine taverns, where it is still heard today, often with a Schrammel ensemble.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Viennese-dialect song of the city's taverns and music halls."
+    },
+    {
+      "id": "alpine-yodeling",
+      "name": "Alpine Yodeling",
+      "startDate": null,
+      "description": "Alpine yodeling is singing that flips rapidly between the chest voice and the head voice or falsetto, a technique herders in the Central Alps used to call their animals and to communicate between valleys. It became popular as stage entertainment in the 1830s, when Tyrolean singers toured Europe, and remains a major feature of the Volksmusik of Switzerland, Austria and southern Germany, as well as Alsace, Savoy, South Tyrol and the alpine regions of Slovenia.. Swiss yodeling was recognised as intangible cultural heritage in 2025.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Alpine singing that flips between chest voice and falsetto."
+    },
+    {
+      "id": "dohori",
+      "name": "Dohori",
+      "startDate": null,
+      "description": "Dohori ('back and forth') is a Nepali sung contest in which two teams, usually men against women, trade improvised couplets in question and answer over the repeating phrase of a well-known folk song, until one side runs out of witty replies. Teams can also be male against male (bhale dohori) or female against female (pothi dohori), and subjects range from love and tragedy to everyday life; in the past a dohori was said to last seven days and nights. Born in rural Nepal, it is now sung in towns and across the Nepali-speaking diaspora.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Nepali improvised sung duel between teams of men and women."
+    },
+    {
+      "id": "tamang-selo",
+      "name": "Tamang Selo",
+      "startDate": null,
+      "description": "Tamang Selo is the folk song of the Tamang people of Nepal, accompanied by the damphu frame drum, the madal and the tungna lute. It is one of the best-loved forms of Nepali folk music, popular among Nepali speakers in Nepal, India and around the world. Hira Devi Waiba is regarded as its pioneer, and her 'Chura ta Hoina Astura' is said to be the first Tamang Selo ever recorded.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Folk song of Nepal's Tamang people, driven by the damphu drum."
+    },
+    {
+      "id": "iranian-pop",
+      "name": "Iranian Pop",
+      "startDate": "1950-01-01",
+      "description": "Iranian pop is Persian-language popular music shaped by Western pop, which emerged in Iran in the 1950s and flourished in the 1960s and 70s with singers such as Googoosh, Ebi, Dariush and Hayedeh. After the 1979 revolution pop was banned inside Iran, and many artists emigrated, above all to Los Angeles, where a large exile industry kept the music alive. In the 1990s the authorities began to promote approved pop at home, starting with singers such as Shadmehr Aghili, and today the scene spans state-licensed releases inside Iran, underground artists and the diaspora.",
+      "isSensitive": false,
+      "sensitiveDescription": null,
+      "playlistLink": null,
+      "authorId": "system",
+      "summary": "Persian-language pop from 1950s Tehran to the Los Angeles diaspora."
     }
   ],
   "genreCountry": [
@@ -4607,6 +4945,302 @@
     {
       "genreId": "bouyon",
       "countryId": "DMA"
+    },
+    {
+      "genreId": "finnish-tango",
+      "countryId": "FIN"
+    },
+    {
+      "genreId": "iskelma",
+      "countryId": "FIN"
+    },
+    {
+      "genreId": "humppa",
+      "countryId": "FIN"
+    },
+    {
+      "genreId": "runolaulu",
+      "countryId": "FIN"
+    },
+    {
+      "genreId": "runolaulu",
+      "countryId": "RUS"
+    },
+    {
+      "genreId": "joik",
+      "countryId": "NOR"
+    },
+    {
+      "genreId": "joik",
+      "countryId": "SWE"
+    },
+    {
+      "genreId": "joik",
+      "countryId": "FIN"
+    },
+    {
+      "genreId": "joik",
+      "countryId": "RUS"
+    },
+    {
+      "genreId": "cypriot-folk-music",
+      "countryId": "CYP"
+    },
+    {
+      "genreId": "cypriot-folk-music",
+      "countryId": "CYN"
+    },
+    {
+      "genreId": "tsiattista",
+      "countryId": "CYP"
+    },
+    {
+      "genreId": "gregorian-chant",
+      "countryId": "VAT"
+    },
+    {
+      "genreId": "gregorian-chant",
+      "countryId": "ITA"
+    },
+    {
+      "genreId": "gregorian-chant",
+      "countryId": "FRA"
+    },
+    {
+      "genreId": "sardana",
+      "countryId": "ESP"
+    },
+    {
+      "genreId": "sardana",
+      "countryId": "AND"
+    },
+    {
+      "genreId": "oberkrainer",
+      "countryId": "SVN"
+    },
+    {
+      "genreId": "oberkrainer",
+      "countryId": "AUT"
+    },
+    {
+      "genreId": "oberkrainer",
+      "countryId": "DEU"
+    },
+    {
+      "genreId": "kokle-music",
+      "countryId": "LVA"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "countryId": "SRB"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "countryId": "MNE"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "countryId": "BIH"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "countryId": "HRV"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "countryId": "ALB"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "countryId": "XKX"
+    },
+    {
+      "genreId": "korean-minyo",
+      "countryId": "KOR"
+    },
+    {
+      "genreId": "korean-minyo",
+      "countryId": "PRK"
+    },
+    {
+      "genreId": "dennery-segment",
+      "countryId": "LCA"
+    },
+    {
+      "genreId": "wylers",
+      "countryId": "KNA"
+    },
+    {
+      "genreId": "greenlandic-drum-dance",
+      "countryId": "GRL"
+    },
+    {
+      "genreId": "adai-adai",
+      "countryId": "BRN"
+    },
+    {
+      "genreId": "adai-adai",
+      "countryId": "MYS"
+    },
+    {
+      "genreId": "tebe",
+      "countryId": "TLS"
+    },
+    {
+      "genreId": "tebe",
+      "countryId": "IDN"
+    },
+    {
+      "genreId": "mvet",
+      "countryId": "GNQ"
+    },
+    {
+      "genreId": "mvet",
+      "countryId": "GAB"
+    },
+    {
+      "genreId": "mvet",
+      "countryId": "CMR"
+    },
+    {
+      "genreId": "balwo",
+      "countryId": "SOL"
+    },
+    {
+      "genreId": "balwo",
+      "countryId": "SOM"
+    },
+    {
+      "genreId": "balwo",
+      "countryId": "DJI"
+    },
+    {
+      "genreId": "cantonese-opera",
+      "countryId": "CHN"
+    },
+    {
+      "genreId": "cantonese-opera",
+      "countryId": "HKG"
+    },
+    {
+      "genreId": "cantonese-opera",
+      "countryId": "MAC"
+    },
+    {
+      "genreId": "canzone-napoletana",
+      "countryId": "ITA"
+    },
+    {
+      "genreId": "irish-traditional-music",
+      "countryId": "IRL"
+    },
+    {
+      "genreId": "sean-nos-singing",
+      "countryId": "IRL"
+    },
+    {
+      "genreId": "schrammelmusik",
+      "countryId": "AUT"
+    },
+    {
+      "genreId": "wienerlied",
+      "countryId": "AUT"
+    },
+    {
+      "genreId": "alpine-yodeling",
+      "countryId": "CHE"
+    },
+    {
+      "genreId": "alpine-yodeling",
+      "countryId": "AUT"
+    },
+    {
+      "genreId": "alpine-yodeling",
+      "countryId": "DEU"
+    },
+    {
+      "genreId": "dohori",
+      "countryId": "NPL"
+    },
+    {
+      "genreId": "tamang-selo",
+      "countryId": "NPL"
+    },
+    {
+      "genreId": "tamang-selo",
+      "countryId": "IND"
+    },
+    {
+      "genreId": "iranian-pop",
+      "countryId": "IRN"
+    },
+    {
+      "genreId": "iranian-pop",
+      "countryId": "USA"
+    },
+    {
+      "genreId": "cantopop",
+      "countryId": "HKG"
+    },
+    {
+      "genreId": "cantopop",
+      "countryId": "MAC"
+    },
+    {
+      "genreId": "c-pop-mandopop-cantopop",
+      "countryId": "HKG"
+    },
+    {
+      "genreId": "tallava",
+      "countryId": "XKX"
+    },
+    {
+      "genreId": "balkan-folk",
+      "countryId": "MNE"
+    },
+    {
+      "genreId": "balkan-folk",
+      "countryId": "XKX"
+    },
+    {
+      "genreId": "qaraami",
+      "countryId": "SOL"
+    },
+    {
+      "genreId": "muzica-lautareasca",
+      "countryId": "MDA"
+    },
+    {
+      "genreId": "kulintang",
+      "countryId": "BRN"
+    },
+    {
+      "genreId": "tarantella",
+      "countryId": "ITA"
+    },
+    {
+      "genreId": "cantu-a-tenore",
+      "countryId": "ITA"
+    },
+    {
+      "genreId": "power-metal",
+      "countryId": "FIN"
+    },
+    {
+      "genreId": "bandari",
+      "countryId": "IRN"
+    },
+    {
+      "genreId": "kurdish-folk-music",
+      "countryId": "IRN"
+    },
+    {
+      "genreId": "ashiq",
+      "countryId": "IRN"
+    },
+    {
+      "genreId": "bakhshi",
+      "countryId": "IRN"
     }
   ],
   "genreHierarchy": [
@@ -5337,6 +5971,10 @@
     {
       "genreId": "jing-ping",
       "subgenreId": "bouyon"
+    },
+    {
+      "genreId": "irish-traditional-music",
+      "subgenreId": "sean-nos-singing"
     }
   ],
   "genreSimilarity": [
@@ -6547,6 +7185,82 @@
     {
       "similarId1": "punto-guanacasteco",
       "similarId2": "xuc"
+    },
+    {
+      "similarId1": "finnish-tango",
+      "similarId2": "tango"
+    },
+    {
+      "similarId1": "finnish-tango",
+      "similarId2": "iskelma"
+    },
+    {
+      "similarId1": "iskelma",
+      "similarId2": "humppa"
+    },
+    {
+      "similarId1": "runolaulu",
+      "similarId2": "regilaul"
+    },
+    {
+      "similarId1": "oberkrainer",
+      "similarId2": "polka"
+    },
+    {
+      "similarId1": "schrammelmusik",
+      "similarId2": "wienerlied"
+    },
+    {
+      "similarId1": "dennery-segment",
+      "similarId2": "soca"
+    },
+    {
+      "similarId1": "dennery-segment",
+      "similarId2": "kuduro"
+    },
+    {
+      "similarId1": "dennery-segment",
+      "similarId2": "bouyon"
+    },
+    {
+      "similarId1": "wylers",
+      "similarId2": "soca"
+    },
+    {
+      "similarId1": "balwo",
+      "similarId2": "qaraami"
+    },
+    {
+      "similarId1": "tsiattista",
+      "similarId2": "cypriot-folk-music"
+    },
+    {
+      "similarId1": "cypriot-folk-music",
+      "similarId2": "nisiotika"
+    },
+    {
+      "similarId1": "canzone-napoletana",
+      "similarId2": "tarantella"
+    },
+    {
+      "similarId1": "dohori",
+      "similarId2": "tamang-selo"
+    },
+    {
+      "similarId1": "mvet",
+      "similarId2": "bikutsi"
+    },
+    {
+      "similarId1": "alpine-yodeling",
+      "similarId2": "kulning"
+    },
+    {
+      "similarId1": "gusle-epic-singing",
+      "similarId2": "balkan-folk"
+    },
+    {
+      "similarId1": "cantonese-opera",
+      "similarId2": "cantopop"
     }
   ],
   "genreInstrument": [
@@ -8969,6 +9683,130 @@
     {
       "genreId": "benna",
       "instrumentId": "guitar"
+    },
+    {
+      "genreId": "finnish-tango",
+      "instrumentId": "accordion"
+    },
+    {
+      "genreId": "finnish-tango",
+      "instrumentId": "violin"
+    },
+    {
+      "genreId": "finnish-tango",
+      "instrumentId": "bass"
+    },
+    {
+      "genreId": "iskelma",
+      "instrumentId": "accordion"
+    },
+    {
+      "genreId": "iskelma",
+      "instrumentId": "guitar"
+    },
+    {
+      "genreId": "iskelma",
+      "instrumentId": "bass"
+    },
+    {
+      "genreId": "iskelma",
+      "instrumentId": "drum-kit"
+    },
+    {
+      "genreId": "humppa",
+      "instrumentId": "accordion"
+    },
+    {
+      "genreId": "humppa",
+      "instrumentId": "bass"
+    },
+    {
+      "genreId": "humppa",
+      "instrumentId": "drum-kit"
+    },
+    {
+      "genreId": "cypriot-folk-music",
+      "instrumentId": "violin"
+    },
+    {
+      "genreId": "tsiattista",
+      "instrumentId": "violin"
+    },
+    {
+      "genreId": "oberkrainer",
+      "instrumentId": "accordion"
+    },
+    {
+      "genreId": "oberkrainer",
+      "instrumentId": "guitar"
+    },
+    {
+      "genreId": "oberkrainer",
+      "instrumentId": "bass"
+    },
+    {
+      "genreId": "wylers",
+      "instrumentId": "synthesizer"
+    },
+    {
+      "genreId": "wylers",
+      "instrumentId": "drum-machine"
+    },
+    {
+      "genreId": "balwo",
+      "instrumentId": "oud"
+    },
+    {
+      "genreId": "canzone-napoletana",
+      "instrumentId": "guitar"
+    },
+    {
+      "genreId": "irish-traditional-music",
+      "instrumentId": "violin"
+    },
+    {
+      "genreId": "irish-traditional-music",
+      "instrumentId": "tin-whistle"
+    },
+    {
+      "genreId": "irish-traditional-music",
+      "instrumentId": "concertina"
+    },
+    {
+      "genreId": "irish-traditional-music",
+      "instrumentId": "accordion"
+    },
+    {
+      "genreId": "schrammelmusik",
+      "instrumentId": "violin"
+    },
+    {
+      "genreId": "schrammelmusik",
+      "instrumentId": "guitar"
+    },
+    {
+      "genreId": "schrammelmusik",
+      "instrumentId": "accordion"
+    },
+    {
+      "genreId": "wienerlied",
+      "instrumentId": "violin"
+    },
+    {
+      "genreId": "wienerlied",
+      "instrumentId": "guitar"
+    },
+    {
+      "genreId": "wienerlied",
+      "instrumentId": "accordion"
+    },
+    {
+      "genreId": "iranian-pop",
+      "instrumentId": "synthesizer"
+    },
+    {
+      "genreId": "iranian-pop",
+      "instrumentId": "drum-kit"
     }
   ],
   "genreSources": [
@@ -11447,6 +12285,254 @@
     {
       "genreId": "electrotango",
       "sourceLink": "https://en.wikipedia.org/wiki/Nuevo_tango#Music"
+    },
+    {
+      "genreId": "finnish-tango",
+      "sourceLink": "https://en.wikipedia.org/wiki/Finnish_tango"
+    },
+    {
+      "genreId": "finnish-tango",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Finland"
+    },
+    {
+      "genreId": "iskelma",
+      "sourceLink": "https://en.wikipedia.org/wiki/Schlager_music"
+    },
+    {
+      "genreId": "iskelma",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Finland"
+    },
+    {
+      "genreId": "humppa",
+      "sourceLink": "https://en.wikipedia.org/wiki/Humppa"
+    },
+    {
+      "genreId": "runolaulu",
+      "sourceLink": "https://en.wikipedia.org/wiki/Runic_song"
+    },
+    {
+      "genreId": "runolaulu",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Finland"
+    },
+    {
+      "genreId": "joik",
+      "sourceLink": "https://en.wikipedia.org/wiki/Joik"
+    },
+    {
+      "genreId": "joik",
+      "sourceLink": "https://en.wikipedia.org/wiki/S%C3%A1mi_music"
+    },
+    {
+      "genreId": "cypriot-folk-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Cyprus"
+    },
+    {
+      "genreId": "cypriot-folk-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Culture_of_Northern_Cyprus"
+    },
+    {
+      "genreId": "tsiattista",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tsiattista"
+    },
+    {
+      "genreId": "tsiattista",
+      "sourceLink": "https://ich.unesco.org/en/RL/tsiattista-poetic-duelling-00536"
+    },
+    {
+      "genreId": "gregorian-chant",
+      "sourceLink": "https://en.wikipedia.org/wiki/Gregorian_chant"
+    },
+    {
+      "genreId": "gregorian-chant",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sistine_Chapel_Choir"
+    },
+    {
+      "genreId": "sardana",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sardana"
+    },
+    {
+      "genreId": "sardana",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Andorra"
+    },
+    {
+      "genreId": "oberkrainer",
+      "sourceLink": "https://en.wikipedia.org/wiki/Avsenik_Brothers_Ensemble"
+    },
+    {
+      "genreId": "oberkrainer",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Slovenia"
+    },
+    {
+      "genreId": "kokle-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kokle"
+    },
+    {
+      "genreId": "kokle-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Latvia"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "sourceLink": "https://en.wikipedia.org/wiki/Gusle"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "sourceLink": "https://en.wikipedia.org/wiki/Culture_of_Montenegro"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Kosovo"
+    },
+    {
+      "genreId": "korean-minyo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Arirang"
+    },
+    {
+      "genreId": "korean-minyo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Traditional_music_of_Korea"
+    },
+    {
+      "genreId": "korean-minyo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_North_Korea"
+    },
+    {
+      "genreId": "dennery-segment",
+      "sourceLink": "https://www.caribbean-beat.com/issue-155/dennery-style"
+    },
+    {
+      "genreId": "dennery-segment",
+      "sourceLink": "https://www.largeup.com/2018/01/03/dennery-segment-st-lucia-soca/"
+    },
+    {
+      "genreId": "dennery-segment",
+      "sourceLink": "https://uwispace.sta.uwi.edu/items/78e8c3ef-7315-4eed-8c08-4485ec96a04c"
+    },
+    {
+      "genreId": "wylers",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Saint_Kitts_and_Nevis"
+    },
+    {
+      "genreId": "wylers",
+      "sourceLink": "https://www.press.uchicago.edu/ucp/books/book/chicago/I/bo238885731.html"
+    },
+    {
+      "genreId": "greenlandic-drum-dance",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Greenland"
+    },
+    {
+      "genreId": "greenlandic-drum-dance",
+      "sourceLink": "https://en.wikipedia.org/wiki/Inuit_music"
+    },
+    {
+      "genreId": "adai-adai",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Brunei"
+    },
+    {
+      "genreId": "adai-adai",
+      "sourceLink": "https://en.wikipedia.org/wiki/Adai-adai_(dance)"
+    },
+    {
+      "genreId": "tebe",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tebe_dance"
+    },
+    {
+      "genreId": "tebe",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Timor-Leste"
+    },
+    {
+      "genreId": "mvet",
+      "sourceLink": "https://en.wikipedia.org/wiki/Mvet"
+    },
+    {
+      "genreId": "mvet",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Equatorial_Guinea"
+    },
+    {
+      "genreId": "balwo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Balwo"
+    },
+    {
+      "genreId": "balwo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Somaliland"
+    },
+    {
+      "genreId": "cantonese-opera",
+      "sourceLink": "https://en.wikipedia.org/wiki/Cantonese_opera"
+    },
+    {
+      "genreId": "cantonese-opera",
+      "sourceLink": "https://ich.unesco.org/en/RL/cantonese-opera-00203"
+    },
+    {
+      "genreId": "cantonese-opera",
+      "sourceLink": "https://www.info.gov.hk/gia/general/200910/02/P200910020281.htm"
+    },
+    {
+      "genreId": "canzone-napoletana",
+      "sourceLink": "https://en.wikipedia.org/wiki/Canzone_napoletana"
+    },
+    {
+      "genreId": "irish-traditional-music",
+      "sourceLink": "https://en.wikipedia.org/wiki/Irish_traditional_music"
+    },
+    {
+      "genreId": "sean-nos-singing",
+      "sourceLink": "https://en.wikipedia.org/wiki/Sean-n%C3%B3s_singing"
+    },
+    {
+      "genreId": "schrammelmusik",
+      "sourceLink": "https://en.wikipedia.org/wiki/Schrammelmusik"
+    },
+    {
+      "genreId": "wienerlied",
+      "sourceLink": "https://en.wikipedia.org/wiki/Wienerlied"
+    },
+    {
+      "genreId": "alpine-yodeling",
+      "sourceLink": "https://en.wikipedia.org/wiki/Yodeling"
+    },
+    {
+      "genreId": "alpine-yodeling",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Austria"
+    },
+    {
+      "genreId": "dohori",
+      "sourceLink": "https://en.wikipedia.org/wiki/Dohori"
+    },
+    {
+      "genreId": "dohori",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Nepal"
+    },
+    {
+      "genreId": "tamang-selo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tamang_Selo"
+    },
+    {
+      "genreId": "tamang-selo",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Nepal"
+    },
+    {
+      "genreId": "iranian-pop",
+      "sourceLink": "https://en.wikipedia.org/wiki/Iranian_pop_music"
+    },
+    {
+      "genreId": "cantopop",
+      "sourceLink": "https://en.wikipedia.org/wiki/Music_of_Hong_Kong"
+    },
+    {
+      "genreId": "tallava",
+      "sourceLink": "https://en.wikipedia.org/wiki/Tallava"
+    },
+    {
+      "genreId": "muzica-lautareasca",
+      "sourceLink": "https://patrimoniuimaterial.md/en/node/318"
+    },
+    {
+      "genreId": "kulintang",
+      "sourceLink": "https://en.wikipedia.org/wiki/Kulintang"
+    },
+    {
+      "genreId": "bakhshi",
+      "sourceLink": "https://ich.unesco.org/en/RL/00381"
     }
   ],
   "genreAliases": [
@@ -12377,6 +13463,150 @@
     {
       "genreId": "big-drum",
       "alias": "Nation Dance"
+    },
+    {
+      "genreId": "finnish-tango",
+      "alias": "Suomalainen tango"
+    },
+    {
+      "genreId": "iskelma",
+      "alias": "Finnish schlager"
+    },
+    {
+      "genreId": "runolaulu",
+      "alias": "Runo song"
+    },
+    {
+      "genreId": "runolaulu",
+      "alias": "Kalevala song"
+    },
+    {
+      "genreId": "joik",
+      "alias": "Yoik"
+    },
+    {
+      "genreId": "joik",
+      "alias": "Luohti"
+    },
+    {
+      "genreId": "joik",
+      "alias": "Vuolle"
+    },
+    {
+      "genreId": "joik",
+      "alias": "Vuelie"
+    },
+    {
+      "genreId": "gregorian-chant",
+      "alias": "Plainchant"
+    },
+    {
+      "genreId": "gregorian-chant",
+      "alias": "Plainsong"
+    },
+    {
+      "genreId": "oberkrainer",
+      "alias": "Slovenian polka"
+    },
+    {
+      "genreId": "oberkrainer",
+      "alias": "Gorenjska music"
+    },
+    {
+      "genreId": "kokle-music",
+      "alias": "Kokles"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "alias": "Lahuta"
+    },
+    {
+      "genreId": "gusle-epic-singing",
+      "alias": "Guslarske pjesme"
+    },
+    {
+      "genreId": "korean-minyo",
+      "alias": "Minyo"
+    },
+    {
+      "genreId": "korean-minyo",
+      "alias": "Arirang"
+    },
+    {
+      "genreId": "dennery-segment",
+      "alias": "Lucian Kuduro"
+    },
+    {
+      "genreId": "wylers",
+      "alias": "Wilders"
+    },
+    {
+      "genreId": "wylers",
+      "alias": "Jamband music"
+    },
+    {
+      "genreId": "greenlandic-drum-dance",
+      "alias": "Inuit drum dance"
+    },
+    {
+      "genreId": "tebe",
+      "alias": "Tebe-tebe"
+    },
+    {
+      "genreId": "tebe",
+      "alias": "Tebe dance"
+    },
+    {
+      "genreId": "mvet",
+      "alias": "Mvett"
+    },
+    {
+      "genreId": "balwo",
+      "alias": "Belwo"
+    },
+    {
+      "genreId": "balwo",
+      "alias": "Heelo"
+    },
+    {
+      "genreId": "cantonese-opera",
+      "alias": "Yuet kek"
+    },
+    {
+      "genreId": "cantonese-opera",
+      "alias": "Yueju opera (粵劇)"
+    },
+    {
+      "genreId": "canzone-napoletana",
+      "alias": "Neapolitan song"
+    },
+    {
+      "genreId": "irish-traditional-music",
+      "alias": "Irish trad"
+    },
+    {
+      "genreId": "sean-nos-singing",
+      "alias": "Sean-nós"
+    },
+    {
+      "genreId": "wienerlied",
+      "alias": "Viennese song"
+    },
+    {
+      "genreId": "alpine-yodeling",
+      "alias": "Yodel"
+    },
+    {
+      "genreId": "alpine-yodeling",
+      "alias": "Jodel"
+    },
+    {
+      "genreId": "dohori",
+      "alias": "Lok dohori"
+    },
+    {
+      "genreId": "iranian-pop",
+      "alias": "Persian pop"
     }
   ],
   "exampleSongs": [
