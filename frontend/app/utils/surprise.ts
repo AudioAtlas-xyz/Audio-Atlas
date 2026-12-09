@@ -43,12 +43,12 @@ type Geometry
  */
 export function countryCentre(geometry: Geometry | null | undefined): { lat: number, lng: number } | null {
   if (!geometry) return null
-  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
 
   let best: { lat: number, lng: number, area: number } | null = null
   for (const polygon of polygons) {
     const ring = polygon[0]
-    if (!ring?.length) continue
+    if (!ring || ring.length === 0) continue
     const lats = ring.map(p => p[1])
     let lngs = ring.map(p => p[0])
     // A ring that spans more than half the world crosses the antimeridian.

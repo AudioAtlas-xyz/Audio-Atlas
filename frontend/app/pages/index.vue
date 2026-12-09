@@ -243,9 +243,8 @@ async function takeMeSomewhere() {
   surprising.value = true
   surpriseError.value = null
   try {
-    const counts = Object.keys(genreCounts.value ?? {}).length
-      ? genreCounts.value!
-      : await api<Record<string, number>>('/countries')
+    const known = genreCounts.value ?? {}
+    const counts = Object.keys(known).length ? known : await api<Record<string, number>>('/countries')
     const tried = new Set<string>(selectedCountryId.value ? [selectedCountryId.value] : [])
     // A country's genres may have no example songs yet: try a few before giving up.
     for (let attempt = 0; attempt < 6; attempt++) {
@@ -259,7 +258,7 @@ async function takeMeSomewhere() {
       if (showOnboarding.value) startExploring()
       nowPlaying.play(playable, null, country.name)
       await router.push({ query: { country: iso } })
-      flyToCountry(iso)
+      void flyToCountry(iso)
       return
     }
     surpriseError.value = 'Couldn\'t find a country to play just now. Try again.'
