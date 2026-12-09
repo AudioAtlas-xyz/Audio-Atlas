@@ -25,6 +25,37 @@ useSeoMeta({
         </p>
       </section>
 
+      <!-- Why it exists -->
+      <section>
+        <h2>Why it exists</h2>
+        <p>
+          Much of the world’s music is poorly documented. Knowledge about a genre often
+          lives with a few musicians, a handful of recordings or a single community, and
+          it can fade when they do. What is written down is scattered across languages
+          and sources, and the music that streaming services and charts favour tends to
+          crowd out the rest.
+        </p>
+        <p>
+          Audio Atlas gathers that knowledge in one open place: where a genre comes from,
+          how it sounds, what it grew out of and what grew out of it, with its sources and
+          an example to listen to. Every entry is reviewed by curators, including for how
+          it represents the people whose music it is, and the text is free to reuse for
+          non-commercial purposes.
+        </p>
+      </section>
+
+      <!-- Origin -->
+      <section>
+        <h2>Where it came from</h2>
+        <p>
+          Audio Atlas is an independent, non-commercial project. In 2025, students at the
+          IT University of Copenhagen volunteered their time to help build its first
+          version, and we are grateful for their work. Today it is run by a small
+          volunteer team, and it grows through contributions from people around the world
+          who know and love their music.
+        </p>
+      </section>
+
       <!-- How it works -->
       <section>
         <h2>How it Works</h2>
@@ -71,7 +102,14 @@ useSeoMeta({
         <h2>Open Source</h2>
         <p>
           Audio Atlas is fully open source. The code is licensed under MIT,
-          and all contributed content is licensed under CC BY-SA 4.0.
+          and all content is licensed under
+          <a
+            href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-green"
+          >CC BY-NC-SA 4.0</a>:
+          you may share and adapt it for non-commercial purposes, with credit, under the same licence.
         </p>
         <p>
           We believe knowledge about the world’s music should be freely accessible.
