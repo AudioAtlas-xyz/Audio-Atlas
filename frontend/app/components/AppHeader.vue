@@ -86,6 +86,12 @@ onBeforeUnmount(() => {
           >{{ savedCount }}</span>
         </NuxtLink>
         <template v-if="user">
+          <NuxtLink
+            to="/contributions"
+            class="contrib-link"
+          >
+            Contributions
+          </NuxtLink>
           <span class="user-name" @click="openAccount">
             {{ user.username || user.email }}
           </span>
@@ -174,6 +180,14 @@ onBeforeUnmount(() => {
               @click="menuOpen = false"
             >
               Contribute a genre
+            </NuxtLink>
+            <NuxtLink
+              to="/contributions"
+              class="drawer-link"
+              @click="menuOpen = false"
+            >
+              <UIcon name="i-lucide-list-checks" class="drawer-link__icon" />
+              Your contributions
             </NuxtLink>
             <button
               class="drawer-link drawer-link--account"
@@ -320,6 +334,18 @@ onBeforeUnmount(() => {
     justify-content: flex-end;
     align-items: center;
     gap: 0.75rem;
+  }
+
+  .contrib-link {
+    font-size: 0.9rem;
+    color: var(--color-label);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .contrib-link:hover,
+  .contrib-link.router-link-active {
+    color: var(--color-ink);
   }
 
   .user-name {

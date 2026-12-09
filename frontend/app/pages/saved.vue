@@ -100,6 +100,12 @@ const playAll = (shuffle = false) => {
       class="mb-6"
     />
 
+    <AccountTabs
+      v-if="user"
+      class="mb-8"
+      :saved-count="saved.count.value"
+    />
+
     <section class="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
       <div>
         <h1 class="font-display text-5xl tracking-[-0.03em] text-space-50 sm:text-[52px]">

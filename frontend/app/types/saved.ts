@@ -18,3 +18,19 @@ export interface MergeSavedResult {
   skipped: number
   total: number
 }
+
+/** One of your own submissions, from /api/user/contributions. */
+export interface MyContribution {
+  id: string
+  kind: 'new' | 'edit'
+  name: string
+  status: 'pending' | 'approved' | 'rejected' | 'on-hold'
+  submittedAt: string
+  reviewedAt?: string | null
+  rejectionReason?: string | null
+  guidelineRef?: string | null
+  curatorNote?: string | null
+  /** Name of the live genre it created or changed; null when there is no page to link to. */
+  liveGenreName?: string | null
+  countries: string[]
+}

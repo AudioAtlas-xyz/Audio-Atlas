@@ -149,7 +149,8 @@ export default defineNuxtConfig({
     '/submission-form3': { robots: false },
     '/submission-suggest': { robots: false },
     // Personal and private: a static shell filled in the browser, never indexed.
-    '/saved': { prerender: true, robots: false }
+    '/saved': { prerender: true, robots: false },
+    '/contributions': { prerender: true, robots: false }
   },
 
   compatibilityDate: '2025-01-15',
