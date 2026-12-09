@@ -1,11 +1,22 @@
 <script setup lang="ts">
 /**
- * First-visit hints, shown as a small card beside the globe rather than a
- * modal over it: the globe is the product, so a first-time visitor sees it
- * spinning and can click a country straight away. Fades in a moment after
- * load so the globe arrives first.
+ * First-visit card, beside the globe rather than a modal over it: the globe is
+ * the product, so a first-time visitor sees it spinning and can click a
+ * country straight away. Its main button does something rather than explain:
+ * "Take me somewhere" flies to a country and starts playing its music.
+ * Fades in a moment after load so the globe arrives first.
  */
-const emit = defineEmits<{ (e: 'dismiss'): void }>()
+defineProps<{
+  /** Countries with at least one genre; null until known. */
+  countryCount: number | null
+  busy: boolean
+  error: string | null
+}>()
+
+const emit = defineEmits<{
+  dismiss: []
+  surprise: []
+}>()
 </script>
 
 <template>
@@ -29,43 +40,44 @@ const emit = defineEmits<{ (e: 'dismiss'): void }>()
       id="onboarding-title"
       class="title"
     >
-      Welcome to Audio Atlas
+      Hear the world's music
     </h2>
     <p class="tagline">
-      A living map of the world's music
+      <template v-if="countryCount">
+        Genres from {{ countryCount }} countries, mapped by people who love them.
+      </template>
+      <template v-else>
+        A living map of the world's music, mapped by people who love it.
+      </template>
+      Not sure where to start?
     </p>
-
-    <ul class="features">
-      <li class="feature">
-        <UIcon
-          name="i-lucide-globe"
-          class="feature__icon"
-        />
-        <span>Spin the globe and click any country to hear its music</span>
-      </li>
-      <li class="feature">
-        <UIcon
-          name="i-lucide-search"
-          class="feature__icon"
-        />
-        <span>Search across cultures, eras and continents</span>
-      </li>
-      <li class="feature">
-        <UIcon
-          name="i-lucide-square-pen"
-          class="feature__icon"
-        />
-        <span>Sign in to contribute genres and suggest edits</span>
-      </li>
-    </ul>
 
     <button
       type="button"
       class="cta"
-      @click="emit('dismiss')"
+      :disabled="busy"
+      :aria-busy="busy"
+      @click="emit('surprise')"
     >
-      Got it
+      <UIcon
+        :name="busy ? 'i-lucide-loader-circle' : 'i-lucide-play'"
+        class="cta__icon"
+        :class="{ 'cta__icon--spin': busy }"
+      />
+      {{ busy ? 'Finding somewhere…' : 'Take me somewhere' }}
     </button>
+
+    <p
+      v-if="error"
+      class="error"
+      role="alert"
+    >
+      {{ error }}
+    </p>
+
+    <p class="hint">
+      Or spin the globe and click any country.
+    </p>
   </aside>
 </template>
 
@@ -118,58 +130,79 @@ const emit = defineEmits<{ (e: 'dismiss'): void }>()
 .title {
   margin: 0 1.5rem 0.2rem 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   font-weight: 500;
   line-height: 1.2;
   color: var(--color-ink);
 }
 
 .tagline {
-  margin: 0 0 0.9rem;
-  font-size: 0.8rem;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--color-label);
 }
 
-.features {
-  list-style: none;
-  margin: 0 0 1rem;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.feature {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  font-size: 0.82rem;
-  line-height: 1.4;
-  color: var(--color-space-50);
-}
-
-.feature__icon {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex-shrink: 0;
-  margin-top: 0.12rem;
-  color: var(--color-aurora);
-}
-
 .cta {
-  padding: 0.45rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 2.9rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-aurora);
-  color: var(--color-bg);
-  font-size: 0.82rem;
-  font-weight: 700;
+  color: var(--color-on-aurora);
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
 
 .cta:hover {
-  opacity: 0.88;
+  opacity: 0.9;
+}
+
+.cta:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.cta:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 2px;
+}
+
+.cta__icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.cta__icon--spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta__icon--spin { animation: none; }
+}
+
+.error {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-danger);
+}
+
+.hint {
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--color-meta);
 }
 
 @media (max-width: 640px) {

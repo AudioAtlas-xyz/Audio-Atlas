@@ -194,7 +194,7 @@ useSeoMeta({
             attributed to "Deleted User" rather than your username.
           </li>
           <li>
-            Contributed content is retained because it is licensed under CC BY-SA 4.0
+            Contributed content is retained because it is licensed under CC BY-NC-SA 4.0
             and serves the public knowledge base. By submitting content, you grant
             this licence, which survives account deletion.
           </li>

@@ -5,6 +5,8 @@ import Globe from '@/components/Globe.vue'
 import CountryPanel from '@/components/CountryPanel.vue'
 import ContinentPanel from '@/components/ContinentPanel.vue'
 import { CONTINENTS, CONTINENT_VIEWS, groupingPath } from '~/utils/geography'
+import { countryCentre, pickSurpriseCountry } from '~/utils/surprise'
+import type { Country } from '~/types/country'
 
 useSeoMeta({
   title: 'Audio Atlas — A living map of the world\'s music',
@@ -186,6 +188,87 @@ function startExploring() {
   localStorage.setItem('audio_atlas_onboarded', '1')
   showOnboarding.value = false
 }
+
+/**
+ * "Take me somewhere": pick a country with music, fly the globe to it, open
+ * its panel and start playing one of its genres. The country is picked first
+ * and the genre second (see utils/surprise.ts), so first impressions spread
+ * across the map instead of landing on the biggest catalogues.
+ */
+const genreCounts = useLazyAsyncData(
+  'globe-genre-counts',
+  () => api<Record<string, number>>('/countries'),
+  { server: false, default: () => ({}) }
+).data
+
+// Countries with at least one genre, for the first-visit card.
+const mappedCountryCount = computed(() => {
+  const n = Object.values(genreCounts.value ?? {}).filter(count => count > 0).length
+  return n || null
+})
+
+const nowPlaying = useNowPlaying()
+const surprising = ref(false)
+const surpriseError = ref<string | null>(null)
+
+type Shape = { properties?: { iso_a3?: string }, geometry?: Parameters<typeof countryCentre>[0] }
+type Marker = { iso_a3?: string, lat: number, lng: number }
+let shapes: Promise<[{ features: Shape[] }, Marker[]]> | null = null
+const loadShapes = () => {
+  // The globe has already fetched both files, so these come from the cache.
+  shapes ??= Promise.all([
+    fetch('/countries.geojson').then(r => r.json()),
+    fetch('/tiny-country-markers.json').then(r => r.json())
+  ])
+  shapes.catch(() => {
+    shapes = null
+  })
+  return shapes
+}
+
+const flyToCountry = async (iso: string) => {
+  try {
+    const [geo, markers] = await loadShapes()
+    const feature = geo.features.find(f => f.properties?.iso_a3?.toUpperCase() === iso)
+    const marker = markers.find(m => m.iso_a3?.toUpperCase() === iso)
+    const centre = countryCentre(feature?.geometry) ?? (marker ? { lat: marker.lat, lng: marker.lng } : null)
+    if (centre) globeFocus.value = { ...centre, altitude: 1.9 }
+  } catch {
+    // The panel and the music still open; the globe just stays where it is.
+  }
+}
+
+async function takeMeSomewhere() {
+  if (surprising.value) return
+  surprising.value = true
+  surpriseError.value = null
+  try {
+    const known = genreCounts.value ?? {}
+    const counts = Object.keys(known).length ? known : await api<Record<string, number>>('/countries')
+    const tried = new Set<string>(selectedCountryId.value ? [selectedCountryId.value] : [])
+    // A country's genres may have no example songs yet: try a few before giving up.
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const iso = pickSurpriseCountry(counts, tried)
+      if (!iso) break
+      tried.add(iso)
+      const country = await api<Country>(`/countries/${iso}`)
+      const playable = (country.genres ?? []).filter(g => g.exampleSongYoutubeId)
+      if (playable.length < 2) continue
+
+      if (showOnboarding.value) startExploring()
+      nowPlaying.play(playable, null, country.name)
+      await router.push({ query: { country: iso } })
+      void flyToCountry(iso)
+      return
+    }
+    surpriseError.value = 'Couldn\'t find a country to play just now. Try again.'
+  } catch {
+    // Say the atlas couldn't be reached, distinctly from "found nothing".
+    surpriseError.value = 'Couldn\'t reach the atlas. Check your connection and try again.'
+  } finally {
+    surprising.value = false
+  }
+}
 </script>
 
 <template>
@@ -251,7 +334,29 @@ function startExploring() {
       >
         {{ name }}
       </NuxtLink>
+      <ClientOnly>
+        <button
+          type="button"
+          class="continent-chip surprise-chip"
+          :disabled="surprising"
+          :aria-busy="surprising"
+          @click="takeMeSomewhere"
+        >
+          <UIcon
+            :name="surprising ? 'i-lucide-loader-circle' : 'i-lucide-shuffle'"
+            class="surprise-chip__icon"
+          />
+          Surprise me
+        </button>
+      </ClientOnly>
     </nav>
+    <p
+      v-if="surpriseError && !showOnboarding"
+      class="surprise-error"
+      role="alert"
+    >
+      {{ surpriseError }}
+    </p>
 
     <!-- Re-open the explainer; the card is otherwise first-visit only. -->
     <button
@@ -288,7 +393,11 @@ function startExploring() {
     <ClientOnly>
       <OnboardingCard
         v-if="showOnboarding"
+        :country-count="mappedCountryCount"
+        :busy="surprising"
+        :error="surpriseError"
         @dismiss="startExploring"
+        @surprise="takeMeSomewhere"
       />
     </ClientOnly>
   </div>
@@ -374,6 +483,39 @@ function startExploring() {
 
 .continent-chip--active:hover {
   color: var(--color-on-aurora);
+}
+
+.surprise-chip {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  border-color: color-mix(in srgb, var(--color-aurora) 70%, transparent);
+  color: var(--color-accent-soft);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.surprise-chip:disabled {
+  cursor: progress;
+}
+
+.surprise-chip__icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.surprise-error {
+  position: fixed;
+  z-index: 4;
+  top: 6.6rem;
+  left: 1.5rem;
+  max-width: calc(100vw - 3rem);
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-danger);
+  font-size: 0.8rem;
 }
 
 /* Phones: one row that scrolls sideways under the header. */
