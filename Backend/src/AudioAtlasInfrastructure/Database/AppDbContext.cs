@@ -34,6 +34,11 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<Genre> Genres => Set<Genre>();
 
     /// <summary>
+    /// Genres users have saved (the "FavoriteGenre" join table).
+    /// </summary>
+    public DbSet<FavoriteGenre> FavoriteGenres => Set<FavoriteGenre>("FavoriteGenre");
+
+    /// <summary>
     /// Alternative names for genres.
     /// </summary>
     public DbSet<GenreAlias> GenreAliases => Set<GenreAlias>();

@@ -111,21 +111,23 @@ public class GenreConfiguration : IEntityTypeConfiguration<AudioAtlasDomain.Genr
         /// </summary>
         builder.HasMany(x => x.Favoritees)
             .WithMany(x => x.FavoriteGenres)
-            .UsingEntity<Dictionary<string, object>>(
+            .UsingEntity<FavoriteGenre>(
                 "FavoriteGenre",
                 j => j
                     .HasOne<ApplicationUser>()
                     .WithMany()
-                    .HasForeignKey("UserId")
+                    .HasForeignKey(f => f.UserId)
                     .OnDelete(DeleteBehavior.Cascade),
                 j => j
                     .HasOne<AudioAtlasDomain.Genres.Genre>()
                     .WithMany()
-                    .HasForeignKey("GenreId")
+                    .HasForeignKey(f => f.GenreId)
                     .OnDelete(DeleteBehavior.Cascade),
                 j =>
                 {
-                    j.HasKey("UserId", "GenreId");
+                    j.HasKey(f => new { f.UserId, f.GenreId });
+                    j.Property(f => f.SavedAt).HasDefaultValueSql("GETUTCDATE()");
+                    j.HasIndex(f => new { f.UserId, f.SavedAt });
                 });
 
         /// <summary>

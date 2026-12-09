@@ -230,17 +230,19 @@ const errorMessage = computed(() => {
                 >
                   <!-- Play sits beside the link, not inside it: a button nested
                        in an <a> is invalid and would also navigate. -->
-                  <UButton
-                    v-if="genre.exampleSongYoutubeId"
-                    :icon="nowPlayingId === genre.id ? 'i-lucide-audio-lines' : 'i-lucide-play'"
-                    variant="ghost"
-                    color="primary"
-                    size="sm"
-                    class="absolute right-3 top-3 z-[1]"
-                    :aria-label="`Play ${genre.name}`"
-                    :aria-pressed="nowPlayingId === genre.id"
-                    @click="play(genre.id)"
-                  />
+                  <div class="absolute right-2 top-2 z-[1] flex items-center">
+                    <UButton
+                      v-if="genre.exampleSongYoutubeId"
+                      :icon="nowPlayingId === genre.id ? 'i-lucide-audio-lines' : 'i-lucide-play'"
+                      variant="ghost"
+                      color="primary"
+                      size="sm"
+                      :aria-label="`Play ${genre.name}`"
+                      :aria-pressed="nowPlayingId === genre.id"
+                      @click="play(genre.id)"
+                    />
+                    <SaveGenreButton :genre="genre" />
+                  </div>
                   <NuxtLink
                     :to="genrePath(genre)"
                     class="block transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-soft"
@@ -249,7 +251,7 @@ const errorMessage = computed(() => {
                          is 3.95:1, below AA. space-50 on the same background is 5.71:1. -->
                     <UCard class="border border-border bg-surface shadow-none transition-all duration-200 hover:border-aurora hover:text-space-50 hover:bg-aurora-dim">
                       <div class="space-y-2">
-                        <h5 class="pr-8 text-base font-semibold text-space-50">
+                        <h5 class="pr-20 text-base font-semibold text-space-50">
                           {{ genre.name }}
                         </h5>
                         <p

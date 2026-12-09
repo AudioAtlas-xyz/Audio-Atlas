@@ -46,7 +46,7 @@ cd Backend && dotnet test    # whole suite
 
 | Check | Baseline |
 |---|---|
-| `dotnet test` | **135 passing, 0 failing** |
+| `dotnet test` | **159 passing, 0 failing** |
 | `npm run typecheck` | **2 errors**, both pre-existing in `app/pages/admin/users.vue` (readonly array → `SelectMenuItem[]`) |
 | `npm run check:contrast` | **0 sub-AA colours** — must stay at zero |
 | `npm run lint` | a few pre-existing errors (e.g. `Footer` multi-word name, two `Globe.vue` brace-style). Establish the baseline with `git stash` + re-run before blaming your change. |

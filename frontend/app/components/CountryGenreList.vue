@@ -82,7 +82,7 @@ const play = (genreId: string) => nowPlaying.play(playable.value, genreId, props
         <NuxtLink
           :to="genrePath(genre)"
           class="group block rounded-sm py-3 pl-2 transition-colors hover:bg-surface-2"
-          :class="genre.exampleSongYoutubeId ? 'pr-14' : 'pr-2'"
+          :class="genre.exampleSongYoutubeId ? 'pr-24' : 'pr-14'"
         >
           <span class="flex items-baseline gap-2">
             <span class="font-display text-lg leading-tight text-space-50 group-hover:text-accent-soft">
@@ -102,17 +102,20 @@ const play = (genreId: string) => nowPlaying.play(playable.value, genreId, props
             {{ firstSentence(genre.description) }}
           </span>
         </NuxtLink>
-        <UButton
-          v-if="genre.exampleSongYoutubeId"
-          :icon="nowPlaying.currentId.value === genre.id ? 'i-lucide-audio-lines' : 'i-lucide-play'"
-          color="neutral"
-          variant="outline"
-          size="sm"
-          class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full"
-          :aria-label="`Play ${genre.name}`"
-          :aria-pressed="nowPlaying.currentId.value === genre.id"
-          @click="play(genre.id)"
-        />
+        <div class="absolute right-1 top-1/2 flex -translate-y-1/2 items-center gap-1">
+          <UButton
+            v-if="genre.exampleSongYoutubeId"
+            :icon="nowPlaying.currentId.value === genre.id ? 'i-lucide-audio-lines' : 'i-lucide-play'"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            class="rounded-full"
+            :aria-label="`Play ${genre.name}`"
+            :aria-pressed="nowPlaying.currentId.value === genre.id"
+            @click="play(genre.id)"
+          />
+          <SaveGenreButton :genre="genre" />
+        </div>
       </li>
     </ul>
 
