@@ -321,6 +321,7 @@ async function takeMeSomewhere() {
     <!-- Continents: a quick way into each continent from the globe. -->
     <nav
       class="continent-chips"
+      :class="{ 'continent-chips--beside-panel': selectedCountryId || selectedContinent }"
       aria-label="Explore by continent"
     >
       <NuxtLink
@@ -447,15 +448,28 @@ async function takeMeSomewhere() {
   text-decoration: underline;
 }
 
+/* Centred under the header, over the middle of the globe. */
 .continent-chips {
   position: fixed;
   z-index: 4;
   top: 4.25rem;
   left: 1.5rem;
+  right: 1.5rem;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.4rem;
-  max-width: calc(100vw - 3rem);
+  pointer-events: none;
+}
+
+.continent-chips > * {
+  pointer-events: auto;
+}
+
+/* With a side panel open (at most 28rem wide), centre them over the globe,
+   which moves into the space beside the panel. */
+.continent-chips--beside-panel {
+  right: calc(min(28rem, 100vw) + 1.5rem);
 }
 
 .continent-chip {
@@ -508,8 +522,10 @@ async function takeMeSomewhere() {
   position: fixed;
   z-index: 4;
   top: 6.6rem;
-  left: 1.5rem;
+  left: 50%;
+  width: max-content;
   max-width: calc(100vw - 3rem);
+  transform: translateX(-50%);
   margin: 0;
   padding: 0.4rem 0.75rem;
   border-radius: 8px;
@@ -525,7 +541,8 @@ async function takeMeSomewhere() {
     left: 0;
     right: 0;
     flex-wrap: nowrap;
-    max-width: none;
+    justify-content: flex-start;
+    pointer-events: auto;
     padding: 0 1rem;
     overflow-x: auto;
     scrollbar-width: none;
