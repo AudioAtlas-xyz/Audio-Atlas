@@ -50,7 +50,10 @@ onBeforeUnmount(() => {
 
 <template>
   <header class="app-header">
-    <GlassPanel class="nav-panel">
+    <GlassPanel
+      class="nav-panel"
+      :hover="false"
+    >
       <!-- Brand — always visible -->
       <div class="left">
         <NuxtLink to="/" class="brand" @click="menuOpen = false">
@@ -247,13 +250,17 @@ onBeforeUnmount(() => {
   justify-content: center;
 }
 
-.nav-panel {
+/* Edge to edge at every width, like the footer: no side borders or rounded
+   corners, only the rule along the bottom. Scoped under .app-header to beat
+   GlassPanel's own border and radius. */
+.app-header .nav-panel {
   display: grid;
   align-items: center;
   width: 100%;
-  max-width: 90rem;
   height: 3.5rem;
+  border: 0;
   border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
 }
 
 .brand {
@@ -278,7 +285,9 @@ onBeforeUnmount(() => {
 @media (min-width: 768px) {
   .nav-panel {
     grid-template-columns: 1fr auto 1fr;
-    padding: 0 3rem;
+    /* The brand link has 0.8rem of its own padding, so its text lines up
+       with the continent chips and "How it works" at 1.5rem. */
+    padding: 0 1.5rem 0 0.7rem;
   }
 
   .left {
