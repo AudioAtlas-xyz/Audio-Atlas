@@ -87,9 +87,18 @@ export interface DiscoveryPanel {
   topSearches: SearchTerm[]
 }
 
+export interface MonthlyCost {
+  month: string
+  amount?: number | null
+}
+
 export interface CostPanel {
+  status: 'ok' | 'manual' | 'notConfigured' | 'unavailable'
   azureMonthlySpend?: number | null
-  source: string
+  currency?: string | null
+  months: MonthlyCost[]
+  message?: string | null
+  retrievedAt?: string | null
 }
 
 export interface DashboardResponse {
