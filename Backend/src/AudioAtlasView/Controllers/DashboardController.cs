@@ -18,20 +18,20 @@ public class DashboardController : ControllerBase
     private readonly IPipelineQueryService _pipeline;
     private readonly ICommunityQueryService _community;
     private readonly IDiscoveryQueryService _discovery;
-    private readonly IConfiguration _config;
+    private readonly IAzureCostService _cost;
 
     public DashboardController(
         ICatalogueQueryService catalogue,
         IPipelineQueryService pipeline,
         ICommunityQueryService community,
         IDiscoveryQueryService discovery,
-        IConfiguration config)
+        IAzureCostService cost)
     {
         _catalogue = catalogue;
         _pipeline = pipeline;
         _community = community;
         _discovery = discovery;
-        _config = config;
+        _cost = cost;
     }
 
     /// <summary>
@@ -49,7 +49,7 @@ public class DashboardController : ControllerBase
     /// | from / to | Pipeline (ReviewedAt window), Discovery (OccurredAt window), Community newSignupsThisMonth is always the current calendar month |
     ///
     /// **Point-in-time values (ignore from/to):** queueDepth, oldestPendingAgeDays, approvedThisMonth,
-    /// approvedLastMonth, rejectedThisMonth, rejectedLastMonth, sensitivityHolds.
+    /// approvedLastMonth, rejectedThisMonth, rejectedLastMonth, sensitivityHolds, and everything under cost.
     /// </remarks>
     /// <param name="filter">Optional filter parameters. All fields are nullable; omit any you don't need.</param>
     /// <param name="ct">Cancellation token.</param>
@@ -70,8 +70,7 @@ public class DashboardController : ControllerBase
         var community = await _community.GetAsync(filter, ct);
         var discovery = await _discovery.GetAsync(filter, ct);
 
-        var azureSpendRaw = _config["Admin:AzureMonthlySpend"];
-        decimal? azureSpend = decimal.TryParse(azureSpendRaw, out var parsed) ? parsed : null;
+        var cost = await _cost.GetAsync(ct);
 
         return Ok(new DashboardResponse
         {
@@ -80,11 +79,7 @@ public class DashboardController : ControllerBase
             Pipeline = pipeline,
             Community = community,
             Discovery = discovery,
-            Cost = new CostPanel
-            {
-                AzureMonthlySpend = azureSpend,
-                Source = "manual"
-            }
+            Cost = cost
         });
     }
 }

@@ -191,13 +191,47 @@ public class SearchTermDto
 
 // ── Cost ──────────────────────────────────────────────────────────────────
 
+public static class CostStatus
+{
+    /// <summary>Figures came from Azure Cost Management.</summary>
+    public const string Ok = "ok";
+
+    /// <summary>The figure is the hand-entered Admin:AzureMonthlySpend, not from Azure.</summary>
+    public const string Manual = "manual";
+
+    /// <summary>The API has no managed identity or subscription to ask with.</summary>
+    public const string NotConfigured = "notConfigured";
+
+    /// <summary>Azure was asked and did not give a usable answer.</summary>
+    public const string Unavailable = "unavailable";
+}
+
 public class CostPanel
 {
-    /// <summary>
-    /// Read from config key Admin:AzureMonthlySpend. Null if not configured.
-    /// This is a manually maintained figure — not retrieved from Azure Monitor.
-    /// </summary>
+    /// <summary>One of <see cref="CostStatus"/>.</summary>
+    public string Status { get; set; } = CostStatus.NotConfigured;
+
+    /// <summary>This month so far. Null means "not known", never zero.</summary>
     public decimal? AzureMonthlySpend { get; set; }
 
-    public string Source { get; set; } = "manual";
+    /// <summary>ISO currency code Azure bills in. Null when Azure returned no figures.</summary>
+    public string? Currency { get; set; }
+
+    /// <summary>Oldest first, ending with the current month. Empty unless Status is "ok".</summary>
+    public List<MonthlyCostDto> Months { get; set; } = [];
+
+    /// <summary>What to fix, in words an admin can act on. Null when Status is "ok".</summary>
+    public string? Message { get; set; }
+
+    /// <summary>When Azure was asked (UTC). Answers are cached for several hours.</summary>
+    public DateTime? RetrievedAt { get; set; }
+}
+
+public class MonthlyCostDto
+{
+    /// <summary>yyyy-MM</summary>
+    public string Month { get; set; } = string.Empty;
+
+    /// <summary>Null when Azure returned no row for the month.</summary>
+    public decimal? Amount { get; set; }
 }

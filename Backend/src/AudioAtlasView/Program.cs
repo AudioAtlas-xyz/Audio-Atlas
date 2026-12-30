@@ -74,6 +74,10 @@ builder.Services.AddScoped<IPipelineQueryService, PipelineQueryService>();
 builder.Services.AddScoped<ICommunityQueryService, CommunityQueryService>();
 builder.Services.AddScoped<IDiscoveryQueryService, DiscoveryQueryService>();
 
+// Singleton: it holds the cached answer from Azure Cost Management between requests.
+builder.Services.AddHttpClient(AzureCostService.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
+builder.Services.AddSingleton<IAzureCostService, AzureCostService>();
+
 builder.Services.AddHostedService<SupplementalSeedBackgroundService>();
 
 builder.Services.AddControllers()

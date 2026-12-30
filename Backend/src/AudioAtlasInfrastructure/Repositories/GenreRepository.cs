@@ -63,6 +63,8 @@ public class GenreRepository : IGenreRepository
             .Include(g => g.Sources)
             .Include(g => g.Countries)
             .Include(g => g.Instruments)
+            // One query per list. Joined, the list sizes multiply: Indie Rock took 18 s in production.
+            .AsSplitQuery()
             .Where(g => g.Id == id)
             .Single();
     }

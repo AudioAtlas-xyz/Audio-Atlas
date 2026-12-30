@@ -46,7 +46,7 @@ cd Backend && dotnet test    # whole suite
 
 | Check | Baseline |
 |---|---|
-| `dotnet test` | **159 passing, 0 failing** |
+| `dotnet test` | **170 passing, 0 failing** |
 | `npm run typecheck` | **2 errors**, both pre-existing in `app/pages/admin/users.vue` (readonly array → `SelectMenuItem[]`) |
 | `npm run check:contrast` | **0 sub-AA colours** — must stay at zero |
 | `npm run lint` | a few pre-existing errors (e.g. `Footer` multi-word name, two `Globe.vue` brace-style). Establish the baseline with `git stash` + re-run before blaming your change. |
@@ -138,6 +138,9 @@ A backend-only run of PRs can leave a frontend break undetected for weeks.
   archived rows must call `.IgnoreQueryFilters()`.
 - `Genre.RowVersion` is a SQL `rowversion` concurrency token; the admin PUT sends it and gets a 409 on
   conflict.
+- Dashboard Azure spend comes from `AzureCostService`: the App Service's managed identity, holding **Cost
+  Management Reader** on the subscription, asks the Cost Management API (cached 6 h). No secret or setting needed;
+  `Admin__AzureSubscriptionId` overrides which subscription. Log marker on failure: `AzureCostFailed`.
 - **Never store a URL where an ID belongs.** `ExampleSongYoutubeId` holds the bare 11-char video ID,
   parsed by `AudioAtlasApplication.Media.YouTubeVideo.TryParseId`, because the value ends up in an
   iframe `src`. Same parser is used by both the submission path and the admin PUT.
