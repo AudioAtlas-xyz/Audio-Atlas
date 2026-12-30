@@ -16,7 +16,8 @@ Quality wins over the number: if only 14 pass, submit 14 and say so.
 
 Keep working files outside the repository.
 
-1. `python3 content-team/atlas.py worklist work.json`. If it exits non-zero, stop and report that the run could not
+1. `python3 content-team/atlas.py worklist work.json`. Each `atlas.py` command reads the whole
+   catalogue and takes two to four minutes. If it exits non-zero, stop and report that the run could not
    start. If `awaitingReview` is 60 or more, skip the run and say the queue is full.
 2. Read `decided` in the worklist. Rejection reasons and curator notes are the best guide to what to change today.
 3. Run the finder and the improver as separate agents, in batches of about five entries. Aim for about 24 drafts,

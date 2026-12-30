@@ -22,5 +22,13 @@ Give each draft `"verdict": "pass"` or `"fail"` with short notes. Fail it if any
 
    Flag it when unsure. Fail a draft that describes restricted texts, songs or rites in detail.
 
-You may fix wording, sensitivity and exact names yourself. A claim without support has to go back to the writer or be
-removed.
+## Judgement calls
+
+- **Fixing:** you may fix wording, sensitivity and exact names, delete an unsupported claim, and drop an irrelevant
+  source, then judge the corrected draft. If it needs new facts or sources, such as a missing origin account, return
+  "fail" and say what to add. The writer adds it and a different checker looks at it, so nobody checks their own text.
+- **Thin support:** history that rests on one page, or only on Wikipedia, must be worded as that source's account or
+  cut. Pages that copy Wikipedia are not a second source.
+- **Disputed ritual roots:** flag sensitivity for how the music is used today. A public festival with contested ritual
+  roots is not flagged, but say so in the notes so the curator can decide.
+- **Countries:** list where the genre arose or has its own established tradition, not everywhere it is performed.
