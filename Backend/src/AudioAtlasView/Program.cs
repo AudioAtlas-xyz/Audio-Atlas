@@ -197,6 +197,9 @@ builder.Services.AddAuthentication(options =>
         }
     };
 })
+// Not the default scheme: only AgentSubmissionsController accepts it.
+.AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, AudioAtlasView.ContentAgentKeyHandler>(
+    AudioAtlasApplication.ContentAgent.Scheme, null)
 .AddGoogle(options =>
 {
     options.ClientId = builder.Configuration["Authentication:Google:ClientId"]!;
