@@ -414,14 +414,20 @@ public class SubmissionService : ISubmissionService
         var subGenreIds = distinctIds(request.SubGenreIds ?? []);
         var predecessorGenreIds = distinctIds(request.PredecessorGenreIds ?? []);
 
-        if (string.IsNullOrWhiteSpace(normalizedGenreName))
+        // An edit suggestion has no name of its own, and an empty description or
+        // country list means "leave unchanged", so those are only required of new genres.
+        var isEditSuggestion = submission.TargetGenreId.HasValue;
+
+        if (isEditSuggestion)
+            normalizedGenreName = null;
+        else if (string.IsNullOrWhiteSpace(normalizedGenreName))
             errors["newGenreName"] = ["New genre name is required."];
         else if (normalizedGenreName.Length > MaxNameLength)
             errors["newGenreName"] = [$"New genre name must be at most {MaxNameLength} characters."];
 
-        if (string.IsNullOrWhiteSpace(normalizedDescription))
+        if (!isEditSuggestion && string.IsNullOrWhiteSpace(normalizedDescription))
             errors["description"] = ["Description is required."];
-        else if (normalizedDescription.Length > MaxDescriptionLength)
+        else if (normalizedDescription is { Length: > MaxDescriptionLength })
             errors["description"] = [$"Description must be at most {MaxDescriptionLength} characters."];
 
         if (request.StartDate.HasValue && request.EndDate.HasValue && request.StartDate.Value > request.EndDate.Value)
@@ -429,7 +435,7 @@ public class SubmissionService : ISubmissionService
 
         // Mirrors createSubmissionAsync: an approved submission becomes a genre,
         // so a submission with no country would produce an orphaned genre.
-        if (countryIds.Count == 0)
+        if (!isEditSuggestion && countryIds.Count == 0)
             errors["countryIds"] = ["At least one country is required."];
 
         if (errors.Count > 0)

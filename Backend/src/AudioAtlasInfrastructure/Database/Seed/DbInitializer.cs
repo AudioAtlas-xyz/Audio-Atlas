@@ -27,6 +27,8 @@ public class DbInitializer
 
         ApplicationUser DeletedUser = await CreateStaticUserAsync(DeletedUserName, dbContext, userManager, logger, isDeletedPlaceholder: true);
 
+        await EnsureContentAgentAccountAsync(dbContext, userManager, logger);
+
         logger.LogInformation("Creating Roles: {roles}", "[" + string.Join(", ", roles) + "]");
 
         await CreateRolesAsync(roles, roleManager, logger);
@@ -84,7 +86,8 @@ public class DbInitializer
 
     internal static async Task SeedAdditionalDataAsync(AppDbContext dbContext, ILogger<DbInitializer> logger)
     {
-        ApplicationUser? systemUser = await dbContext.Users.FirstOrDefaultAsync(u => u.IsSystemUser);
+        ApplicationUser? systemUser = await dbContext.Users.FirstOrDefaultAsync(
+            u => u.IsSystemUser && u.UserName != AudioAtlasApplication.ContentAgent.UserName);
         if (systemUser == null)
         {
             logger.LogWarning("Supplemental seeder: system user not found, skipping.");
@@ -791,6 +794,33 @@ public class DbInitializer
                     logger.LogError("Role error trying to create {RoleName}: {Code} - {Description}", roleName, error.Code, error.Description);
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Creates the content team's account. Never throws: the API must boot
+    /// without it, and the agent endpoints refuse requests until it exists.
+    /// </summary>
+    internal static async Task EnsureContentAgentAccountAsync(AppDbContext dbContext, UserManager<ApplicationUser> userManager, ILogger<DbInitializer> logger)
+    {
+        try
+        {
+            var existing = await userManager.FindByNameAsync(AudioAtlasApplication.ContentAgent.UserName);
+            if (existing is { IsSystemUser: false })
+            {
+                // A person registered the name first; do not take over their account.
+                logger.LogError("SeederFailed: username {UserName} belongs to a contributor; content agent account not created.", AudioAtlasApplication.ContentAgent.UserName);
+                return;
+            }
+
+            if (existing is null)
+                await CreateStaticUserAsync(AudioAtlasApplication.ContentAgent.UserName, dbContext, userManager, logger);
+        }
+        catch (Exception exception)
+        {
+            // Drop the half-added row, or the next SaveChanges in startup would fail on it too.
+            dbContext.ChangeTracker.Clear();
+            logger.LogError(exception, "SeederFailed: could not create the content agent account.");
         }
     }
 
