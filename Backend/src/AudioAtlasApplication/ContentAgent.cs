@@ -20,5 +20,5 @@ public static class ContentAgent
     public const int MinKeyLength = 32;
 
     /// <summary>Most submissions accepted in any 24 hours, so a leaked key cannot flood the queue.</summary>
-    public const int DailyLimit = 40;
+    public const int DailyLimit = 100;
 }
