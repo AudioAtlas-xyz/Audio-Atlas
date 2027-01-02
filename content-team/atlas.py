@@ -234,7 +234,9 @@ def audit(args):
         for n in {fold(g["name"])} | {fold(a) for a in aliases(g)}:
             names[n].append(g)
         for end in {articles[title_of[u]] for u in links(g) if u in title_of} - {None}:
-            by_article[end].append(g)
+            # Siblings often share a country page such as "Music of Kenya"; that says nothing about duplicates.
+            if not end.startswith("Music of "):
+                by_article[end].append(g)
     for why, groups in (("same name or alias", names.values()), ("cite the same article", by_article.values())):
         for group in groups:
             for i, a in enumerate(group):
@@ -374,8 +376,9 @@ def build(d, r):
         if live["exampleSongYoutubeId"] and not d.get("replacesBroken"):
             errors.append("genre already has a song that is not marked broken")
     elif d["type"] == "fix":
-        if not (d.get("removeCountries") or d.get("removeSources")):
-            errors.append("removes nothing")
+        new_countries = set(payload["countryIds"]) - {c["id"] for c in live["countries"]}
+        if not (d.get("removeCountries") or d.get("removeSources") or new_countries):
+            errors.append("changes no country and removes no source")
         if not d.get("evidence"):
             errors.append("no evidence")
     else:

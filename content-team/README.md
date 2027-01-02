@@ -76,7 +76,7 @@ The other types also need `genreId` and `name`:
 |---|---|
 | `connections` | any of `instruments`, `parents`, `subgenres`, `similar`; optional `sources` |
 | `song` | `exampleSong`, the 11-character YouTube id; `"replacesBroken": true` when the live one is broken |
-| `fix` | `removeCountries` or `removeSources`, plus any `countries` or `sources` that replace them |
+| `fix` | `removeCountries`, `removeSources` or a missing one in `countries`, plus any `sources` that replace or support them |
 
 A `new` draft may carry an `exampleSong` too, chosen by the rules in [listening.md](listening.md).
 
