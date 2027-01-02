@@ -44,7 +44,14 @@ public class AgentSubmissionsController : ControllerBase
         if (GetAccountId() is not { } accountId) return Unauthorized();
 
         var open = await OpenSubmissions()
-            .Select(s => new { s.NewGenreName, s.TargetGenreId })
+            .Select(s => new
+            {
+                s.NewGenreName,
+                s.TargetGenreId,
+                Similar = s.SimilarGenres.Select(g => g.Id).ToList(),
+                Sub = s.SubGenres.Select(g => g.Id).ToList(),
+                Parent = s.PredecessorGenres.Select(g => g.Id).ToList()
+            })
             .ToListAsync(ct);
 
         return Ok(new
@@ -52,6 +59,11 @@ public class AgentSubmissionsController : ControllerBase
             remainingToday = Math.Max(0, ContentAgent.DailyLimit - await CountTodayAsync(accountId, ct)),
             openNewGenreNames = open.Where(s => s.TargetGenreId == null).Select(s => s.NewGenreName),
             openTargetGenreIds = open.Where(s => s.TargetGenreId != null).Select(s => s.TargetGenreId),
+            // Approving an edit replaces each relation list it carries, so two open
+            // entries that touch the same link would undo one another.
+            openRelations = open
+                .Select(s => new { s.TargetGenreId, LinkedGenreIds = s.Similar.Concat(s.Sub).Concat(s.Parent).Distinct().ToList() })
+                .Where(s => s.LinkedGenreIds.Count > 0),
             submissions = await _contributions.GetMineAsync(accountId, ct)
         });
     }

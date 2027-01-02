@@ -22,6 +22,18 @@ Give each draft `"verdict": "pass"` or `"fail"` with short notes. Fail it if any
 
    Flag it when unsure. Fail a draft that describes restricted texts, songs or rites in detail.
 
+## Connections, songs and fixes
+
+These drafts change no text, so checks 1, 3 and 7 apply together with:
+
+- **Connections:** every parent, subgenre, similar genre and instrument needs its own support on a page you opened.
+  Delete the unsupported ones and pass the rest. Check the direction of each parent link.
+- **Songs:** open the oEmbed address yourself. Fail the draft if the title or channel does not match, if only the
+  video's own title ties it to the genre, or if a sensitive genre gets a filmed rite. Nobody has listened to it, so say
+  that in the notes.
+- **Fixes:** look for evidence that the removed country does belong. If you find a credible account, fail the draft and
+  say so. Confirm that a removed source is really gone and that its replacement covers the same genre.
+
 ## Judgement calls
 
 - **Fixing:** you may fix wording, sensitivity and exact names, delete an unsupported claim, and drop an irrelevant

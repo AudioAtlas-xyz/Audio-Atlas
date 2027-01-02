@@ -162,6 +162,27 @@ public class AgentSubmissionsTests
     }
 
     [Fact]
+    public async Task Get_ListsRelationsOfOpenEntriesOnly()
+    {
+        using var db = NewDb();
+        var agent = AddAgent(db);
+        var target = new Genre { Id = Guid.NewGuid(), Name = "Soca" };
+        var parent = new Genre { Id = Guid.NewGuid(), Name = "Calypso" };
+        db.AddRange(target, parent,
+            new Submission { AccountId = agent.Id, TargetGenreId = target.Id, PredecessorGenres = [parent] },
+            new Submission { AccountId = agent.Id, NewGenreName = "No links" },
+            new Submission { AccountId = agent.Id, NewGenreName = "Decided", Status = SubmissionStatus.Approved, SimilarGenres = [parent] });
+        db.SaveChanges();
+
+        var result = Assert.IsType<OkObjectResult>(await Controller(db, agent.Id).Get(default));
+
+        using var json = System.Text.Json.JsonDocument.Parse(System.Text.Json.JsonSerializer.Serialize(result.Value));
+        var open = Assert.Single(json.RootElement.GetProperty("openRelations").EnumerateArray());
+        Assert.Equal(target.Id, open.GetProperty("TargetGenreId").GetGuid());
+        Assert.Equal(parent.Id, Assert.Single(open.GetProperty("LinkedGenreIds").EnumerateArray()).GetGuid());
+    }
+
+    [Fact]
     public async Task Curator_CanEditASuggestionBeforeApproving()
     {
         using var db = NewDb();
