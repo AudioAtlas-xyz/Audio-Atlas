@@ -18,6 +18,9 @@ Fixes the queue can carry become drafts of type `fix` and go through the checker
   the same genre, though not every detail of the text. If the entry already cites the page under its new address, only
   remove the dead one. Put the old one in `removeSources` and the new one in `sources`. A
   page that is blocked to us or slow is not dead: report it as "could not check".
+- **Seeded links:** `genreSeeding2.json` adds its `genreCountry` and `genreSources` rows again at every API start, so a
+  removal would come back. When a fix removes one listed there, say so in the report: the row must leave that file too,
+  in a pull request.
 - **Broken songs:** pass `brokenSongs` to the listening agent for the next daily run.
 - **Duplicates:** read both entries of each pair in `possibleDuplicates`. They are duplicates when sources use the names
   for the same music. Regional styles with their own name and history are not. The queue cannot merge genres, so report

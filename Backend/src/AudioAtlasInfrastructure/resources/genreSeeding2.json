@@ -307,7 +307,12 @@
     "kulintang": "Kulintang",
     "bandari": "Bandari",
     "ashiq": "Ashiq",
-    "bakhshi": "Bakhshi"
+    "bakhshi": "Bakhshi",
+    "rondalla": "Rondalla",
+    "kundiman": "Kundiman",
+    "mahraganat": "Mahraganat",
+    "shaabi": "Shaabi",
+    "huaer": "Hua'er"
   },
   "existingInstrumentRefs": {
     "guitar": "Guitar",
@@ -360,7 +365,8 @@
     "setar": "Setar",
     "santur": "Santur",
     "kamancheh": "Kamancheh",
-    "conch-shell-trumpet": "Conch Shell Trumpet"
+    "conch-shell-trumpet": "Conch Shell Trumpet",
+    "mizmar": "Mizmar"
   },
   "genres": [
     {
@@ -5241,6 +5247,10 @@
     {
       "genreId": "bakhshi",
       "countryId": "IRN"
+    },
+    {
+      "genreId": "rumba-congolaise",
+      "countryId": "COG"
     }
   ],
   "genreHierarchy": [
@@ -5975,6 +5985,10 @@
     {
       "genreId": "irish-traditional-music",
       "subgenreId": "sean-nos-singing"
+    },
+    {
+      "genreId": "shaabi",
+      "subgenreId": "mahraganat"
     }
   ],
   "genreSimilarity": [
@@ -7261,6 +7275,22 @@
     {
       "similarId1": "cantonese-opera",
       "similarId2": "cantopop"
+    },
+    {
+      "similarId1": "rondalla",
+      "similarId2": "kundiman"
+    },
+    {
+      "similarId1": "urtiin-duu",
+      "similarId2": "khoomei-ensemble-music"
+    },
+    {
+      "similarId1": "urtiin-duu",
+      "similarId2": "huaer"
+    },
+    {
+      "similarId1": "rumba-congolaise",
+      "similarId2": "ndombolo"
     }
   ],
   "genreInstrument": [
@@ -9807,6 +9837,34 @@
     {
       "genreId": "iranian-pop",
       "instrumentId": "drum-kit"
+    },
+    {
+      "genreId": "mahraganat",
+      "instrumentId": "drum-kit"
+    },
+    {
+      "genreId": "mahraganat",
+      "instrumentId": "drum-machine"
+    },
+    {
+      "genreId": "mahraganat",
+      "instrumentId": "mizmar"
+    },
+    {
+      "genreId": "mahraganat",
+      "instrumentId": "synthesizer"
+    },
+    {
+      "genreId": "mahraganat",
+      "instrumentId": "auto-tune"
+    },
+    {
+      "genreId": "mahraganat",
+      "instrumentId": "bass"
+    },
+    {
+      "genreId": "rumba-congolaise",
+      "instrumentId": "guitar"
     }
   ],
   "genreSources": [
@@ -9911,10 +9969,6 @@
       "sourceLink": "https://en.wikipedia.org/wiki/UK_R%26B"
     },
     {
-      "genreId": "bassline",
-      "sourceLink": "https://en.wikipedia.org/wiki/Bassline_(genre)"
-    },
-    {
       "genreId": "future-garage",
       "sourceLink": "https://en.wikipedia.org/wiki/Future_garage"
     },
@@ -10007,10 +10061,6 @@
       "sourceLink": "https://www.residentadvisor.net/features/techno-history"
     },
     {
-      "genreId": "berlin-techno",
-      "sourceLink": "https://en.wikipedia.org/wiki/Berlin_techno"
-    },
-    {
       "genreId": "minimal-techno",
       "sourceLink": "https://en.wikipedia.org/wiki/Minimal_techno"
     },
@@ -10049,10 +10099,6 @@
     {
       "genreId": "neue-deutsche-welle",
       "sourceLink": "https://en.wikipedia.org/wiki/Neue_Deutsche_Welle"
-    },
-    {
-      "genreId": "deutschrap",
-      "sourceLink": "https://en.wikipedia.org/wiki/Hip_hop_in_Germany"
     },
     {
       "genreId": "industrial",
@@ -10231,20 +10277,12 @@
       "sourceLink": "https://www.factmag.com/2019/06/21/city-pop-history/"
     },
     {
-      "genreId": "j-rock",
-      "sourceLink": "https://en.wikipedia.org/wiki/Rock_music_in_Japan"
-    },
-    {
       "genreId": "visual-kei",
       "sourceLink": "https://en.wikipedia.org/wiki/Visual_kei"
     },
     {
       "genreId": "k-hip-hop",
       "sourceLink": "https://en.wikipedia.org/wiki/Hip_hop_in_South_Korea"
-    },
-    {
-      "genreId": "k-rnb",
-      "sourceLink": "https://en.wikipedia.org/wiki/Korean_R%26B"
     },
     {
       "genreId": "tango",
@@ -17248,6 +17286,11 @@
       "genre": "Electrotango",
       "currentDescription": "Tango-electronic fusion pairing tango motifs with programmed beats, synths, and modern texture.",
       "description": "Electrotango belongs to neotango, tango composed or orchestrated in the 21st century, which often fuses electronic and acoustic sounds. It grows out of nuevo tango, opened up by Astor Piazzolla from the 1950s when he brought the saxophone, electric guitar and new harmonic and melodic structures into tango. Artists in the style include Gotan Project, Bajofondo, Tanghetto, Electrocutango, Federico Aubele and Otros Aires."
+    },
+    {
+      "genre": "Chalga",
+      "currentDescription": "A Bulgarian pop-folk genre blending ethnic Balkan, Turkish, Arabic, and Romani elements with electronic pop production. Emerging after the fall of communism, it fills nightclubs with sung melodrama and belly-dance rhythms.",
+      "description": "Chalga, often called pop-folk or ethno-pop, is a genre of Bulgarian pop music and the most popular form of music in Bulgaria. It is folk-inspired dance music that blends traditional Bulgarian music with influences from Greek, Serbian, Turkish, Romani and Arabic music. It is strongly associated with Bulgaria's Romani minority, and is related to Romanian manele, Greek skyladiko and Serbian turbo-folk."
     }
   ],
   "genreRenames": [
@@ -17298,6 +17341,62 @@
       "intoName": "Bhangra",
       "moveSources": true,
       "reason": "Duplicate name. The surviving entry has the source, the Panjabi Bhangra alias, the UK link and the same example song; this copy has only India/Pakistan, which the survivor already has."
+    },
+    {
+      "fromId": "e67e0120-26f2-4fc7-ab35-538ecae238b7",
+      "fromName": "Gwo Ka",
+      "intoId": "961529c4-078f-41d0-a268-1fda1f13fb02",
+      "intoName": "Gwoka",
+      "moveSources": true,
+      "reason": "Two spellings of one music. The surviving entry uses the spelling on UNESCO's list and already has the country, song and sensitivity notice."
+    },
+    {
+      "fromId": "821400ca-8460-47e3-b5c4-91f24111a6f3",
+      "fromName": "Rondalya",
+      "intoId": "cd8ddb91-9eb7-4ea5-a0ef-9b92378f3063",
+      "intoName": "Rondalla",
+      "moveSources": true,
+      "reason": "Rondalya is a spelling of rondalla; both entries describe the same Philippine string ensemble. The Kundiman link is carried over in genreSimilarity."
+    },
+    {
+      "fromId": "0a81c713-3cdf-4303-8890-58f9c9906488",
+      "fromName": "Electro Sha'abi",
+      "intoId": "74ce68e5-05b4-456e-bf34-20d93a22c0fc",
+      "intoName": "Mahraganat",
+      "moveSources": true,
+      "reason": "Electro-shaabi is another name for mahraganat. The Shaabi parent and the instruments are carried over in genreHierarchy and genreInstrument."
+    },
+    {
+      "fromId": "8215281f-048a-42a7-9577-6c50df8d71ea",
+      "fromName": "Mongolian Long Song",
+      "intoId": "283a2cb4-665c-4524-bd04-1649c6bcace6",
+      "intoName": "Urtiin Duu",
+      "moveSources": true,
+      "reason": "Urtiin duu is the Mongolian name for long song and both cite one article. The surviving entry lists Mongolia as well as China; the similar genres are carried over."
+    },
+    {
+      "fromId": "e3995f99-95a9-4ed3-8010-2b7e699acca2",
+      "fromName": "Shashmaqam",
+      "intoId": "c967259c-9263-49d3-accc-7f84b3dd1547",
+      "intoName": "Maqom (Central Asia)",
+      "moveSources": true,
+      "reason": "Both entries describe the same six-part Bukharan suite. The surviving entry has the fuller, better sourced text."
+    },
+    {
+      "fromId": "c03fc2b2-18d5-4559-b3fd-aeeaca1e97f4",
+      "fromName": "Lingala Rumba",
+      "intoId": "ebe769a3-847a-4956-bbb0-4bdabea26974",
+      "intoName": "Rumba Congolaise",
+      "moveSources": true,
+      "reason": "Rumba lingala is another name for Congolese rumba. Congo, the guitar and the Ndombolo link are carried over."
+    },
+    {
+      "fromId": "3dad954f-eae0-41de-88ca-382b4031b960",
+      "fromName": "Chalga-Pop Fusion",
+      "intoId": "63d8b866-fab5-434b-8868-19dd5230f259",
+      "intoName": "Chalga",
+      "moveSources": true,
+      "reason": "The entry defines chalga itself, not a separate fusion. Its fuller text is carried over in descriptionUpdates; its sensitivity notice goes to a curator through the review queue."
     }
   ],
   "genreArchives": [
