@@ -20,7 +20,7 @@ Six agents propose catalogue content. A curator decides on every entry in the
 Keep working files outside the repository.
 
 1. `python3 content-team/atlas.py worklist work.json --skip skip.json`. Each `atlas.py` command reads the whole
-   catalogue and takes one to two minutes. If it exits non-zero, stop and report that the run could not start. If
+   catalogue and takes one to two minutes (`audit` about five). If it exits non-zero, stop and report that the run could not start. If
    `awaitingReview` is 150 or more, skip the run and say the queue is full. `skip.json` holds the genres to leave out:
    `{"updates": [], "connections": [], "songs": []}`.
 2. Read `decided` in the worklist. Rejection reasons and curator notes are the best guide to what to change today.

@@ -159,7 +159,8 @@ def worklist(args):
 
 def fetch_status(url):
     """(HTTP status, body). Raises when the site could not be asked, which is not the same as a dead link."""
-    for attempt in range(4):
+    for attempt in range(8):
+        wait = 4 * (attempt + 1)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "link-check/1.0", "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=30) as res:
@@ -168,9 +169,11 @@ def fetch_status(url):
             if e.code != 429 and e.code < 500:
                 return e.code, ""
             reason = f"HTTP {e.code}"
+            if (e.headers.get("Retry-After") or "").isdigit():
+                wait = min(60, int(e.headers["Retry-After"]) + attempt)
         except (urllib.error.URLError, TimeoutError) as e:
             reason = str(e)
-        time.sleep(4 * (attempt + 1))
+        time.sleep(wait)
     raise RuntimeError(f"{urlsplit(url).netloc} could not be checked: {reason}")
 
 
