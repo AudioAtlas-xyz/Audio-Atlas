@@ -159,6 +159,7 @@ def worklist(args):
 
 def fetch_status(url):
     """(HTTP status, body). Raises when the site could not be asked, which is not the same as a dead link."""
+    reason = ""
     for attempt in range(8):
         wait = 4 * (attempt + 1)
         try:
